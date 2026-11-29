@@ -13,11 +13,11 @@ export default function ProjectsPage() {
   return (
     <PageLayout width="site">
       <div>
-        <h1 className="font-serif text-4xl">Projects</h1>
+        <h1 className="page-title">Projects</h1>
         {projects.length > 0 ? (
           <ProjectList entries={projects} heading="h2" />
         ) : (
-          <p className="mt-6"><a href={profile.social.github} className="text-accent underline">Browse my repositories on GitHub</a></p>
+          <p className="mt-6"><a href={profile.social.github} className="text-link">Browse my repositories on GitHub</a></p>
         )}
       </div>
     </PageLayout>

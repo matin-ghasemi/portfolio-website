@@ -49,3 +49,11 @@ The highest-value content input is one thesis or research-project entry. It can 
 - Check heading order, landmarks, descriptive links, portrait alt text, contrast, visible keyboard focus, mobile menu operation, touch targets and reduced-motion behavior.
 - Compare portrait transfer size, layout stability, fonts and client-side code with the baseline. The existing PNG is 821,412 bytes and export uses unoptimized images. Preserve the original asset and generate a smaller local display derivative if the comparison warrants it.
 - Revisit the reported development issue under the original reproduction conditions. Record the message, cause, fix and retest result if reproduced. Keep the development indicator available for diagnosis.
+
+## Follow-up: Phase 2 — Typography and design system
+
+- Shared type roles in `app/globals.css`: page titles, section titles, entry titles, lead text, metadata, site brand and text links. All six routes use the same page title style; interior sections share `SectionHeading` with Home. Research and project entries use a common entry-title style without changing semantic heading levels.
+- Preserve the warm paper, dark ink, muted text and teal accent from the plan. Content links have a shared underline and hover state; navigation and footer structure remain for the next phase.
+- Font strategy: no remote font requests or added dependencies. Inter and Source Serif 4 remain preferred when installed on the visitor's device; otherwise use system sans and Georgia respectively. Exact cross-device font matching remains pending until properly licensed local webfont assets are supplied and registered. Do not add a remote build-time font download.
+- Body text is 1rem with 1.65 line height; heading scales are fluid with rem-based bounds. The existing Phase 1 layout widths, spacing tokens and routes remain intact. Reduced-motion rules cover animations, transitions and smooth scrolling.
+- Validate full lint, type checking, static export and responsive views with the project's installed dependencies before merging. The review environment does not include the project's Next.js and React dependencies and cannot reach the package registry.

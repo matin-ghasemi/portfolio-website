@@ -13,7 +13,7 @@ export default function Header() {
 
           <Link
             href="/"
-            className="shrink-0 font-serif text-xl font-semibold tracking-tight text-foreground"
+            className="shrink-0 site-brand"
           >
             {profile.name}
           </Link>

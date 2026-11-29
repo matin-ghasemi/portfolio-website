@@ -20,6 +20,18 @@
   /* Borders */
   --border: #E1E3E0;
 
+  /* Typography: rem-based limits preserve zoom and user font preferences. */
+  --type-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --type-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --type-page-title: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  --type-section-title: clamp(1.625rem, 1.375rem + 1vw, 2rem);
+  --type-entry-title: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
+  --type-body: 1rem;
+  --type-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  --type-small: 0.875rem;
+  --leading-body: 1.65;
+  --leading-heading: 1.2;
+
   /* Shared layout: the site width includes its horizontal gutters. */
   --layout-site-width: 66rem;
   --layout-reading-width: 65ch;
@@ -46,8 +58,8 @@
   --color-border: var(--border);
 
   /* Typography */
-  --font-sans: Inter, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: var(--type-sans);
+  --font-serif: var(--type-serif);
   --container-site: var(--layout-site-width);
   --spacing-gutter: var(--layout-gutter);
 }
@@ -56,6 +68,9 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: var(--type-sans);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
 }
 
 /* Shared responsive layout primitives */
@@ -126,13 +141,15 @@ body {
 
 @layer base {
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+    font-family: var(--type-serif);
+    line-height: var(--leading-heading);
+    font-weight: 500;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   main p {
     max-inline-size: var(--layout-reading-width);
-    line-height: 1.65;
   }
 
   main a {
@@ -140,6 +157,7 @@ body {
   }
 
   main p a {
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -150,8 +168,82 @@ body {
   }
 }
 
+/* Semantic type roles, independent of HTML heading level where needed. */
+@layer components {
+  .page-title {
+    font-size: var(--type-page-title);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .section-title {
+    font-size: var(--type-section-title);
+    font-weight: 500;
+    line-height: var(--leading-heading);
+    letter-spacing: -0.015em;
+  }
+
+  .entry-title {
+    font-family: var(--type-serif);
+    font-size: var(--type-entry-title);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .lead-text {
+    font-size: var(--type-lead);
+    line-height: var(--leading-body);
+  }
+
+  .meta-text {
+    font-size: var(--type-small);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .site-brand {
+    font-family: var(--type-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+  }
+
+  .text-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+    transition: color 150ms ease;
+  }
+
+  .text-link:hover, main p a:hover {
+    color: var(--accent-hover);
+  }
+
+  .section-heading {
+    max-inline-size: var(--layout-reading-width);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .section-eyebrow {
+    color: var(--accent);
+    font-size: var(--type-small);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  a, button, article {
-    transition-duration: 0s;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -17,7 +17,7 @@ export default function Home() {
         <Section labelledBy="selected-work">
           <SectionHeading id="selected-work" title="Selected research and projects" />
           <ProjectList entries={selected} heading="h3" />
-          <Link href="/projects" className="mt-4 inline-block text-accent underline">All projects</Link>
+          <Link href="/projects" className="mt-4 inline-block text-link">All projects</Link>
         </Section>
       )}
     </PageLayout>

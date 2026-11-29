@@ -12,7 +12,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border text-sm text-muted">
+    <footer className="border-t border-border meta-text">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
         <p>
           © {new Date().getFullYear()}{" "}
@@ -27,7 +27,7 @@ export default function Footer() {
                 href={href}
                 target={label === "Email" ? undefined : "_blank"}
                 rel={label === "Email" ? undefined : "noopener noreferrer"}
-                className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+                className="inline-flex min-h-11 items-center text-link"
               >
                 {label}
               </a>
