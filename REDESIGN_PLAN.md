@@ -57,3 +57,10 @@ The highest-value content input is one thesis or research-project entry. It can 
 - Font strategy: no remote font requests or added dependencies. Inter and Source Serif 4 remain preferred when installed on the visitor's device; otherwise use system sans and Georgia respectively. Exact cross-device font matching remains pending until properly licensed local webfont assets are supplied and registered. Do not add a remote build-time font download.
 - Body text is 1rem with 1.65 line height; heading scales are fluid with rem-based bounds. The existing Phase 1 layout widths, spacing tokens and routes remain intact. Reduced-motion rules cover animations, transitions and smooth scrolling.
 - Validate full lint, type checking, static export and responsive views with the project's installed dependencies before merging. The review environment does not include the project's Next.js and React dependencies and cannot reach the package registry.
+
+## Follow-up: Phase 3 — Header, footer and profile links
+
+- Keep the six destinations and plain name link; use a 56rem desktop navigation threshold to provide more room for labels. Mobile menu closes on Escape, outside pointer interaction, focus leaving navigation, link activation and transition to desktop. The menu scrolls on short screens. Preserve active-page indication and add a skip-to-content link.
+- Shared `ProfileLinks` renders only available URLs on Home, Research, Contact and the footer. Include ORCID on Home. External profiles now open in the same tab consistently; no CV link until supplied.
+- Footer stacks copyright and profile links on mobile and uses a horizontal layout on desktop. Header and footer retain the Phase 1 site container.
+- Full Next.js build, runtime navigation, browser zoom and keyboard testing remain required with installed project dependencies.

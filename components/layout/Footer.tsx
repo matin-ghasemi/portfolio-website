@@ -1,39 +1,17 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import Container from "./Container";
-
-const links = [
-  { label: "Email", href: profile.email && `mailto:${profile.email}` },
-  { label: "Google Scholar", href: profile.social.googleScholar },
-  { label: "ORCID", href: profile.social.orcid },
-  { label: "GitHub", href: profile.social.github },
-  { label: "LinkedIn", href: profile.social.linkedin },
-];
+import ProfileLinks from "@/components/ui/ProfileLinks";
 
 export default function Footer() {
   return (
     <footer className="border-t border-border meta-text">
-      <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
-        <p>
+      <Container className="flex flex-col items-start py-3 min-[56rem]:flex-row min-[56rem]:flex-wrap min-[56rem]:items-center min-[56rem]:justify-between min-[56rem]:gap-x-8">
+        <p className="min-w-0">
           © {new Date().getFullYear()}{" "}
-          <Link href="/" className="inline-flex min-h-11 items-center hover:underline">
-            {profile.name}
-          </Link>
+          <Link href="/" className="inline-flex min-h-11 items-center hover:underline">{profile.name}</Link>
         </p>
-        <ul aria-label="Contact and profiles" className="flex flex-wrap gap-x-4">
-          {links.map(({ label, href }) => href && (
-            <li key={label}>
-              <a
-                href={href}
-                target={label === "Email" ? undefined : "_blank"}
-                rel={label === "Email" ? undefined : "noopener noreferrer"}
-                className="inline-flex min-h-11 items-center text-link"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ProfileLinks />
       </Container>
     </footer>
   );

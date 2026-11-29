@@ -3,7 +3,7 @@ import ResearchInterestList from "@/components/ui/ResearchInterestList";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { profile } from "@/data/profile";
+import ProfileLinks from "@/components/ui/ProfileLinks";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -29,10 +29,7 @@ export default function ResearchPage() {
       </Section>
       <Section labelledBy="academic-profiles-title">
         <SectionHeading id="academic-profiles-title" title="Academic profiles" />
-        <div className="mt-3 flex flex-wrap gap-6 text-accent">
-          <a className="text-link" href={profile.social.googleScholar}>Google Scholar</a>
-          <a className="text-link" href={profile.social.orcid}>ORCID</a>
-        </div>
+        <ProfileLinks scope="academic" className="mt-3" />
       </Section>
     </PageLayout>
   );
