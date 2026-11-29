@@ -23,6 +23,7 @@
 
 /* Tailwind CSS theme */
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -35,6 +36,10 @@
   --color-accent-subtle: var(--accent-subtle);
 
   --color-border: var(--border);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 /* Global document styles */
