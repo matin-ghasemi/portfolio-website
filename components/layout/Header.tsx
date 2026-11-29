@@ -1,7 +1,9 @@
 
 import Link from "next/link";
+
 import Container from "./Container";
 import Navigation from "./Navigation";
+import { profile } from "@/data/profile";
 
 export default function Header() {
   return (
@@ -13,7 +15,7 @@ export default function Header() {
             href="/"
             className="shrink-0 text-xl font-bold tracking-tight text-foreground"
           >
-            Your Name
+            {profile.name}
             <span className="text-accent">.</span>
           </Link>
 
