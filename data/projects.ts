@@ -3,6 +3,8 @@ export interface Project {
   title: string;
   problem: string;
   selected?: boolean;
+  /** Set only when the matching static detail route exists. */
+  detailHref?: `/projects/${string}`;
   year?: number;
   contribution?: string;
   methods?: string;
@@ -11,5 +13,5 @@ export interface Project {
   figure?: { src: string; alt: string; width: number; height: number; caption: string };
 }
 
-// List academic work first. Mark individual entries for the homepage with selected.
+// Technical work and implementations. Mark individual entries for Home with selected.
 export const projects: Project[] = [];

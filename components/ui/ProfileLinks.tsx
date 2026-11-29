@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 
 const links = [
+  { label: "CV", href: profile.cvUrl, group: "document" },
   { label: "Email", href: profile.email ? `mailto:${profile.email}` : undefined, group: "contact" },
   { label: "Google Scholar", href: profile.social.googleScholar, group: "academic" },
   { label: "ORCID", href: profile.social.orcid, group: "academic" },
@@ -15,7 +16,7 @@ type ProfileLinksProps = {
 };
 
 export default function ProfileLinks({ scope = "all", variant = "inline", className = "" }: ProfileLinksProps) {
-  const visible = links.filter(({ href, group }) => href && (scope === "all" || (scope === "profiles" ? group !== "contact" : group === "academic")));
+  const visible = links.filter(({ href, group }) => href && (scope === "all" || (scope === "profiles" ? group !== "contact" && group !== "document" : group === "academic")));
   if (!visible.length) return null;
   return (
     <ul aria-label={scope === "academic" ? "Academic profiles" : "Contact and profiles"}

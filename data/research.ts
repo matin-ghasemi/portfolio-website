@@ -23,3 +23,26 @@ export const researchInterests: ResearchInterest[] = [
     description: "Developing methods to analyze biological datasets and bring results from different sources together.",
   },
 ];
+
+export interface ResearchWork {
+  id: string;
+  title: string;
+  kind: "thesis" | "research";
+  summary: string;
+  year?: number;
+  selected?: boolean;
+  /** Set only when the matching static detail route exists. */
+  detailHref?: `/research/${string}`;
+  abstract?: string;
+  problem?: string;
+  methods?: string;
+  experiments?: string;
+  contribution?: string;
+  findings?: string;
+  discussion?: string;
+  links?: { label: string; href: string }[];
+  figure?: { src: string; alt: string; width: number; height: number; caption: string };
+}
+
+// Add documented scientific work here, not sample records.
+export const researchWork: ResearchWork[] = [];

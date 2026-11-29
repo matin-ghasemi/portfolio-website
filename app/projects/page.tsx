@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Research and engineering project links from Matin Ghasemi.",
+  description: "Technical and engineering project links from Matin Ghasemi.",
 };
 
 export default function ProjectsPage() {
@@ -16,9 +16,9 @@ export default function ProjectsPage() {
         <h1 className="page-title">Projects</h1>
         {projects.length > 0 ? (
           <ProjectList entries={projects} heading="h2" />
-        ) : (
+        ) : profile.social.github ? (
           <p className="mt-6"><a href={profile.social.github} className="text-link">Browse my repositories on GitHub</a></p>
-        )}
+        ) : null}
       </div>
     </PageLayout>
   );

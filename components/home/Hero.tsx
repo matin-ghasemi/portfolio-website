@@ -1,24 +1,44 @@
-import ProfileLinks from "@/components/ui/ProfileLinks";
 import Image from "next/image";
+import Link from "next/link";
+import ProfileLinks from "@/components/ui/ProfileLinks";
 import Section from "@/components/layout/Section";
 import { profile } from "@/data/profile";
 
 export default function Hero() {
   return (
     <Section labelledBy="intro-title">
-      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_200px] md:gap-12">
-        <div>
-          <h1 id="intro-title" className="page-title">
-            {profile.name}
-          </h1>
-          <p className="mt-2 text-muted">{profile.title}</p>
-          <p className="mt-6 lead-text">{profile.introduction}</p>
-          <ProfileLinks className="mt-4 text-sm" />
-        </div>
+      <div className={`grid items-start gap-x-4 gap-y-6 md:gap-x-10 md:gap-y-4 ${
+          profile.avatar
+            ? "grid-cols-[clamp(5rem,26vw,8rem)_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_200px]"
+            : "grid-cols-1"
+        }`}>
         {profile.avatar && (
-          <Image src={profile.avatar} alt={`Portrait of ${profile.name}`} width={200} height={200}
-            preload className="aspect-square w-36 object-cover md:w-[200px]" />
+          <Image
+            src={profile.avatar}
+            alt={`Portrait of ${profile.name}`}
+            width={200}
+            height={200}
+            preload
+            className="aspect-square h-auto w-full min-w-0 rounded-sm object-cover md:col-start-2 md:row-span-2 md:row-start-1"
+          />
         )}
+        <div className="contents md:col-start-1 md:row-start-1 md:block md:min-w-0">
+          <div className="min-w-0 self-center">
+            <h1 id="intro-title" className="page-title text-2xl sm:text-3xl md:text-[length:var(--type-page-title)]">
+              {profile.name}
+            </h1>
+            <p className="mt-1 text-sm text-muted sm:text-base md:mt-2">{profile.title}</p>
+          </div>
+          <div className="col-span-full min-w-0 md:mt-5">
+            <p className="max-w-[60ch] lead-text">{profile.introduction}</p>
+            <Link href="/research" className="text-link mt-2 inline-flex min-h-11 items-center font-medium">
+              Explore my research
+            </Link>
+          </div>
+        </div>
+        <div id="contact" className="col-span-full min-w-0 text-sm md:col-span-1 md:col-start-1 md:row-start-2">
+          <ProfileLinks />
+        </div>
       </div>
     </Section>
   );

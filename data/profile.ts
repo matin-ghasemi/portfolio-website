@@ -8,18 +8,26 @@ interface SocialLinks {
 interface Profile {
   name: string;
   title: string;
+  education: string;
+  professionalRole: string;
   headline: string;
   description: string;
   introduction: string;
   avatar: string;
+  cvUrl?: string;
   email: string;
   social: SocialLinks;
 }
 
+const education = "MSc in Bioinformatics";
+const professionalRole = "AI Engineer";
+
 export const profile: Profile = {
   name: "Matin Ghasemi",
 
-  title: "AI Engineer · MSc in Bioinformatics",
+  title: `${professionalRole} · ${education}`,
+  education,
+  professionalRole,
 
   headline:
     "Machine learning for computational biology",
@@ -28,13 +36,14 @@ export const profile: Profile = {
     "Exploring the intersection of artificial intelligence and computational biology.",
 
   introduction:
-    "I want to understand what a machine learning model can tell us about the biological system that produced its data. This is the question I hope to explore in my doctoral work.",
+    "I’m an AI engineer with a master’s degree in bioinformatics. I want to understand what a machine learning model can tell us about the biological system that produced its data. I hope to explore this question in my doctoral work, drawing on my background in AI engineering and bioinformatics.",
 
-  avatar: "/images/profile.png",
+  avatar: "/images/profile.webp",
 
   email: "itsmatinghasemi@gmail.com",
 
-   social: {
+  // Set cvUrl to a verified public URL or a PDF in public/ when available.
+  social: {
     github: "https://github.com/matin-ghasemi",
     linkedin: "https://www.linkedin.com/in/itsmatinghasemi",
     googleScholar: "https://scholar.google.com/citations?user=0u88CnIAAAAJ&hl=en",
