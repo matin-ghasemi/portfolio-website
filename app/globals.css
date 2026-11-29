@@ -19,6 +19,14 @@
 
   /* Borders */
   --border: #E1E3E0;
+
+  /* Shared layout: the site width includes its horizontal gutters. */
+  --layout-site-width: 66rem;
+  --layout-reading-width: 65ch;
+  --layout-gutter: clamp(1rem, 3vw, 2rem);
+  --layout-page-space: 3rem;
+  --layout-section-space: 3rem;
+  --layout-subsection-space: 2rem;
 }
 
 /* Tailwind CSS theme */
@@ -40,14 +48,74 @@
   /* Typography */
   --font-sans: Inter, system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
-  --container-site: 66rem;
-  --spacing-gutter: clamp(1rem, 3vw, 2rem);
+  --container-site: var(--layout-site-width);
+  --spacing-gutter: var(--layout-gutter);
 }
 
 /* Global document styles */
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* Shared responsive layout primitives */
+@media (min-width: 48rem) {
+  :root {
+    --layout-page-space: 4rem;
+    --layout-section-space: 4rem;
+    --layout-subsection-space: 2.5rem;
+  }
+}
+
+.site-container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--layout-site-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.page-layout {
+  padding-block: var(--layout-page-space);
+}
+
+.reading-width {
+  max-inline-size: var(--layout-reading-width);
+}
+
+.layout-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout-stack--sections {
+  gap: var(--layout-section-space);
+}
+
+.layout-stack--subsections {
+  gap: var(--layout-subsection-space);
+}
+
+.layout-section {
+  min-inline-size: 0;
+}
+
+/* A list can be wide on Home and narrow on Research at the same viewport. */
+.research-interest-list {
+  container-type: inline-size;
+}
+
+.research-interest-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+@container (min-width: 44rem) {
+  .research-interest-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 2rem;
+  }
 }
 
 /* Text selection */
@@ -63,8 +131,12 @@ body {
   }
 
   main p {
-    max-inline-size: 65ch;
+    max-inline-size: var(--layout-reading-width);
     line-height: 1.65;
+  }
+
+  main a {
+    overflow-wrap: anywhere;
   }
 
   main p a {
