@@ -1,0 +1,51 @@
+# Matin Ghasemi’s academic portfolio redesign
+
+## Goal and first milestone
+
+A prospective supervisor should be able to identify Matin’s field, qualification, and research question, then follow one link to read more. An engineering reviewer should be able to reach project contributions and professional experience through the main navigation.
+
+Build Home and Research as the first reviewable pair. The existing Research page already asks, “What can a machine learning model tell us about the biological system that produced its data?” Use that question to connect the introduction to the academic work. Describe doctoral research as an intention.
+
+## Starting point
+
+- Next.js 16.4.6 App Router, React 19.3, TypeScript, Tailwind CSS 4 and static export. The six routes already exist. Mobile navigation is the component that needs client-side state.
+- Home contains the introduction and three interest cards. Research contains an overview and academic links. Projects, Experience, About and Contact currently contain headings only.
+- The working tree contains ongoing edits to Home, Research and profile data, plus new research data and UI components. Build on these files. Review the diff before changing them.
+- The repository supplies a portrait, contact details, four external profiles, research interests and a bioinformatics master’s degree. Its current content does not supply a CV, thesis record, project write-ups, employment chronology or publication records.
+- Step 1 baseline, 29 November 2026. ESLint and TypeScript passed. Home and Research loaded in the existing development server, the homepage research link worked, and the navigation switched to a menu button at 360px. Desktop and mobile views were captured for comparison.
+- Production build failed when the two Geist imports attempted to download from Google Fonts. Phase 2 should use local font assets or system fallbacks and verify the static build with network access unavailable.
+- The development log recorded a hydration warning on Home involving an extra `data-paknevis-theme="dark"` attribute on the root HTML element. This points to browser-side injection. The issue indicator did not reproduce in the preview browser. Confirm in the affected browser with Paknevis disabled for localhost if the warning recurs.
+
+## Implementation sequence
+
+| Phase | Changes | Completion check |
+| --- | --- | --- |
+| 1. Establish the baseline | Read the installed Next.js guides for the APIs being changed, particularly fonts, images, metadata and static export. Run the existing dev and build scripts. Capture Home and Research at desktop and mobile widths. Open the development issue indicator and record the actual message, affected route and browser or terminal diagnostic. | The implementer can distinguish existing issues from regressions and reproduce any reported issue, or document the conditions under which it was absent. |
+| 2. Define the visual system | In `app/globals.css`, use warm paper `#F8F7F4`, white `#FFFFFF`, ink `#20252B`, accent `#254B56` and dividers `#E1E3E0`. The proposed muted text `#64748B` measures 4.44:1 on paper. Use a darker value such as `#5F6F83` for small secondary text there. In `app/layout.tsx`, set Source Serif 4 for headings and Inter for body and UI, with Georgia and system sans fallbacks. Use local font assets if available and test the fallback build. In `Container.tsx`, start at a 66rem maximum width, with prose limited to about 65 characters per line. Define shared spacing, link, focus and reduced-motion styles. | An introduction, paragraph, research entry and navigation link read comfortably on phone and desktop. Accent use signals an action or current location. |
+| 3. Update the shared header | Edit `Header.tsx` and `Navigation.tsx`. Use the name as a plain home link. Keep Home, Research, Projects, Experience, About and Contact. Give the active link an underline and retain `aria-current`. Keep Contact in the same style as its peers. Add CV only when a real document is present. Preserve mobile toggle state and close on link activation. Support Escape dismissal and focus return when dismissed by keyboard. | All six destinations are reachable by keyboard and touch. The menu remains usable at the width where the desktop links first fit. |
+| 4. Compose Home | Update `app/page.tsx`, `Hero.tsx`, `ResearchInterests.tsx` and `data/profile.ts`. Lead with the name, “AI Engineer · MSc in Bioinformatics,” a short introduction and a text link to Research. Use the existing portrait in a restrained right column, starting at about 200px wide, then stack it after the introduction on narrow screens. Reserve its dimensions and check its crop. Present Scholar, GitHub, LinkedIn, ORCID and email as readable links. Follow with research interests, selected work when available, then education and experience. | The first screen identifies Matin and his field. A visitor can reach the research question in one action. Mobile reading order and keyboard order agree. |
+| 5. Build the work and research layouts | Replace `ResearchInterestCard.tsx` with a semantic interest list shared by Home and Research. Adapt `SectionHeading.tsx` where useful. Update `data/research.ts` to use titles, descriptions and optional question or link fields. Remove icon and badge fields once callers are migrated. Introduce typed project entries in `data/projects.ts` with optional year, contribution, methods, result, links and figure. Home and Projects should read the same entries. Render homepage selected work only when an entry is marked for display. | Changing an interest or selected project updates every relevant view. Missing optional fields leave no empty headings, images or links. |
+| 6. Complete the interior pages | Use the route specifications below. Keep editable copy in data files where it is shared. Give each route a descriptive title and description using the root metadata template. | Each route tells the reader what they can learn or do there. Project and publication claims can be traced to supplied material. |
+| 7. Simplify the footer | Edit `Footer.tsx` to show the name, email, relevant profiles and copyright in a compact wrapping layout. Reuse profile URLs from the same source as Home and Contact. Remove the duplicate site menu and biography. | Footer links work on every route and wrap cleanly at phone widths. |
+| 8. Validate and refine | Run the checks below across the static export. Fix issues found, repeat failed checks and compare the final Home and Research views with the baseline. | The handoff records verified routes, visual checks, command results, changed files, issues resolved and outstanding content. |
+
+## Interior pages and content dependencies
+
+| Route | First implementation | Content needed to expand it |
+| --- | --- | --- |
+| Research | Open with the existing research question. Develop the three interests in a readable long-form layout. Give Google Scholar and ORCID descriptive text links. | Thesis title and abstract, personal contribution, methods, research roles, citations or ongoing work. Add only supported sections. Present publications as citations and figures with meaningful captions and alt text. |
+| Projects | Build a vertical list with academic work first, followed by engineering work. Each entry should explain the problem, Matin’s contribution and the approach. Add results and links when documented. While the list is empty, offer the existing GitHub profile as a useful destination. | One documented project is enough to launch Selected Work. Request a title, problem, individual contribution and a short description, plus any available year, verified outcome, repository or figure. |
+| Experience | Lead with Education and the known MSc in Bioinformatics. Follow with research and professional appointments as records become available. Use shared entries for the short homepage overview and the full chronology. | Institution, dates, role titles, organizations and concise descriptions. Sort dated entries newest first within each group. Leave unspecified dates absent. |
+| About | Write a short first-person narrative using the known AI engineering background, bioinformatics degree, research question and doctoral goal. | A specific experience that drew Matin to this question would make the narrative more personal. |
+| Contact | Show the existing email and academic and professional profiles as text links. | Add the CV link across the site once a current public PDF or verified URL is supplied. |
+
+The highest-value content input is one thesis or research-project entry. It can support the Research page, the first homepage work selection and a substantive project description from the same factual record. Typography, navigation, the introduction, research interests and contact can proceed immediately.
+
+## Release checks
+
+- Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. Verify that the exported site serves all six routes, including direct entry and refresh. Check the production output for missing fonts, images and links.
+- Verify profile URLs against the source data, email opens a correctly addressed draft, and any CV link opens the actual document. Check both an empty and a populated selected-work list without publishing sample records.
+- Inspect Home and Research at 360, 768, 1024 and 1440px. Check every other route at phone and desktop widths, including long titles, wrapped links, the portrait and the footer. Verify that zoom and narrow screens introduce no horizontal overflow.
+- Check heading order, landmarks, descriptive links, portrait alt text, contrast, visible keyboard focus, mobile menu operation, touch targets and reduced-motion behavior.
+- Compare portrait transfer size, layout stability, fonts and client-side code with the baseline. The existing PNG is 821,412 bytes and export uses unoptimized images. Preserve the original asset and generate a smaller local display derivative if the comparison warrants it.
+- Revisit the reported development issue under the original reproduction conditions. Record the message, cause, fix and retest result if reproduced. Keep the development indicator available for diagnosis.

@@ -19,18 +19,18 @@ interface Profile {
 export const profile: Profile = {
   name: "Matin Ghasemi",
 
-  title: "AI Engineer · Bioinformatics",
+  title: "AI Engineer · MSc in Bioinformatics",
 
   headline:
-    "Artificial Intelligence for Biological Discovery.",
+    "Machine learning for computational biology",
 
   description:
     "Exploring the intersection of artificial intelligence and computational biology.",
 
   introduction:
-    "I am an AI Engineer with a Master's degree in Bioinformatics, interested in developing machine learning methods to understand biological systems and advance computational research.",
+    "I want to understand what a machine learning model can tell us about the biological system that produced its data. This is the question I hope to explore in my doctoral work.",
 
-  avatar: "public/images/profile.png",
+  avatar: "/images/profile.png",
 
   email: "itsmatinghasemi@gmail.com",
 

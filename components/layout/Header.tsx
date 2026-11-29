@@ -7,16 +7,15 @@ import { profile } from "@/data/profile";
 
 export default function Header() {
   return (
-    <header className="relative z-50 bg-surface">
+    <header className="relative z-50 border-b border-border bg-background">
       <Container>
-        <div className="flex min-h-20 items-center justify-between gap-6">
+        <div className="flex min-h-16 items-center justify-between gap-6">
 
           <Link
             href="/"
-            className="shrink-0 text-xl font-bold tracking-tight text-foreground"
+            className="shrink-0 font-serif text-xl font-semibold tracking-tight text-foreground"
           >
             {profile.name}
-            <span className="text-accent">.</span>
           </Link>
 
           <Navigation />

@@ -12,7 +12,14 @@ export default function Container({
 }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}
+      className={className}
+      style={{
+        width: "100%",
+        maxWidth: "66rem",
+        marginInline: "auto",
+        paddingInline: "clamp(1rem, 3vw, 2rem)",
+        boxSizing: "border-box",
+      }}
     >
       {children}
     </div>

@@ -4,21 +4,21 @@
 /* Design tokens */
 :root {
   /* Backgrounds and surfaces */
-  --background: #ffffff;
-  --surface: #ecf3fe;
-  --surface-muted: #f5f8fc;
+  --background: #F8F7F4;
+  --surface: #FFFFFF;
+  --surface-muted: #F0EFEB;
 
   /* Text colors */
-  --foreground: #0d1b35;
-  --muted: #475569;
+  --foreground: #20252B;
+  --muted: #5F6F83;
 
   /* Brand colors */
-  --accent: #0052cc;
-  --accent-hover: #003fa3;
-  --accent-subtle: #dbeafe;
+  --accent: #254B56;
+  --accent-hover: #173740;
+  --accent-subtle: #E1EBE9;
 
   /* Borders */
-  --border: #d5e1f0;
+  --border: #E1E3E0;
 }
 
 /* Tailwind CSS theme */
@@ -38,8 +38,10 @@
   --color-border: var(--border);
 
   /* Typography */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --container-site: 66rem;
+  --spacing-gutter: clamp(1rem, 3vw, 2rem);
 }
 
 /* Global document styles */
@@ -52,4 +54,32 @@ body {
 ::selection {
   background-color: var(--accent-subtle);
   color: var(--foreground);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+    text-wrap: balance;
+  }
+
+  main p {
+    max-inline-size: 65ch;
+    line-height: 1.65;
+  }
+
+  main p a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, button, article {
+    transition-duration: 0s;
+  }
 }

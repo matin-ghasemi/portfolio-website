@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -19,6 +19,8 @@ export default function Navigation() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  const toggle = useRef<HTMLButtonElement>(null);
+
   function isActive(href: string) {
     return (
       pathname === href ||
@@ -27,72 +29,47 @@ export default function Navigation() {
   }
 
   return (
-    <nav aria-label="Main navigation">
-
-      {/* Desktop navigation */}
-      <ul className="hidden items-center gap-6 lg:flex">
-        {navigation.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={
-                isActive(item.href) ? "page" : undefined
-              }
-              className={
-                item.href === "/contact"
-                  ? "rounded-full border border-accent px-5 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-white"
-                  : `text-sm transition-colors hover:text-accent ${
-                      isActive(item.href)
-                        ? "font-semibold text-accent"
-                        : "font-medium text-muted"
-                    }`
-              }
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* Mobile menu button */}
+    <nav
+      aria-label="Main navigation"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          setIsOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
       <button
+        ref={toggle}
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
-        aria-controls="mobile-navigation"
-        className="rounded-md p-2 text-foreground hover:bg-accent-subtle lg:hidden"
+        aria-controls="primary-links"
+        onClick={() => setIsOpen((open) => !open)}
+        className="inline-flex size-11 items-center justify-center text-foreground md:hidden"
       >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
+        {isOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
       </button>
 
-      {/* Mobile navigation */}
       <ul
-        id="mobile-navigation"
-        className={`absolute top-full right-0 left-0 z-50 border-t border-border bg-surface p-6 lg:hidden ${
-          isOpen ? "flex flex-col gap-4" : "hidden"
-        }`}
+        id="primary-links"
+        className={`absolute inset-x-0 top-full border-y border-border bg-background px-gutter py-2 md:static md:flex md:items-center md:gap-5 md:border-0 md:p-0 ${isOpen ? "block" : "hidden"}`}
       >
         {navigation.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
               onClick={() => setIsOpen(false)}
-              aria-current={
-                isActive(item.href) ? "page" : undefined
-              }
-              className={`block rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent-subtle hover:text-accent ${
-                isActive(item.href)
-                  ? "font-semibold text-accent"
-                  : "text-muted"
-              }`}
+              className="flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-accent hover:underline aria-[current=page]:text-accent aria-[current=page]:underline"
             >
               {item.label}
             </Link>
           </li>
         ))}
       </ul>
-
     </nav>
   );
 }
