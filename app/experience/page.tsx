@@ -1,12 +1,12 @@
+
+import Container from "@/components/layout/Container";
+
 export default function ExperiencePage() {
   return (
-    <main>
-      <h1>Experience</h1>
-
-      <p>
-        My professional experience in AI engineering,
-        research, and software development.
-      </p>
-    </main>
+    <section>
+      <Container className="py-12">
+        <h1>Experience</h1>
+      </Container>
+    </section>
   );
 }

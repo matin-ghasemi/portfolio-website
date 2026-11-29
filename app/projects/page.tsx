@@ -1,12 +1,12 @@
+
+import Container from "@/components/layout/Container";
+
 export default function ProjectsPage() {
   return (
-    <main>
-      <h1>Projects</h1>
-
-      <p>
-        A collection of my research, machine learning,
-        bioinformatics, and AI engineering projects.
-      </p>
-    </main>
+    <section>
+      <Container className="py-12">
+        <h1>Projects</h1>
+      </Container>
+    </section>
   );
 }

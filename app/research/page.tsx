@@ -1,13 +1,12 @@
+
+import Container from "@/components/layout/Container";
+
 export default function ResearchPage() {
   return (
-    <main>
-      <h1>Research</h1>
-
-      <p>
-        My research interests lie at the intersection
-        of artificial intelligence, bioinformatics,
-        and computational biology.
-      </p>
-    </main>
+    <section>
+      <Container className="py-12">
+        <h1>Research</h1>
+      </Container>
+    </section>
   );
 }
