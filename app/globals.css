@@ -1,1 +1,50 @@
+
 @import "tailwindcss";
+
+/* Design tokens */
+:root {
+  /* Backgrounds and surfaces */
+  --background: #ffffff;
+  --surface: #ecf3fe;
+  --surface-muted: #f5f8fc;
+
+  /* Text colors */
+  --foreground: #0d1b35;
+  --muted: #475569;
+
+  /* Brand colors */
+  --accent: #0052cc;
+  --accent-hover: #003fa3;
+  --accent-subtle: #dbeafe;
+
+  /* Borders */
+  --border: #d5e1f0;
+}
+
+/* Tailwind CSS theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+
+  --color-border: var(--border);
+}
+
+/* Global document styles */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--accent-subtle);
+  color: var(--foreground);
+}
