@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
-import { WorkMeta, Stack, workKind } from "./WorkMeta";
+import { EntryMeta, Stack, workKind } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
 import PageHeading from "./PageHeading";
 import PreviewNotice from "./PreviewNotice";
@@ -17,8 +17,8 @@ function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord | Resear
     <PageLayout spacing="sections">
       <div className="min-w-0 space-y-4">
         <Link href={backHref} className="text-link inline-flex min-h-11 items-center">← {backLabel}</Link>
+        <EntryMeta tags={entry.tags} kind={workKind(entry, backHref === "/research" ? "research" : "projects")} draft={entry.draft} period={displayPeriod(entry)} />
         <PageHeading title={entry.title} description={entry.summary} />
-        <WorkMeta tags={entry.tags} kind={workKind(entry, backHref === "/research" ? "research" : "projects")} draft={entry.draft} period={displayPeriod(entry)} />
         <Stack tags={entry.stack} />
         {entry.draft && <PreviewNotice />}
       </div>

@@ -19,12 +19,12 @@
   --accent-hover: light-dark(#173740, #C3E8E5);
   --accent-subtle: light-dark(#E1EBE9, #2B4245);
 
-  /* Content roles: preserve light-mode styling; keep dark-mode content neutral. */
+  /* Content roles: neutral dark-mode headings and links, softly tinted category tags. */
   --link: light-dark(#254B56, #C4CFD4);
   --heading-link: light-dark(#254B56, #E9E7E1);
   --work-kind: light-dark(#254B56, #B0BBC6);
-  --tag-background: light-dark(#E1EBE9, #30383D);
-  --tag-foreground: light-dark(#254B56, #C4CFD4);
+  --tag-background: light-dark(#E1EBE9, #2B4245);
+  --tag-foreground: light-dark(#254B56, #C1D4D3);
 
   /* Borders */
   --border: light-dark(#E1E3E0, #404A50);
