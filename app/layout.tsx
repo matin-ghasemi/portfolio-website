@@ -1,9 +1,7 @@
-
+import { content } from "@/lib/content";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { previewEnabled } from "@/data/preview";
-import { profile } from "@/data/profile";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -11,11 +9,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.name} | Research Portfolio`,
-    template: `%s | ${profile.name}`,
+    default: `${content.profile.name}`,
+    template: `%s | ${content.profile.name}`,
   },
-  ...(previewEnabled ? { robots: { index: false, follow: false } } : {}),
-  description: profile.description,
+  ...(content.preview ? { robots: { index: false, follow: false } } : {}),
+  description: content.profile.description,
 };
 
 export default function RootLayout({

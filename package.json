@@ -5,20 +5,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "content:sync": "node scripts/sync-content.cjs",
     "content:check": "node scripts/sync-content.cjs --check",
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
-    "content:test": "node --test scripts/test-content.cjs"
+    "content:test": "node --test tests/content.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-icons": "^5.7.0"
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

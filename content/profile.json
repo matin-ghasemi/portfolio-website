@@ -1,8 +1,7 @@
 {
   "name": "Matin Ghasemi",
-  "education": "MSc in Bioinformatics",
-  "professionalRole": "AI Engineer",
-  "headline": "Machine learning for computational biology",
+  "educationId": "msc",
+  "professionalExperienceId": "ai-engineer",
   "description": "Exploring the intersection of artificial intelligence and computational biology.",
   "introduction": "I’m an AI engineer with a master’s degree in bioinformatics. I want to understand what a machine learning model can tell us about the biological system that produced its data. I hope to explore this question in my doctoral work, drawing on my background in AI engineering and bioinformatics.",
   "avatar": "/images/profile.webp",

@@ -5,9 +5,10 @@ import SectionHeading from "./SectionHeading";
 import PageHeading from "./PageHeading";
 import PreviewNotice from "./PreviewNotice";
 import ArticleBody from "./ArticleBody";
-import type { Project } from "@/data/projects";
-import type { ResearchWork } from "@/data/research";
-import type { WorkRecord } from "@/data/models";
+import type { WorkCollection, WorkRecord } from "@/lib/types";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { content } from "@/lib/content";
 
 function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHref: "/research" | "/projects"; backLabel: string }) {
   const blocks = entry.article ?? [];
@@ -40,9 +41,18 @@ function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHre
     </PageLayout>
   );
 }
-export function ResearchDetail({ entry }: { entry: ResearchWork }) {
-  return <WorkDetail entry={entry} backHref="/research" backLabel="All research" />;
-}
-export function ProjectDetail({ entry }: { entry: Project }) {
-  return <WorkDetail entry={entry} backHref="/projects" backLabel="All projects" />;
+/** A single implementation for every generated detail route. */
+export function createWorkPage(collection: WorkCollection, id: string) {
+  const entry = content[collection].find(item => item.id === id && item.article?.length);
+  const label = collection === "research" ? "research" : "projects";
+  const metadata: Metadata = entry
+    ? { title: entry.title, description: entry.summary }
+    : { title: label === "research" ? "Research" : "Projects" };
+
+  function Page() {
+    if (!entry) notFound();
+    return <WorkDetail entry={entry} backHref={`/${collection}`} backLabel={`All ${label}`} />;
+  }
+
+  return { metadata, Page };
 }

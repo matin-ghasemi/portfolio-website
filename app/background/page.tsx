@@ -1,4 +1,4 @@
-import { content } from "@/data/content";
+import { content } from "@/lib/content";
 import type { Metadata } from "next";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
@@ -6,7 +6,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
 import BackgroundList from "@/components/ui/BackgroundList";
 import PreviewNotice from "@/components/ui/PreviewNotice";
-import { education, researchExperience, professionalExperience, technicalExpertise, qualifications } from "@/data/background";
 
 export const metadata: Metadata = {
   title: content.pages.background.title,
@@ -14,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function BackgroundPage() {
+  const { education, researchExperience, professionalExperience, technicalExpertise, qualifications } = content.background;
   const groups = [
     { id: "education-title", title: "Education", entries: education },
     { id: "research-experience-title", title: "Research experience", entries: researchExperience },

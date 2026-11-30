@@ -1,4 +1,4 @@
-import type { ArticleBlock, InlineToken } from "@/data/models";
+import type { ArticleBlock, InlineToken } from "@/lib/types";
 import { Fragment } from "react";
 
 function Inline({ tokens }: { tokens: InlineToken[] }) {

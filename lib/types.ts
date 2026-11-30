@@ -29,7 +29,7 @@ export interface ExpertiseEntry extends DraftRecord { title: string; description
 export interface ResearchInterest extends DraftRecord { id: string; title: string; description: string; question?: string; link?: ResourceLink }
 export interface Profile {
   name: string; title: string; education: string; professionalRole: string;
-  headline: string; description: string; introduction: string; avatar: string; cvUrl?: string; email: string;
+  description: string; introduction: string; avatar: string; cvUrl?: string; email: string;
   social: { github?: string; linkedin?: string; googleScholar?: string; orcid?: string };
 }
 export interface Content {
@@ -46,3 +46,6 @@ export interface Content {
     qualifications: BackgroundEntry[];
   };
 }
+
+export type WorkCollection = "research" | "projects";
+export type NavigationItem = { label: string; href: string; kind: "page" | "document" };

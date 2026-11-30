@@ -1,4 +1,4 @@
-import type { BackgroundEntry } from "@/data/background";
+import type { BackgroundEntry } from "@/lib/types";
 
 export default function BackgroundList({ entries }: { entries: BackgroundEntry[] }) {
   return (
