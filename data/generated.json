@@ -1,0 +1,419 @@
+{
+  "preview": true,
+  "profile": {
+    "name": "Matin Ghasemi",
+    "education": "MSc in Bioinformatics",
+    "professionalRole": "AI Engineer",
+    "headline": "Machine learning for computational biology",
+    "description": "Exploring the intersection of artificial intelligence and computational biology.",
+    "introduction": "I’m an AI engineer with a master’s degree in bioinformatics. I want to understand what a machine learning model can tell us about the biological system that produced its data. I hope to explore this question in my doctoral work, drawing on my background in AI engineering and bioinformatics.",
+    "avatar": "/images/profile.webp",
+    "email": "itsmatinghasemi@gmail.com",
+    "social": {
+      "github": "https://github.com/matin-ghasemi",
+      "linkedin": "https://www.linkedin.com/in/itsmatinghasemi",
+      "googleScholar": "https://scholar.google.com/citations?user=0u88CnIAAAAJ&hl=en",
+      "orcid": "https://orcid.org/0009-0005-1500-7250"
+    },
+    "title": "AI Engineer · MSc in Bioinformatics"
+  },
+  "pages": {
+    "research": {
+      "title": "Research",
+      "description": "I’m interested in a question at the heart of computational biology: what can a machine learning model tell us about the biological system that produced its data? This is the direction I want to explore in my doctoral work."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Technical work in AI, machine learning and bioinformatics, with a focus on the problem, approach and individual contribution."
+    },
+    "background": {
+      "title": "Academic & Professional Background",
+      "description": "My education, research experience and professional background in AI engineering and bioinformatics."
+    }
+  },
+  "interests": [
+    {
+      "id": "ai-for-biology",
+      "title": "Machine Learning for Biology",
+      "description": "How can machine learning help us interpret patterns in biological data?"
+    },
+    {
+      "id": "computational-biology",
+      "title": "Computational Biology",
+      "description": "Using computational models to study how biological systems behave and which mechanisms might explain that behavior."
+    },
+    {
+      "id": "bioinformatics",
+      "title": "Bioinformatics",
+      "description": "Developing methods to analyze biological datasets and bring results from different sources together."
+    }
+  ],
+  "publications": [
+    {
+      "id": "example-citation",
+      "citation": "Example citation format — Author(s). (Year). Article title. Journal or conference. Replace with a verified citation.",
+      "draft": true
+    }
+  ],
+  "background": {
+    "education": [
+      {
+        "id": "example-bsc",
+        "title": "Example bachelor's degree",
+        "organization": "Example institution",
+        "period": "2019–2023",
+        "startDate": "2019-01-01",
+        "draft": true
+      },
+      {
+        "id": "msc",
+        "title": "MSc in Bioinformatics"
+      }
+    ],
+    "researchExperience": [
+      {
+        "id": "example-research-role",
+        "title": "Example research role",
+        "organization": "Example research group",
+        "period": "2024–2025",
+        "startDate": "2024-01-01",
+        "description": "Placeholder for research responsibilities and collaboration.",
+        "draft": true
+      }
+    ],
+    "professionalExperience": [
+      {
+        "id": "ai-engineer",
+        "title": "AI Engineer"
+      }
+    ],
+    "technicalExpertise": [
+      {
+        "title": "Programming",
+        "description": "Example: Python, SQL, Git",
+        "draft": true
+      },
+      {
+        "title": "Machine learning",
+        "description": "Example: model evaluation, deep learning, reproducible experiments",
+        "draft": true
+      },
+      {
+        "title": "Bioinformatics",
+        "description": "Example: biological data processing and exploratory analysis",
+        "draft": true
+      }
+    ],
+    "qualifications": [
+      {
+        "id": "example-workshop",
+        "title": "Example conference workshop",
+        "organization": "Example conference",
+        "period": "2025",
+        "description": "Placeholder for the workshop topic, role and contribution.",
+        "draft": true
+      }
+    ]
+  },
+  "research": [
+    {
+      "title": "Example thesis: Learning representations of gene expression",
+      "kind": "thesis",
+      "summary": "An illustrative study of how learned representations could capture relationships among gene expression profiles.",
+      "year": 2025,
+      "selected": true,
+      "draft": true,
+      "id": "example-thesis",
+      "article": [
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-abstract-1",
+          "text": "Abstract"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "This fictional example demonstrates how a thesis abstract can introduce a biological question, a computational method and an evaluation strategy."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-research-problem-1",
+          "text": "Research problem"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "High-dimensional biological measurements can make it difficult to distinguish meaningful patterns from technical variation."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-methodology-1",
+          "text": "Methodology"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "A sample workflow would normalize expression measurements, train a representation model and compare its embeddings with a simple baseline."
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "alt": "Illustrative workflow from expression data through preprocessing and modeling to evaluation",
+          "src": "/images/sample-workflow.svg",
+          "caption": "Example figure — conceptual workflow only, not an experimental result."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-data-and-experiments-1",
+          "text": "Data and experiments"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Example only: use separate training and evaluation partitions and compare several preprocessing choices. No actual data or experiment is presented here."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-my-contribution-1",
+          "text": "My contribution"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Placeholder for the researcher's personal contribution to the study design, implementation and analysis."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-results-1",
+          "text": "Results"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Replace this section with verified findings, appropriate uncertainty estimates and relevant figures. No measured results are claimed."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-discussion-1",
+          "text": "Discussion"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Describe limitations, biological interpretation and possible directions for further study."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Example research: Comparing biological data representations",
+      "kind": "research",
+      "summary": "A placeholder for an investigation of how alternative feature representations affect downstream biological analysis.",
+      "year": 2024,
+      "selected": false,
+      "draft": true,
+      "id": "example-research"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Example project: Biological data processing pipeline",
+      "summary": "Illustrative engineering project showing how heterogeneous biological data could be prepared for reproducible analysis.",
+      "year": 2025,
+      "selected": true,
+      "draft": true,
+      "id": "example-pipeline",
+      "article": [
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-technical-approach-1",
+          "text": "Technical approach"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "A possible implementation would separate ingestion, validation, preprocessing and export into modular stages with configurable parameters."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-my-contribution-1",
+          "text": "My contribution"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Placeholder for the individual engineering contribution, including implementation and testing."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-outcomes-1",
+          "text": "Outcomes"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Replace with verified project outcomes and repository links. No performance improvement or completed implementation is claimed."
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "id": "article-pipeline-stages-1",
+          "text": "Pipeline stages"
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "start": 1,
+          "items": [
+            [
+              {
+                "kind": "text",
+                "text": "Ingest structured biological datasets."
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "Validate identifiers and missing values."
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "Export reproducible, documented outputs."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "header": [
+            [
+              {
+                "kind": "text",
+                "text": "Stage"
+              }
+            ],
+            [
+              {
+                "kind": "text",
+                "text": "Illustrative output"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "kind": "text",
+                  "text": "Ingestion"
+                }
+              ],
+              [
+                {
+                  "kind": "text",
+                  "text": "Validated dataset"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "kind": "text",
+                  "text": "Processing"
+                }
+              ],
+              [
+                {
+                  "kind": "text",
+                  "text": "Standardized features"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "kind": "text",
+                  "text": "Export"
+                }
+              ],
+              [
+                {
+                  "kind": "text",
+                  "text": "Analysis-ready files"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "image",
+          "alt": "Conceptual data processing workflow",
+          "src": "/images/sample-workflow.svg",
+          "caption": "Illustrative workflow, not a completed implementation."
+        },
+        {
+          "kind": "code",
+          "language": "python",
+          "text": "# Illustrative pseudocode only\nrecords = load_dataset(path)\nvalidated = validate(records)\nexport(validated)"
+        }
+      ]
+    },
+    {
+      "title": "Example project: Experiment tracking dashboard",
+      "summary": "A sample interface for organizing model runs, comparing evaluation metrics and documenting experiment configurations. The example approach combines a structured experiment log with a small visualization layer.",
+      "year": 2024,
+      "selected": false,
+      "draft": true,
+      "id": "example-dashboard"
+    }
+  ]
+}

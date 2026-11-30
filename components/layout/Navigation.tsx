@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-import { navigation } from "@/data/navigation";
+import type { NavigationItem } from "@/data/navigation";
 
-export default function Navigation() {
+export default function Navigation({ navigation }: { navigation: NavigationItem[] }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const isOpen = openPath === pathname;

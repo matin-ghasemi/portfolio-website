@@ -1,71 +1,48 @@
-import Image from "next/image";
 import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "./SectionHeading";
+import PageHeading from "./PageHeading";
+import PreviewNotice from "./PreviewNotice";
+import ArticleBody from "./ArticleBody";
 import type { Project } from "@/data/projects";
 import type { ResearchWork } from "@/data/research";
+import type { WorkRecord } from "@/data/models";
 
-type DetailProps = {
-  title: string;
-  summary: string;
-  year?: number;
-  backHref: "/research" | "/projects";
-  backLabel: string;
-  sections: { id: string; title: string; body?: string }[];
-  links?: Project["links"];
-  figure?: Project["figure"];
-};
-
-function WorkDetail({ title, summary, year, backHref, backLabel, sections, links, figure }: DetailProps) {
+function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHref: "/research" | "/projects"; backLabel: string }) {
+  const blocks = entry.article ?? [];
+  const headings = blocks.filter(block => block.kind === "heading" && block.level === 2);
   return (
-    <PageLayout>
-      <div className="min-w-0">
-        <Link href={backHref} className="text-link inline-flex min-h-11 items-center">{backLabel}</Link>
-        <h1 className="page-title mt-3">{title}</h1>
-        {year && <p className="meta-text mt-3">{year}</p>}
-        <p className="lead-text mt-5">{summary}</p>
+    <PageLayout spacing="sections">
+      <div className="min-w-0 space-y-4">
+        <Link href={backHref} className="text-link inline-flex min-h-11 items-center">← {backLabel}</Link>
+        <PageHeading title={entry.title} description={entry.summary} />
+        {(entry.year || entry.draft) && <p className="meta-text">{[entry.year, entry.draft ? "Draft" : null].filter(Boolean).join(" · ")}</p>}
+        {entry.draft && <PreviewNotice />}
       </div>
-      {sections.filter(({ body }) => body?.trim()).map(({ id, title, body }) => (
-        <Section key={id} labelledBy={id}>
-          <SectionHeading id={id} title={title} />
-          <p className="mt-4 whitespace-pre-line">{body}</p>
-        </Section>
-      ))}
-      {figure && (
-        <figure className="min-w-0">
-          <Image src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} className="h-auto max-w-full" />
-          <figcaption className="meta-text mt-2">{figure.caption}</figcaption>
-        </figure>
+      {headings.length >= 4 && (
+        <nav aria-label="On this page" className="border-y border-border py-4">
+          <p className="meta-text mb-2 font-medium">On this page</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {headings.map(heading => heading.kind === "heading" && <li key={heading.id}><a className="text-link text-sm" href={`#${heading.id}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
       )}
-      {links?.length ? (
+      <ArticleBody blocks={blocks} />
+      {entry.links?.length ? (
         <Section labelledBy="resources-title">
           <SectionHeading id="resources-title" title="Resources" />
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-            {links.map(({ href, label }) => <li key={href} className="min-w-0"><a className="text-link" href={href}>{label}</a></li>)}
+            {entry.links.map(({ href, label }) => <li key={href} className="min-w-0"><a className="text-link" href={href}>{label}</a></li>)}
           </ul>
         </Section>
       ) : null}
     </PageLayout>
   );
 }
-
 export function ResearchDetail({ entry }: { entry: ResearchWork }) {
-  return <WorkDetail title={entry.title} summary={entry.summary} year={entry.year} backHref="/research" backLabel="All research" links={entry.links} figure={entry.figure} sections={[
-    { id: "abstract", title: "Abstract", body: entry.abstract },
-    { id: "problem", title: "Research problem", body: entry.problem },
-    { id: "methods", title: "Methodology", body: entry.methods },
-    { id: "experiments", title: "Data and experiments", body: entry.experiments },
-    { id: "contribution", title: "My contribution", body: entry.contribution },
-    { id: "findings", title: "Results", body: entry.findings },
-    { id: "discussion", title: "Discussion", body: entry.discussion },
-  ]} />;
+  return <WorkDetail entry={entry} backHref="/research" backLabel="All research" />;
 }
-
 export function ProjectDetail({ entry }: { entry: Project }) {
-  return <WorkDetail title={entry.title} summary={entry.problem} year={entry.year} backHref="/projects" backLabel="All projects" links={entry.links} figure={entry.figure} sections={[
-    { id: "approach", title: "Technical approach", body: entry.methods },
-    { id: "contribution", title: "My contribution", body: entry.contribution },
-    { id: "outcomes", title: "Outcomes", body: entry.result },
-  ]} />;
+  return <WorkDetail entry={entry} backHref="/projects" backLabel="All projects" />;
 }

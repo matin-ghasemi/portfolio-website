@@ -1,0 +1,14 @@
+{
+  "research": {
+    "title": "Research",
+    "description": "I’m interested in a question at the heart of computational biology: what can a machine learning model tell us about the biological system that produced its data? This is the direction I want to explore in my doctoral work."
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Technical work in AI, machine learning and bioinformatics, with a focus on the problem, approach and individual contribution."
+  },
+  "background": {
+    "title": "Academic & Professional Background",
+    "description": "My education, research experience and professional background in AI engineering and bioinformatics."
+  }
+}

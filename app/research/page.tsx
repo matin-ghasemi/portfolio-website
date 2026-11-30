@@ -1,3 +1,4 @@
+import { content } from "@/data/content";
 import type { Metadata } from "next";
 import ResearchInterestList from "@/components/ui/ResearchInterestList";
 import PageLayout from "@/components/layout/PageLayout";
@@ -6,27 +7,23 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import ResearchWorkList from "@/components/ui/ResearchWorkList";
 import { researchWork } from "@/data/research";
 import { publications } from "@/data/publications";
+import PageHeading from "@/components/ui/PageHeading";
+import PreviewNotice from "@/components/ui/PreviewNotice";
 import ProfileLinks from "@/components/ui/ProfileLinks";
 
 export const metadata: Metadata = {
-  title: "Research",
-  description: "Research interests in machine learning for biology, computational biology and bioinformatics.",
+  title: content.pages.research.title,
+  description: content.pages.research.description,
 };
 
 export default function ResearchPage() {
   const theses = researchWork.filter((entry) => entry.kind === "thesis");
   const otherWork = researchWork.filter((entry) => entry.kind === "research");
   return (
-    <PageLayout>
-      <div>
-        <h1 className="page-title">Research</h1>
-
-        <p className="mt-6 lead-text">
-          I’m interested in a question at the heart of computational biology:
-          what can a machine learning model tell us about the biological
-          system that produced its data? This is the direction I want to
-          explore in my doctoral work.
-        </p>
+    <PageLayout spacing="sections">
+      <div className="space-y-4">
+        <PageHeading {...content.pages.research} />
+        <PreviewNotice />
       </div>
       <Section labelledBy="research-topics-title">
         <SectionHeading id="research-topics-title" title="Research interests" />

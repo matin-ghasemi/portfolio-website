@@ -1,0 +1,60 @@
+{
+  "education": [
+    {
+      "id": "msc",
+      "title": "MSc in Bioinformatics"
+    },
+    {
+      "id": "example-bsc",
+      "title": "Example bachelor's degree",
+      "organization": "Example institution",
+      "period": "2019–2023",
+      "startDate": "2019-01-01",
+      "draft": true
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "example-research-role",
+      "title": "Example research role",
+      "organization": "Example research group",
+      "period": "2024–2025",
+      "startDate": "2024-01-01",
+      "description": "Placeholder for research responsibilities and collaboration.",
+      "draft": true
+    }
+  ],
+  "professionalExperience": [
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer"
+    }
+  ],
+  "technicalExpertise": [
+    {
+      "title": "Programming",
+      "description": "Example: Python, SQL, Git",
+      "draft": true
+    },
+    {
+      "title": "Machine learning",
+      "description": "Example: model evaluation, deep learning, reproducible experiments",
+      "draft": true
+    },
+    {
+      "title": "Bioinformatics",
+      "description": "Example: biological data processing and exploratory analysis",
+      "draft": true
+    }
+  ],
+  "qualifications": [
+    {
+      "id": "example-workshop",
+      "title": "Example conference workshop",
+      "organization": "Example conference",
+      "period": "2025",
+      "description": "Placeholder for the workshop topic, role and contribution.",
+      "draft": true
+    }
+  ]
+}

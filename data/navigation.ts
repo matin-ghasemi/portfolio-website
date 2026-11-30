@@ -1,6 +1,6 @@
 import { profile } from "./profile";
 
-type NavigationItem = { label: string; href: string; kind: "page" | "document" };
+export type NavigationItem = { label: string; href: string; kind: "page" | "document" };
 
 export const navigation: NavigationItem[] = [
   { label: "Home", href: "/", kind: "page" },

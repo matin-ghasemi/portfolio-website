@@ -1,44 +1,102 @@
 # Personal academic portfolio
 
-Research-first personal website built with Next.js, TypeScript and Tailwind CSS, configured for static export.
+A research-first personal website built with Next.js, TypeScript and Tailwind CSS, configured for static export. The entire website shares the same 66rem outer container; paragraphs remain limited to a comfortable reading width.
 
 ## Development
 
 ```bash
 npm ci
 npm run dev
+npm run content:check
+npm run content:test
 npm run lint
 npx tsc --noEmit
 npm run build
 ```
 
-Serve the generated `out/` directory with a static HTTP server to verify the production export. See `REDESIGN_PLAN.md` for the sitemap and validation checklist.
+Serve the generated `out/` directory with a static HTTP server. The content generator runs before development startup and production builds. If the development server is already running, run `npm run content:sync` after editing content (restart dev if new routes are not picked up).
 
-## Content and routes
+## Edit content, not components
 
-- Home: `/`; Research: `/research`; Projects: `/projects`; Background: `/background`.
-- About, Contact and Experience are legacy compatibility pages.
-- Add a real CV PDF to `public/` (for example `public/cv.pdf`) and set `profile.cvUrl` in `data/profile.ts` to `/cv.pdf`. This enables the document link in the navigation, homepage and footer.
-- Add scientific records to `data/research.ts`, technical projects to `data/projects.ts`, verified citations to `data/publications.ts`. Set `selected: true` on entries to feature them on Home.
-- Do not add fabricated records or publish empty detail pages.
+| File or directory | What to edit |
+| --- | --- |
+| `content/profile.json` | Name, biography, credentials, portrait, CV, email and social profiles |
+| `content/pages.json` | Interior page headings and introductory text |
+| `content/research-interests.json` | Research topics and descriptions |
+| `content/research/` | Research and thesis metadata and optional Markdown articles |
+| `content/projects/` | Engineering project metadata and optional Markdown case studies |
+| `content/publications.json` | Publication citations and links |
+| `content/background.json` | Education, research and professional experience, technical expertise, workshops and other qualifications |
+| `content/settings.json` | Preview mode |
+| `public/images/` | Portrait and article images |
 
-## Individual detail pages
+`data/` contains typed application adapters and generated data, not author-edited content. `scripts/` contains validation, Markdown parsing and static route generation. Don't edit `data/generated.json` or generated `app/research/<slug>/page.tsx` and `app/projects/<slug>/page.tsx` files by hand.
 
-For a real research record, choose a unique URL-safe slug, add the record with that ID in `researchWork`, create `app/research/<slug>/page.tsx` and use the following wrapper (replace `REAL_ID` with the record ID):
+## Add a project
 
-```tsx
-import { notFound } from "next/navigation";
-import { researchWork } from "@/data/research";
-import { ResearchDetail } from "@/components/ui/WorkDetail";
+Create `content/projects/my-project.json`:
 
-const entry = researchWork.find((item) => item.id === "REAL_ID");
-
-export const metadata = { title: entry?.title ?? "Research" };
-
-export default function Page() {
-  if (!entry) notFound();
-  return <ResearchDetail entry={entry} />;
+```json
+{
+  "title": "My project",
+  "summary": "A short description of the problem and approach.",
+  "year": 2025,
+  "selected": true,
+  "draft": true,
+  "links": [{ "label": "Repository", "href": "https://github.com/your-account/your-repository" }]
 }
 ```
 
-Once this page exists, set the record's `detailHref` to `/research/<slug>`. For a technical project, use `app/projects/<slug>/page.tsx`, import `projects` from `@/data/projects`, and render `ProjectDetail` instead. Its `detailHref` must match `/projects/<slug>`. The templates hide absent fields. Keep full descriptions in the data record and link to them from summary listings. Run the static build and verify the exported URL before publishing.
+Replace illustrative text and URLs. The filename is the stable slug; use lowercase letters, numbers and hyphens. `title` and `summary` are required. `year`, `selected`, `draft` and `links` are optional. `selected` features the entry on Home. `draft` keeps the entry out of non-preview builds. Without a Markdown file, the entry appears as a short listing with resource links only.
+
+To add a full case study, create `content/projects/my-project.md` with the same base filename:
+
+````markdown
+## Problem
+
+Describe the practical problem and why it matters.
+
+## Approach
+
+Explain the implementation using **bold** or *italic* text, `inline code`, and [links](https://example.org).
+
+- First step
+- Second step
+
+![Describe the figure](/images/projects/my-project/architecture.webp "Figure 1. Architecture overview.")
+
+## Evaluation
+
+| Metric | Result |
+| --- | --- |
+| Metric name | Verified value |
+
+```python
+# Your code example
+```
+
+## My contribution
+
+Explain your own contribution and limitations.
+````
+
+Place the image at `public/images/projects/my-project/architecture.webp`. Use a root-relative image URL beginning with `/images/` (paths must exist under `public/`); no dimensions are required. The optional quoted image title becomes a visible caption. Images are responsive and lazy-loaded. Use compressed images for performance.
+
+Run `npm run content:sync`. The listing now links to `/projects/my-project`, and its article is generated automatically. The title and summary come from JSON, so begin Markdown articles with `##` rather than repeating the title. Four or more level-two headings generate an in-page navigation list. Delete the Markdown file to return to a listing-only record. Delete both files to remove a project. Renaming a file changes its URL.
+
+### Markdown support
+
+This dependency-free renderer intentionally supports a limited Markdown dialect: paragraphs, ATX headings (`##` through `######`, with `#` normalized to `##`), simple bold/italic/inline code/links, flat bullet and numbered lists, blockquotes, fenced code blocks, standalone local images with optional captions, and pipe tables. Raw HTML is treated as text, never executed. Links are validated. Nested lists, reference-style links, nested inline formatting, footnotes, math/LaTeX, inline images, escaped table pipes and full CommonMark/GFM semantics are not supported. A standard Markdown library can replace the parser later if needed; the content file structure stays the same.
+
+## Add research and publications
+
+Research uses the same paired JSON and Markdown files in `content/research/`, with one extra required metadata field: `"kind": "thesis"` or `"kind": "research"`. The Research page groups thesis entries and other research. Start a thesis article with Abstract, Research problem, Methodology, Experiments, Results, Discussion and Resources as appropriate. Include verified figures anywhere in the article. Add citations in `content/publications.json` as objects with `id`, `citation`, optional `year`, `href` and `draft`.
+
+Research, projects and publications are sorted newest-first; undated entries appear last. For equal years, work records use filename order and JSON arrays preserve their order. Background records are sorted by optional `startDate` (YYYY-MM-DD), with a separate human-readable `period`. Education and professional role in the profile supply the short homepage credentials; update the matching entries in background when your credentials change.
+
+## Preview and publishing
+
+The included draft records are fictional examples for layout development, not the site owner's accomplishments. They use the same content format as future verified work. Replace their text, then remove `draft` or set it to `false` only for verified entries. `content/settings.json` contains `"preview": true`, which shows drafts, labels the development preview and requests noindex. Set it to `false` for publishing. Draft records and their generated routes are excluded when preview is off. Preview is not access control; do not include confidential information. Files under `public/` remain public even if a draft is excluded.
+
+Add a real CV at `public/cv.pdf` and set `"cvUrl": "/cv.pdf"` in `content/profile.json`. No dummy CV is provided. Before publishing, disable preview, remove unused placeholder assets, run `npm run content:sync`, `npm run content:check`, `npm run lint`, `npx tsc --noEmit` and `npm run build`; deploy a fresh export. Verify links, actual responsive rendering and accessibility locally. The compatibility routes `/about`, `/contact`, `/experience` remain available but are excluded from search indexing.
+npm run content:test

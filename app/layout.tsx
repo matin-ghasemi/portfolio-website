@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { previewEnabled } from "@/data/preview";
 import { profile } from "@/data/profile";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
     default: `${profile.name} | Research Portfolio`,
     template: `%s | ${profile.name}`,
   },
-  description:
-    "AI Engineering, Bioinformatics and Computational Biology.",
+  ...(previewEnabled ? { robots: { index: false, follow: false } } : {}),
+  description: profile.description,
 };
 
 export default function RootLayout({

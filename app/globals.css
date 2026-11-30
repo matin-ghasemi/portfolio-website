@@ -94,10 +94,6 @@ body {
   padding-block: var(--layout-page-space);
 }
 
-.reading-width {
-  max-inline-size: var(--layout-reading-width);
-}
-
 .layout-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -115,7 +111,7 @@ body {
   min-inline-size: 0;
 }
 
-/* A list can be wide on Home and narrow on Research at the same viewport. */
+/* Research list responds to its own available width. */
 .research-interest-list {
   container-type: inline-size;
 }

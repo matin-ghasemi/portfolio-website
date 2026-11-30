@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310">
+  <rect width="480" height="310" fill="#f0efeb"/>
+  <g fill="#fff" stroke="#254b56" stroke-width="1.5">
+    <rect x="20" y="52" width="194" height="91" rx="4"/><rect x="266" y="52" width="194" height="91" rx="4"/>
+    <rect x="266" y="195" width="194" height="91" rx="4"/><rect x="20" y="195" width="194" height="91" rx="4"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="20" fill="#20252b" text-anchor="middle">
+    <text x="117" y="89">1. Expression</text><text x="117" y="115">data</text>
+    <text x="363" y="89">2. Preprocess</text><text x="363" y="115">and validate</text>
+    <text x="363" y="232">3. Learn</text><text x="363" y="258">features</text>
+    <text x="117" y="232">4. Evaluate</text><text x="117" y="258">representations</text>
+  </g>
+  <g stroke="#254b56" stroke-width="2" fill="none"><path d="M219 97h42m-8-7 8 7-8 7M363 148v42m-7-8 7 8 7-8M261 240h-42m8-7-8 7 8 7"/></g>
+  <text x="20" y="30" font-family="system-ui,sans-serif" font-size="18" fill="#254b56">Illustrative workflow</text>
+</svg>

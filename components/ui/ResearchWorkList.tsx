@@ -12,7 +12,7 @@ export default function ResearchWorkList({ entries, heading: Heading = "h3" }: {
           <Heading className="entry-title">
             {entry.detailHref ? <Link href={entry.detailHref} className="text-link">{entry.title}</Link> : entry.title}
           </Heading>
-          <p className="meta-text">{entry.kind === "thesis" ? "Thesis" : "Research"}{entry.year ? ` · ${entry.year}` : ""}</p>
+          <p className="meta-text">{entry.kind === "thesis" ? "Thesis" : "Research"}{entry.year ? ` · ${entry.year}` : ""}{entry.draft ? " · Draft" : ""}</p>
           <p>{entry.summary}</p>
           {!entry.detailHref && entry.links?.length ? (
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
