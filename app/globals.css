@@ -19,6 +19,13 @@
   --accent-hover: light-dark(#173740, #C3E8E5);
   --accent-subtle: light-dark(#E1EBE9, #2B4245);
 
+  /* Content roles: preserve light-mode styling; keep dark-mode content neutral. */
+  --link: light-dark(#254B56, #C4CFD4);
+  --heading-link: light-dark(#254B56, #E9E7E1);
+  --work-kind: light-dark(#254B56, #B0BBC6);
+  --tag-background: light-dark(#E1EBE9, #30383D);
+  --tag-foreground: light-dark(#254B56, #C4CFD4);
+
   /* Borders */
   --border: light-dark(#E1E3E0, #404A50);
 
@@ -74,6 +81,9 @@
   --color-accent-subtle: var(--accent-subtle);
 
   --color-border: var(--border);
+  --color-work-kind: var(--work-kind);
+  --color-tag-background: var(--tag-background);
+  --color-tag-foreground: var(--tag-foreground);
 
   /* Typography */
   --font-sans: var(--type-sans);
@@ -153,7 +163,7 @@ body {
   }
 
   main p a {
-    color: var(--accent);
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -209,14 +219,20 @@ body {
   }
 
   .text-link {
-    color: var(--accent);
+    color: var(--link);
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.2em;
     transition: color 150ms ease;
   }
 
-  .text-link:hover, main p a:hover {
+  /* A linked title remains recognizably a heading rather than a bright accent. */
+  .entry-title .text-link {
+    color: var(--heading-link);
+  }
+
+  .entry-title .text-link:hover, .entry-title .text-link:focus-visible,
+  .text-link:hover, .text-link:focus-visible, main p a:hover {
     color: var(--accent-hover);
   }
 

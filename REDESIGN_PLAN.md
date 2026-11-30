@@ -19,7 +19,7 @@ Keep About and Contact integrated into Home and the footer. Keep `/about`, `/con
 ## Visual system
 
 - Warm paper `#F8F7F4`, ink `#20252B`, muted text `#5F6F83`, accent `#254B56`, subtle borders.
-- System-aware light/dark palette using semantic tokens in global CSS. Dark mode uses warm charcoal, light ink and muted teal; header appearance control offers System, Light and Dark with persistent local overrides. No new dependency; all shared components use the same palette.
+- System-aware light/dark palette using semantic tokens in global CSS. Dark mode uses warm charcoal, light ink and muted teal; header appearance control offers System, Light and Dark with persistent local overrides. No new dependency; all shared components use the same palette. Dark-mode content roles use neutral linked headings, cool-gray links and neutral topic/publication tags, preserving teal for active controls, callout rules and interactive feedback. Light-mode colors are unchanged.
 - Serif headings and sans-serif body; prefer Source Serif 4 and Inter, with offline-safe Georgia/system fallbacks until local webfonts are available.
 - One 66rem outer container and responsive gutters on all pages, including detail pages. Restrict long paragraphs to about 65ch, not entire pages.
 - Flat editorial lists, subtle dividers, no decorative marketing cards or gradients.

@@ -27,7 +27,7 @@ Serve `out/` with a static HTTP server. Do not use `next start` for a static exp
 
 ## Appearance
 
-The header appearance button offers System (default), Light and Dark. System follows the browser/OS color preference, including live changes. Manual choices are stored locally in the browser; choosing System removes the saved override. A small inline initialization script restores the override before first paint, and CSS handles the default even without JavaScript. The palette lives in `app/globals.css` and applies to all shared components. The native popover and `light-dark()` color function require a current browser; the site targets modern browsers. Images and the CV retain their original colors.
+The header appearance button offers System (default), Light and Dark. System follows the browser/OS color preference, including live changes. Manual choices are stored locally in the browser; choosing System removes the saved override. A small inline initialization script restores the override before first paint, and CSS handles the default even without JavaScript. The palette lives in `app/globals.css` and applies to all shared components. The native popover and `light-dark()` color function require a current browser; the site targets modern browsers. Images and the CV retain their original colors. In dark mode, linked entry titles use light ink, ordinary links use cool gray, and topic/publication labels use neutral charcoal. Teal is reserved primarily for active controls, hover/focus feedback and the shared callout rule; light mode retains its original colors.
 
 ## Project structure
 

@@ -10,8 +10,8 @@ export function WorkMeta({ tags, kind, draft, period }: {
   return (
     <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-        <span className="font-medium text-accent">{kind}</span>
-        {tags?.map(tag => <span key={tag} className="rounded-sm bg-accent-subtle px-1.5 py-0.5 text-accent wrap-anywhere">{tag}</span>)}
+        <span className="font-medium text-work-kind">{kind}</span>
+        {tags?.map(tag => <span key={tag} className="rounded-sm bg-tag-background px-1.5 py-0.5 text-tag-foreground wrap-anywhere">{tag}</span>)}
         {draft && <span className="text-muted">Draft</span>}
       </div>
       {period !== undefined && <span className="meta-text ml-auto text-right tabular-nums">{period}</span>}

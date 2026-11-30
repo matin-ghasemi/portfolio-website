@@ -10,7 +10,7 @@ export default function PublicationList({ publications, ownName }: { publication
         <article className="min-w-0 space-y-2 py-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-sm bg-accent-subtle px-1.5 py-0.5 text-accent">{type}</span>
+              <span className="rounded-sm bg-tag-background px-1.5 py-0.5 text-tag-foreground">{type}</span>
               {draft && <span className="text-muted">Draft</span>}
             </div>
             <span className="meta-text ml-auto tabular-nums">{year}</span>
