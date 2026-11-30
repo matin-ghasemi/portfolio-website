@@ -1,4 +1,5 @@
 import { content } from "@/lib/content";
+import { themeInitScript } from "@/lib/theme";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -22,7 +23,10 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className="flex min-h-screen flex-col font-sans antialiased"
       >

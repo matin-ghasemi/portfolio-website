@@ -3,22 +3,24 @@
 
 /* Design tokens */
 :root {
+  color-scheme: light;
+
   /* Backgrounds and surfaces */
-  --background: #F8F7F4;
-  --surface: #FFFFFF;
-  --surface-muted: #F0EFEB;
+  --background: light-dark(#F8F7F4, #1C2023);
+  --surface: light-dark(#FFFFFF, #24292D);
+  --surface-muted: light-dark(#F0EFEB, #2C3338);
 
   /* Text colors */
-  --foreground: #20252B;
-  --muted: #5F6F83;
+  --foreground: light-dark(#20252B, #E9E7E1);
+  --muted: light-dark(#5F6F83, #B0BBC6);
 
   /* Brand colors */
-  --accent: #254B56;
-  --accent-hover: #173740;
-  --accent-subtle: #E1EBE9;
+  --accent: light-dark(#254B56, #A3D2D1);
+  --accent-hover: light-dark(#173740, #C3E8E5);
+  --accent-subtle: light-dark(#E1EBE9, #2B4245);
 
   /* Borders */
-  --border: #E1E3E0;
+  --border: light-dark(#E1E3E0, #404A50);
 
   /* Typography: rem-based limits preserve zoom and user font preferences. */
   --type-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -39,6 +41,22 @@
   --layout-page-space: 3rem;
   --layout-section-space: 3rem;
   --layout-subsection-space: 2rem;
+}
+
+/* No explicit preference: follow the browser/operating system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* The native popover is anchored to the header's shared right gutter. */
+.theme-options {
+  position: absolute;
+  inset: 3.75rem max(var(--layout-gutter), calc((100% - var(--layout-site-width)) / 2 + var(--layout-gutter))) auto auto;
+  margin: 0;
+  inline-size: min(10rem, calc(100% - 2 * var(--layout-gutter)));
 }
 
 /* Tailwind CSS theme */

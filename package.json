@@ -10,7 +10,8 @@
     "content:check": "node scripts/sync-content.cjs --check",
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
-    "content:test": "node --test tests/content.test.cjs"
+    "content:test": "node --test tests/content.test.cjs",
+    "theme:test": "node --test tests/theme.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",

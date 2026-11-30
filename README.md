@@ -16,6 +16,7 @@ To validate and export the site:
 ```bash
 npm run content:check
 npm run content:test
+npm run theme:test
 npm run lint
 npm run build
 ```
@@ -23,6 +24,10 @@ npm run build
 Next.js generates `next-env.d.ts` and its route types during development or build. After starting the dev server or building, you can also run `npx tsc --noEmit`.
 
 Serve `out/` with a static HTTP server. Do not use `next start` for a static export.
+
+## Appearance
+
+The header appearance button offers System (default), Light and Dark. System follows the browser/OS color preference, including live changes. Manual choices are stored locally in the browser; choosing System removes the saved override. A small inline initialization script restores the override before first paint, and CSS handles the default even without JavaScript. The palette lives in `app/globals.css` and applies to all shared components. The native popover and `light-dark()` color function require a current browser; the site targets modern browsers. Images and the CV retain their original colors.
 
 ## Project structure
 
@@ -33,7 +38,7 @@ content/         All editable JSON and Markdown
 lib/             Content loading, validation, parsing and TypeScript types
 public/          Public images and documents
 scripts/         One static route synchronization command
-tests/           Automated content tests
+tests/           Automated content and theme tests
 ```
 
 `content/` is the only source of authored content. The server reads it directly using `lib/read-content.cjs`, which is also used by the route synchronization command. There is no generated JSON copy and no per-collection adapter layer. `lib/content.ts` is the server-only application entry point; client components receive the information they need as props.
