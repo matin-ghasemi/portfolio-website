@@ -62,7 +62,7 @@ In `profile.json`, `educationId` and `professionalExperienceId` reference the re
 
 Background uses `skills` (group title and an `items` array), `education`, `experience`, `researchExperience`, `awards`, and `certifications`. Experience records have a free-text `type`, such as Professional, Teaching, or Volunteer. Use `startDate` (YYYY-MM-DD) for sorting, or `year` if only a year is known. A year-only record sorts at January 1 of that year. Use `period` for an optional display label (e.g. `2024–Present`); it does not affect sorting. The display falls back to `year` or `startDate`. Undated entries follow dated entries; equal dates preserve source order. Background initially shows the newest three experiences and records marked `selected: true` for awards and certifications. Research roles appear only in Research experience, separate from individual research outputs. They accept `links` for lab or institutional resources and `relatedWork` references (see below). Experience, awards and certifications expand in place in one list with the disclosure button always below the visible entries. Set `selected: true` to feature an award or certificate.
 
-The included `public/cv.pdf` is a clearly marked, generic CV template. `profile.json` sets `"cvUrl": "/cv.pdf"` and `"cvDraft": true`; the sample links appear only in preview mode. Replace the PDF with a verified CV, then set `cvDraft` to false or remove the flag. Remove the sample PDF if you choose another URL. A local CV link downloads the PDF from Home and the footer; the navigation opens it. An external HTTP(S) CV URL is also accepted, though downloading depends on that host. Static export includes every public asset, so disabling preview hides the sample links but does not remove the PDF file. Academic profile links appear on Research only.
+The included `public/cv.pdf` is a clearly marked, generic CV template. `profile.json` sets `"cvUrl": "/cv.pdf"` and `"cvDraft": true`; the sample links appear only in preview mode. Replace the PDF with a verified CV, then set `cvDraft` to false or remove the flag. Remove the sample PDF if you choose another URL. A local CV link downloads the PDF from Home, Background and the footer; the navigation opens it. An external HTTP(S) CV URL is also accepted, though downloading depends on that host. Static export includes every public asset, so disabling preview hides the sample links but does not remove the PDF file. Academic profile links appear on Research only.
 
 ### Research experience and related work
 
@@ -105,7 +105,7 @@ Create `content/projects/my-project.json`:
 
 The filename is the URL slug, using lowercase letters, numbers and hyphens. `title` and `summary` are required; `year`, `selected`, `draft`, `tags`, `stack` and `links` are optional. Each tag becomes a card topic label and, for visible projects, a filter option. Filters compare tags case-insensitively and remove duplicate tags within a record. Use consistent spelling for display. Stack tags list tools or methods; resource links use the same understated text-link style as profile links (for example GitHub, Paper, or Demo). All project listings use one full-width entry per row. Research records also need `kind`, either `thesis` or `research`. Featured entries appear on Home when `selected` is true. Use an optional `period` for a date range and `startDate` for chronological ordering; `year` is the fallback. Dated entries sort newest first by start date, with year as the fallback; selected work on Home uses the same ordering across both collections.
 
-Edit `contactText` and `email` in `content/profile.json` to update the invitation in the Hero, below the contact links.
+Edit `contactText` and `email` in `content/profile.json` to update the invitation in the Hero’s border-left note, above the contact links. Background uses the same note style for the CV download.
 
 For a detailed article, create a Markdown file with the same name, for example `content/projects/my-project.md`:
 
@@ -148,7 +148,7 @@ Publication records require `id`, `type` (e.g. Journal article or Conference pap
 
 ### Drafts and publishing
 
-The example entries use the same content structure as real entries and have `"draft": true`. Replace their content or add your own records; remove draft flags only when the information is verified. To exclude all draft records and their detail routes, set `"preview": false` in `content/settings.json` and build again. Preview mode adds noindex metadata, draft labels and notices on Home, Background and draft articles; it is not access control. Public assets are still exported, even when no published article references them. Never put confidential information in the repository.
+The example entries use the same content structure as real entries and have `"draft": true`. Replace their content or add your own records; remove draft flags only when the information is verified. To exclude all draft records and their detail routes, set `"preview": false` in `content/settings.json` and build again. Preview mode adds noindex metadata, draft labels and notices on draft articles; it is not access control. Public assets are still exported, even when no published article references them. Never put confidential information in the repository.
 
 ## Validation commands
 

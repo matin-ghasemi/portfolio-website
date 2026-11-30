@@ -1,6 +1,7 @@
 import { content } from "@/lib/content";
 import Image from "next/image";
 import ProfileLinks from "@/components/ui/ProfileLinks";
+import SideNote from "@/components/ui/SideNote";
 import Section from "@/components/layout/Section";
 
 export default function Hero() {
@@ -33,8 +34,12 @@ export default function Hero() {
           </div>
         </div>
         <div id="contact" className="col-span-full min-w-0 text-sm md:col-span-1 md:col-start-1 md:row-start-2">
-          <div id="contact-title"><ProfileLinks /></div>
-          <p className="meta-text mt-1">{content.profile.contactText}</p>
+          <div id="contact-title">
+            <SideNote>
+              <p>{content.profile.contactText}</p>
+              <ProfileLinks />
+            </SideNote>
+          </div>
         </div>
       </div>
     </Section>

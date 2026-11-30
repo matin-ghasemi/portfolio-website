@@ -6,7 +6,8 @@ import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
 import BackgroundList, { BackgroundRow } from "@/components/ui/BackgroundList";
-import PreviewNotice from "@/components/ui/PreviewNotice";
+import SideNote from "@/components/ui/SideNote";
+import ProfileLinks from "@/components/ui/ProfileLinks";
 import ExpandableList from "@/components/ui/ExpandableList";
 
 export const metadata: Metadata = {
@@ -28,12 +29,18 @@ function EntrySection({ title, entries, recent = false }: { title: string; entri
 export default function BackgroundPage() {
   const { education, experience, skills, awards, certifications } = content.background;
   return <PageLayout spacing="sections">
-    <div className="space-y-4"><PageHeading {...content.pages.background} /><PreviewNotice /></div>
+    <div className="space-y-4">
+      <PageHeading {...content.pages.background} />
+      {content.profile.cvUrl && <SideNote>
+        <p>For a downloadable overview of my academic and professional background, see my CV.</p>
+        <ProfileLinks scope="cv" />
+      </SideNote>}
+    </div>
     {skills.length > 0 && <Section labelledBy="skills-title">
       <SectionHeading id="skills-title" title="Skills" />
       <dl className="mt-4 divide-y divide-border border-y border-border">
-        {skills.map(({ title, items }) => <div key={title} className="grid gap-1 py-3 sm:grid-cols-[1fr_2fr]">
-          <dt className="font-medium">{title}</dt><dd>{items.join(" · ")}</dd>
+        {skills.map(({ title, items, draft }) => <div key={title} className="grid gap-1 py-3 sm:grid-cols-[1fr_2fr]">
+          <dt className="font-medium">{title}{draft && <span className="meta-text ml-2">· Draft</span>}</dt><dd>{items.join(" · ")}</dd>
         </div>)}
       </dl>
     </Section>}

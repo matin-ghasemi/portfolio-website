@@ -11,7 +11,7 @@ A personal academic website for potential PhD supervisors and researchers, with 
 | Home | Hero with contact links, CV and invitation, combined interests/background overview, selected research and projects |
 | Research | Introduction and academic profiles, compact research interests, structured publications, lab/role-based research experience with related work links, separate scientific outputs |
 | Projects | Filterable single-column technical work, date/kind/tag/stack metadata, resource links and individual Markdown case studies |
-| Background | Grouped skills, education, typed experience (newest three initially), selected awards and selected certifications with expand controls |
+| Background | CV download note, grouped skills, education, typed experience (newest three initially), selected awards and selected certifications with expand controls |
 | CV | Download link for verified CV; labeled sample in preview mode only |
 
 Keep About and Contact integrated into Home and the footer. Keep `/about`, `/contact`, and `/experience` as compatibility pages with noindex metadata; do not put them in primary navigation. Publications stay inside Research. No blog or extra page is planned without substantive content.
@@ -36,10 +36,10 @@ The server-only `lib/content.ts` calls the shared `lib/read-content.cjs` loader.
 
 ## Latest page refinement decisions
 
-- Preserve the desktop/mobile hero composition, remove the research CTA, put contact links directly below the biography, and merge the contact invitation into the hero. The standalone bottom Contact section is removed; its legacy anchor is retained. Home uses “Current role” in the overview.
-- Academic profile links live on Research only. Home and footer offer email, professional profiles and a CV download. The sample CV is visibly labeled and its links are hidden outside preview mode; replace or remove the public PDF before publishing.
+- Preserve the desktop/mobile hero composition, remove the research CTA, place the contact invitation and links in a shared border-left note directly below the biography (invitation first). The standalone bottom Contact section is removed; its legacy anchor is retained. Home uses “Current role” in the overview.
+- Academic profile links live on Research only. Home and footer offer email, professional profiles and a CV download; Background offers the same CV download in a note below its introduction. The sample CV is visibly labeled and its links are hidden outside preview mode; replace or remove the public PDF before publishing.
 - All work entries use the same minimal metadata treatment: kind, compact topic tags, date, title, summary, quieter stack tags and resource links. JSON uses `tags`, not `types`. Filters are compact, wrap on mobile and compare tags case-insensitively.
-- Research and Projects use the existing border-left note treatment for academic profiles and the GitHub link respectively. Home, Background and draft articles retain preview notices; preview noindex and draft labels remain.
+- Home, Research, Projects and Background reuse SideNote for contact, academic profiles, GitHub and the CV respectively. The general preview notices have been removed from the main pages; draft labels, draft-article notices and preview noindex remain.
 - Research presents introduction, academic profiles, research interests, structured publications, research experience and research work. Publications display type, clickable title, ordered authors (own name emphasized), venue and year. Research experience describes roles and lab responsibilities, with automatically resolved `relatedWork` references; individual scientific outputs remain separate.
 - Background shows grouped skills, education, the latest three dated experiences, selected awards, and selected certifications. Each expandable section now uses one continuous list, with its toggle below all visible rows, a subtle reduced-motion-aware reveal and a collapse action.
 - Keep JSON/Markdown in `content/`, one server loader and one route-sync script. Avoid parallel data copies. No new dependencies.
