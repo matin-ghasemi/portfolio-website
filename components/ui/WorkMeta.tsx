@@ -1,0 +1,28 @@
+import type { WorkCollection, WorkRecord } from "@/lib/types";
+
+export function workKind(entry: WorkRecord, collection: WorkCollection) {
+  return "kind" in entry && entry.kind === "thesis" ? "Thesis" : collection === "research" ? "Research" : "Project";
+}
+
+export function WorkMeta({ tags, kind, draft, period }: {
+  tags?: string[]; kind: string; draft?: boolean; period?: number | string;
+}) {
+  return (
+    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <span className="font-medium text-accent">{kind}</span>
+        {tags?.map(tag => <span key={tag} className="rounded-sm bg-accent-subtle px-1.5 py-0.5 text-accent wrap-anywhere">{tag}</span>)}
+        {draft && <span className="text-muted">Draft</span>}
+      </div>
+      {period !== undefined && <span className="meta-text ml-auto text-right tabular-nums">{period}</span>}
+    </div>
+  );
+}
+
+export function Stack({ tags }: { tags?: string[] }) {
+  if (!tags?.length) return null;
+  return <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+    <span className="text-muted">Stack</span>
+    {tags.map(tag => <span key={tag} className="rounded-sm bg-surface-muted px-1.5 py-0.5 text-xs wrap-anywhere">{tag}</span>)}
+  </div>;
+}

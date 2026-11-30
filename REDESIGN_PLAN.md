@@ -8,11 +8,11 @@ A personal academic website for potential PhD supervisors and researchers, with 
 
 | Page | Responsibility |
 | --- | --- |
-| Home | Portrait, name, credentials, biography, profile links, research interests, featured work and background overview |
-| Research | Scientific motivation, interests, thesis and research projects, publication citations, academic profiles |
-| Projects | Technical work, project summaries and individual Markdown case studies |
-| Background | Education first, then research/professional experience, expertise and qualifications |
-| CV | Optional direct link to a verified PDF or URL |
+| Home | Hero with contact links, CV and invitation, combined interests/background overview, selected research and projects |
+| Research | Introduction and academic profiles, compact research interests, structured publications, lab/role-based research experience with related work links, separate scientific outputs |
+| Projects | Filterable single-column technical work, date/kind/tag/stack metadata, resource links and individual Markdown case studies |
+| Background | Grouped skills, education, typed experience (newest three initially), selected awards and selected certifications with expand controls |
+| CV | Download link for verified CV; labeled sample in preview mode only |
 
 Keep About and Contact integrated into Home and the footer. Keep `/about`, `/contact`, and `/experience` as compatibility pages with noindex metadata; do not put them in primary navigation. Publications stay inside Research. No blog or extra page is planned without substantive content.
 
@@ -32,7 +32,17 @@ Use `content/` as the single author-edited source. JSON holds profile, page desc
 
 The server-only `lib/content.ts` calls the shared `lib/read-content.cjs` loader. It reads, validates, sorts and filters the source directly, resolving profile credentials through IDs in `background.json`. `lib/types.ts` describes the normalized data. `lib/markdown.cjs` parses the limited article dialect. No generated JSON, legacy `data/` adapters, duplicated research/project list components or unused navigation CSS are retained.
 
-`WorkList.tsx` renders both work collections. `WorkDetail.tsx` and `ArticleBody.tsx` provide the shared article presentation. The single route synchronization script creates thin static entry points for articles and deletes obsolete generated routes. Static route generation is deliberately retained to support the existing static-export setup and empty published collections without introducing an unverified routing change. Run sync at startup/build and restart development after editing content. Automated tests live separately in `tests/`.
+`WorkCard.tsx` renders research and project entries on Home and their respective listings. `EntryList.tsx` owns the shared full-width editorial list styling; `ResourceLinks.tsx` gives resource and profile links the same appearance. `ProjectFilter.tsx` filters pre-rendered project entries without importing server content. Research roles and work remain separate; role references resolve to the original research or technical project. Dates, tag arrays, publication metadata, related work and links are validated by the content loader. `WorkDetail.tsx` and `ArticleBody.tsx` provide the shared article presentation. The single route synchronization script creates thin static entry points for articles and deletes obsolete generated routes. Static route generation is deliberately retained to support the existing static-export setup and empty published collections without introducing an unverified routing change. Run sync at startup/build and restart development after editing content. Automated tests live separately in `tests/`.
+
+## Latest page refinement decisions
+
+- Preserve the desktop/mobile hero composition, remove the research CTA, put contact links directly below the biography, and merge the contact invitation into the hero. The standalone bottom Contact section is removed; its legacy anchor is retained. Home uses “Current role” in the overview.
+- Academic profile links live on Research only. Home and footer offer email, professional profiles and a CV download. The sample CV is visibly labeled and its links are hidden outside preview mode; replace or remove the public PDF before publishing.
+- All work entries use the same minimal metadata treatment: kind, compact topic tags, date, title, summary, quieter stack tags and resource links. JSON uses `tags`, not `types`. Filters are compact, wrap on mobile and compare tags case-insensitively.
+- Research and Projects use the existing border-left note treatment for academic profiles and the GitHub link respectively. Home, Background and draft articles retain preview notices; preview noindex and draft labels remain.
+- Research presents introduction, academic profiles, research interests, structured publications, research experience and research work. Publications display type, clickable title, ordered authors (own name emphasized), venue and year. Research experience describes roles and lab responsibilities, with automatically resolved `relatedWork` references; individual scientific outputs remain separate.
+- Background shows grouped skills, education, the latest three dated experiences, selected awards, and selected certifications. Each expandable section now uses one continuous list, with its toggle below all visible rows, a subtle reduced-motion-aware reveal and a collapse action.
+- Keep JSON/Markdown in `content/`, one server loader and one route-sync script. Avoid parallel data copies. No new dependencies.
 
 ## Roadmap
 
@@ -45,7 +55,7 @@ The server-only `lib/content.ts` calls the shared `lib/read-content.cjs` loader.
 | 5. Information architecture | Implemented; mobile portrait beside name |
 | 6. Interior page consistency | Implemented, draft content for realistic layouts |
 | 7. Content architecture | JSON/Markdown migration and whole-project cleanup implemented |
-| 8. Academic and professional content | Next: replace illustrative records with verified details; refine presentation |
+| 8. Academic and professional content | Page structure, cards, filters and expandable sections audited and refined; replace drafts with verified content next |
 | 9. Performance and accessibility | Pending comprehensive audit |
 | 10. Final testing and deployment | Pending full build and release checks |
 
@@ -61,6 +71,6 @@ The server-only `lib/content.ts` calls the shared `lib/read-content.cjs` loader.
 
 - Preferred webfonts are not bundled. Use fallbacks until actual font files are available; do not reintroduce remote font downloads during the build.
 - The Markdown parser supports a limited dialect, not full CommonMark/GFM or LaTeX. Replace it with a maintained Markdown library if richer scientific content is required.
-- No actual CV, thesis text, paper citation, full employment/education history or confirmed project details have been supplied yet; existing drafts are illustrative.
-- The cleanup was tested against the supplied revised Phase 7 archive, not unshared local modifications. Content-system tests are executable without npm dependencies; the complete Next.js build and visual verification require the pinned dependencies, which were unavailable in the cleanup environment.
+- No verified CV, thesis text, paper citation, full employment/education history or confirmed project details have been supplied yet; existing drafts are illustrative.
+- The current review is based on the newly uploaded archive. Content regression tests pass, including chronology and published-to-draft link protection. The complete Next.js build and visual verification require the pinned dependencies; offline install failed and registry DNS was unavailable. Example links point to example.org only for layout demonstration.
 - The prior development hydration warning involving the Paknevis extension is not independently verified. If it recurs, reproduce with the extension disabled before modifying the app.

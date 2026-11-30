@@ -3,6 +3,22 @@
   "kind": "thesis",
   "summary": "An illustrative study of how learned representations could capture relationships among gene expression profiles.",
   "year": 2025,
+  "period": "2024–2025",
+  "startDate": "2024-09-01",
+  "stack": [
+    "Python",
+    "scikit-learn"
+  ],
   "selected": true,
-  "draft": true
+  "draft": true,
+  "links": [
+    {
+      "label": "Paper (example)",
+      "href": "https://example.org/"
+    }
+  ],
+  "tags": [
+    "Bioinformatics",
+    "AI/ML"
+  ]
 }

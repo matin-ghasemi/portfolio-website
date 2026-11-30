@@ -1,16 +1,16 @@
 import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
-import Section from "@/components/layout/Section";
-import SectionHeading from "./SectionHeading";
+import { WorkMeta, Stack, workKind } from "./WorkMeta";
+import { ResourceLinks } from "./ResourceLinks";
 import PageHeading from "./PageHeading";
 import PreviewNotice from "./PreviewNotice";
 import ArticleBody from "./ArticleBody";
-import type { WorkCollection, WorkRecord } from "@/lib/types";
+import type { WorkCollection, WorkRecord, ResearchRecord } from "@/lib/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { content } from "@/lib/content";
+import { content, displayPeriod } from "@/lib/content";
 
-function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHref: "/research" | "/projects"; backLabel: string }) {
+function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord | ResearchRecord; backHref: "/research" | "/projects"; backLabel: string }) {
   const blocks = entry.article ?? [];
   const headings = blocks.filter(block => block.kind === "heading" && block.level === 2);
   return (
@@ -18,7 +18,8 @@ function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHre
       <div className="min-w-0 space-y-4">
         <Link href={backHref} className="text-link inline-flex min-h-11 items-center">← {backLabel}</Link>
         <PageHeading title={entry.title} description={entry.summary} />
-        {(entry.year || entry.draft) && <p className="meta-text">{[entry.year, entry.draft ? "Draft" : null].filter(Boolean).join(" · ")}</p>}
+        <WorkMeta tags={entry.tags} kind={workKind(entry, backHref === "/research" ? "research" : "projects")} draft={entry.draft} period={displayPeriod(entry)} />
+        <Stack tags={entry.stack} />
         {entry.draft && <PreviewNotice />}
       </div>
       {headings.length >= 4 && (
@@ -30,14 +31,7 @@ function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord; backHre
         </nav>
       )}
       <ArticleBody blocks={blocks} />
-      {entry.links?.length ? (
-        <Section labelledBy="resources-title">
-          <SectionHeading id="resources-title" title="Resources" />
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-            {entry.links.map(({ href, label }) => <li key={href} className="min-w-0"><a className="text-link" href={href}>{label}</a></li>)}
-          </ul>
-        </Section>
-      ) : null}
+      <ResourceLinks links={entry.links} />
     </PageLayout>
   );
 }

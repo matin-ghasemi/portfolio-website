@@ -1,7 +1,29 @@
 [
   {
-    "id": "example-citation",
-    "citation": "Example citation format — Author(s). (Year). Article title. Journal or conference. Replace with a verified citation.",
+    "id": "example-journal",
+    "type": "Journal article",
+    "title": "Example: Representation learning for biological data",
+    "venue": "Example Journal of Computational Biology",
+    "authors": [
+      "Alex Example",
+      "Matin Ghasemi",
+      "Jordan Example"
+    ],
+    "year": 2025,
+    "href": "https://example.org/",
+    "draft": true
+  },
+  {
+    "id": "example-conference",
+    "type": "Conference paper",
+    "title": "Example: Evaluating biological feature representations",
+    "venue": "Example Conference on Computational Biology",
+    "authors": [
+      "Matin Ghasemi",
+      "Taylor Example"
+    ],
+    "year": 2024,
+    "href": "https://example.org/",
     "draft": true
   }
 ]

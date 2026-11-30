@@ -16,45 +16,121 @@
   "researchExperience": [
     {
       "id": "example-research-role",
-      "title": "Example research role",
-      "organization": "Example research group",
+      "title": "Example graduate researcher",
+      "organization": "Example Computational Biology Lab",
       "period": "2024–2025",
       "startDate": "2024-01-01",
-      "description": "Placeholder for research responsibilities and collaboration.",
-      "draft": true
+      "description": "Illustrative role: investigated biological data representations, collaborated on experimental design, and maintained reproducible analysis workflows.",
+      "draft": true,
+      "links": [],
+      "relatedWork": [
+        {
+          "collection": "research",
+          "id": "example-thesis"
+        },
+        {
+          "collection": "projects",
+          "id": "example-pipeline"
+        }
+      ]
     }
   ],
-  "professionalExperience": [
+  "experience": [
     {
       "id": "ai-engineer",
-      "title": "AI Engineer"
-    }
-  ],
-  "technicalExpertise": [
+      "title": "AI Engineer",
+      "type": "Professional"
+    },
     {
-      "title": "Programming",
-      "description": "Example: Python, SQL, Git",
+      "id": "example-experience-0",
+      "title": "Example teaching role",
+      "type": "Teaching",
+      "startDate": "2023-01-01",
+      "period": "2023",
       "draft": true
     },
     {
-      "title": "Machine learning",
-      "description": "Example: model evaluation, deep learning, reproducible experiments",
+      "id": "example-experience-1",
+      "title": "Example volunteer role",
+      "type": "Volunteer",
+      "startDate": "2022-01-01",
+      "period": "2022",
       "draft": true
     },
     {
-      "title": "Bioinformatics",
-      "description": "Example: biological data processing and exploratory analysis",
+      "id": "example-experience-2",
+      "title": "Example professional role",
+      "type": "Professional",
+      "startDate": "2021-01-01",
+      "period": "2021",
       "draft": true
     }
   ],
-  "qualifications": [
+  "skills": [
+    {
+      "title": "Developer",
+      "items": [
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "draft": true
+    },
+    {
+      "title": "Researcher",
+      "items": [
+        "Model evaluation",
+        "Bioinformatics"
+      ],
+      "draft": true
+    },
+    {
+      "title": "Product manager",
+      "items": [
+        "Product discovery"
+      ],
+      "draft": true
+    },
+    {
+      "title": "Personal",
+      "items": [
+        "Communication"
+      ],
+      "draft": true
+    }
+  ],
+  "awards": [
+    {
+      "id": "example-award-0",
+      "title": "Example: Selected award",
+      "selected": true,
+      "draft": true,
+      "year": 2025
+    },
+    {
+      "id": "example-award-1",
+      "title": "Example: Additional award",
+      "selected": false,
+      "draft": true,
+      "year": 2023
+    }
+  ],
+  "certifications": [
     {
       "id": "example-workshop",
-      "title": "Example conference workshop",
+      "title": "Example workshop certificate",
       "organization": "Example conference",
       "period": "2025",
       "description": "Placeholder for the workshop topic, role and contribution.",
-      "draft": true
+      "draft": true,
+      "selected": true,
+      "year": 2025
+    },
+    {
+      "id": "example-certificate",
+      "title": "Example additional certificate",
+      "draft": true,
+      "year": 2024
     }
   ]
 }

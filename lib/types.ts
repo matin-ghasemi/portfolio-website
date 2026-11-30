@@ -10,26 +10,31 @@ export type ArticleBlock =
   | { kind: "code"; language: string; text: string }
   | { kind: "image"; src: string; alt: string; caption: string }
   | { kind: "table"; header: InlineToken[][]; rows: InlineToken[][][] };
-export interface WorkRecord extends DraftRecord {
+export interface DatedRecord { period?: string; startDate?: string; year?: number }
+export interface WorkRecord extends DraftRecord, DatedRecord {
+  tags?: string[];
+  stack?: string[];
   id: string;
   title: string;
   summary: string;
-  year?: number;
   selected?: boolean;
   links?: ResourceLink[];
   article?: ArticleBlock[];
 }
 export interface ResearchRecord extends WorkRecord { kind: "thesis" | "research" }
-export type ProjectRecord = WorkRecord;
-export interface Publication extends DraftRecord { id: string; citation: string; year?: number; href?: string }
-export interface BackgroundEntry extends DraftRecord {
-  id: string; title: string; organization?: string; period?: string; startDate?: string; description?: string;
+export interface Publication extends DraftRecord { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string }
+export interface WorkReference { collection: WorkCollection; id: string }
+export interface ResearchExperience extends BackgroundEntry { relatedWork?: WorkReference[] }
+export interface BackgroundEntry extends DraftRecord, DatedRecord {
+  type?: string; selected?: boolean; links?: ResourceLink[];
+  id: string; title: string; organization?: string; description?: string;
 }
-export interface ExpertiseEntry extends DraftRecord { title: string; description: string }
+export interface ExpertiseEntry extends DraftRecord { title: string; items: string[] }
 export interface ResearchInterest extends DraftRecord { id: string; title: string; description: string; question?: string; link?: ResourceLink }
 export interface Profile {
+  contactText: string;
   name: string; title: string; education: string; professionalRole: string;
-  description: string; introduction: string; avatar: string; cvUrl?: string; email: string;
+  description: string; introduction: string; avatar: string; cvUrl?: string; cvDraft?: boolean; email: string;
   social: { github?: string; linkedin?: string; googleScholar?: string; orcid?: string };
 }
 export interface Content {
@@ -38,12 +43,12 @@ export interface Content {
   pages: Record<"research" | "projects" | "background", { title: string; description: string }>;
   interests: ResearchInterest[];
   research: ResearchRecord[];
-  projects: ProjectRecord[];
+  projects: WorkRecord[];
   publications: Publication[];
   background: {
-    education: BackgroundEntry[]; researchExperience: BackgroundEntry[];
-    professionalExperience: BackgroundEntry[]; technicalExpertise: ExpertiseEntry[];
-    qualifications: BackgroundEntry[];
+    education: BackgroundEntry[]; researchExperience: ResearchExperience[];
+    experience: BackgroundEntry[]; skills: ExpertiseEntry[];
+    awards: BackgroundEntry[]; certifications: BackgroundEntry[];
   };
 }
 

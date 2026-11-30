@@ -11,7 +11,7 @@ export default function Header() {
     { label: "Projects", href: "/projects", kind: "page" },
     { label: "Background", href: "/background", kind: "page" },
   ];
-  if (content.profile.cvUrl) navigation.push({ label: "CV", href: content.profile.cvUrl, kind: "document" });
+  if (content.profile.cvUrl) navigation.push({ label: content.profile.cvDraft ? "CV (sample)" : "CV", href: content.profile.cvUrl, kind: "document" });
   return (
     <header className="relative z-50 border-b border-border bg-background">
       <Container>

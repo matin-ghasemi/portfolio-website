@@ -1,5 +1,6 @@
 {
   "name": "Matin Ghasemi",
+  "contactText": "If you’re working on machine learning for biological data or would like to discuss a research opportunity, I’d like to hear from you.",
   "educationId": "msc",
   "professionalExperienceId": "ai-engineer",
   "description": "Exploring the intersection of artificial intelligence and computational biology.",
@@ -11,5 +12,7 @@
     "linkedin": "https://www.linkedin.com/in/itsmatinghasemi",
     "googleScholar": "https://scholar.google.com/citations?user=0u88CnIAAAAJ&hl=en",
     "orcid": "https://orcid.org/0009-0005-1500-7250"
-  }
+  },
+  "cvUrl": "/cv.pdf",
+  "cvDraft": true
 }

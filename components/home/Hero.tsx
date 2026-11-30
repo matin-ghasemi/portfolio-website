@@ -1,13 +1,12 @@
 import { content } from "@/lib/content";
 import Image from "next/image";
-import Link from "next/link";
 import ProfileLinks from "@/components/ui/ProfileLinks";
 import Section from "@/components/layout/Section";
 
 export default function Hero() {
   return (
     <Section labelledBy="intro-title">
-      <div className={`grid items-start gap-x-4 gap-y-6 md:gap-x-10 md:gap-y-4 ${
+      <div className={`grid items-start gap-x-4 gap-y-4 md:gap-x-10 md:gap-y-2 ${
           content.profile.avatar
             ? "grid-cols-[clamp(5rem,26vw,8rem)_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_200px]"
             : "grid-cols-1"
@@ -31,13 +30,11 @@ export default function Hero() {
           </div>
           <div className="col-span-full min-w-0 md:mt-5">
             <p className="max-w-[60ch] lead-text">{content.profile.introduction}</p>
-            <Link href="/research" className="text-link mt-2 inline-flex min-h-11 items-center font-medium">
-              Explore my research
-            </Link>
           </div>
         </div>
         <div id="contact" className="col-span-full min-w-0 text-sm md:col-span-1 md:col-start-1 md:row-start-2">
-          <ProfileLinks />
+          <div id="contact-title"><ProfileLinks /></div>
+          <p className="meta-text mt-1">{content.profile.contactText}</p>
         </div>
       </div>
     </Section>

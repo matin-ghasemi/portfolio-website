@@ -2,6 +2,26 @@
   "title": "Example project: Biological data processing pipeline",
   "summary": "Illustrative engineering project showing how heterogeneous biological data could be prepared for reproducible analysis.",
   "year": 2025,
+  "period": "2024–2025",
+  "startDate": "2024-09-01",
+  "stack": [
+    "Python",
+    "pandas"
+  ],
   "selected": true,
-  "draft": true
+  "draft": true,
+  "links": [
+    {
+      "label": "Repository (example)",
+      "href": "https://example.org/"
+    },
+    {
+      "label": "Paper (example)",
+      "href": "https://example.org/"
+    }
+  ],
+  "tags": [
+    "Bioinformatics",
+    "Software"
+  ]
 }

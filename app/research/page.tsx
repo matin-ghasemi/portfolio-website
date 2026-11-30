@@ -1,13 +1,16 @@
-import WorkList from "@/components/ui/WorkList";
-import { content } from "@/lib/content";
+import BackgroundList from "@/components/ui/BackgroundList";
+import WorkCard from "@/components/ui/WorkCard";
+import EntryList from "@/components/ui/EntryList";
+import { content, workHref } from "@/lib/content";
 import type { Metadata } from "next";
 import ResearchInterestList from "@/components/ui/ResearchInterestList";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
-import PreviewNotice from "@/components/ui/PreviewNotice";
+import SideNote from "@/components/ui/SideNote";
 import ProfileLinks from "@/components/ui/ProfileLinks";
+import PublicationList from "@/components/ui/PublicationList";
 
 export const metadata: Metadata = {
   title: content.pages.research.title,
@@ -15,46 +18,39 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
-  const theses = content.research.filter((entry) => entry.kind === "thesis");
-  const otherWork = content.research.filter((entry) => entry.kind === "research");
+  const roles = content.background.researchExperience.map(role => ({
+    ...role,
+    relatedLinks: (role.relatedWork ?? []).flatMap(ref => {
+      const work = content[ref.collection].find(entry => entry.id === ref.id);
+      return work ? [{ label: work.title, href: workHref(work, ref.collection) ?? `/${ref.collection}#${ref.collection}-${ref.id}` }] : [];
+    }),
+  }));
+  const social = content.profile.social;
   return (
     <PageLayout spacing="sections">
       <div className="space-y-4">
         <PageHeading {...content.pages.research} />
-        <PreviewNotice />
+        {(social.googleScholar || social.orcid) && <SideNote>
+          <p>Find my academic profiles and publication records here.</p>
+          <ProfileLinks scope="academic" />
+        </SideNote>}
       </div>
-      <Section labelledBy="research-topics-title">
+      {content.interests.length > 0 && <Section labelledBy="research-topics-title">
         <SectionHeading id="research-topics-title" title="Research interests" />
         <ResearchInterestList />
-      </Section>
-      {theses.length > 0 && (
-        <Section labelledBy="thesis-title">
-          <SectionHeading id="thesis-title" title="Thesis research" />
-          <WorkList collection="research" entries={theses} />
-        </Section>
-      )}
-      {otherWork.length > 0 && (
-        <Section labelledBy="research-work-title">
-          <SectionHeading id="research-work-title" title="Research projects" />
-          <WorkList collection="research" entries={otherWork} />
-        </Section>
-      )}
-      {content.publications.length > 0 && (
-        <Section labelledBy="publications-title">
-          <SectionHeading id="publications-title" title="Publications" />
-          <ul className="mt-6 divide-y divide-border border-y border-border">
-            {content.publications.map(({ id, citation, href }) => (
-              <li key={id} className="py-4 wrap-anywhere">
-                {href ? <a href={href} className="text-link">{citation}</a> : citation}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-      <Section labelledBy="academic-profiles-title">
-        <SectionHeading id="academic-profiles-title" title="Academic profiles" />
-        <ProfileLinks scope="academic" className="mt-3" />
-      </Section>
+      </Section>}
+      {content.publications.length > 0 && <Section labelledBy="publications-title">
+        <SectionHeading id="publications-title" title="Publications" />
+        <PublicationList publications={content.publications} ownName={content.profile.name} />
+      </Section>}
+      {roles.length > 0 && <Section labelledBy="research-experience-title">
+        <SectionHeading id="research-experience-title" title="Research experience" description="Research positions, collaborations and contributions within academic groups." />
+        <BackgroundList entries={roles} />
+      </Section>}
+      {content.research.length > 0 && <Section labelledBy="research-work-title">
+        <SectionHeading id="research-work-title" title="Research work" description="Thesis research and individual scientific investigations." />
+        <EntryList>{content.research.map(entry => <li key={entry.id}><WorkCard entry={entry} collection="research" /></li>)}</EntryList>
+      </Section>}
     </PageLayout>
   );
 }

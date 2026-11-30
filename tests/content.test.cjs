@@ -70,3 +70,102 @@ test('Content sync, drafts, route lifecycle, stale detection and invalid content
     assert.equal(fs.readFileSync(route('new-work'),'utf8'),'// handwritten');
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
+
+test('Timeline ordering and displayed dates share a single policy', () => {
+  const { compareNewest, displayPeriod } = require('../lib/read-content.cjs');
+  const entries = [
+    { id: 'undated' },
+    { id: 'year-only', year: 2025 },
+    { id: 'exact-date', startDate: '2025-07-12', period: '2025–Present' },
+    { id: 'older', year: 2024 },
+    { id: 'ancient', year: 99 },
+  ];
+  assert.deepEqual(entries.sort(compareNewest).map(e => e.id), ['exact-date', 'year-only', 'older', 'ancient', 'undated']);
+  assert.equal(displayPeriod(entries[0]), '2025–Present');
+  assert.equal(displayPeriod(entries[1]), 2025);
+  assert.equal(displayPeriod({startDate:'2025-07-12'}), '2025-07-12');
+  assert.equal(displayPeriod({}), undefined);
+});
+
+test('Typed content, resource links, date sorting and publication/draft isolation', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-content-audit-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), {recursive: true});
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp,'content',file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp,'content',file),JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    assert.ok(loaded().projects.some(e=>e.tags?.length > 1 && e.stack?.length && e.links?.length));
+    assert.ok(loaded().publications.some(e=>e.draft && e.year && e.href && e.type && e.title && e.venue && e.authors.includes(loaded().profile.name)));
+    assert.equal(loaded().profile.cvUrl, '/cv.pdf');
+    assert.equal(loaded().profile.cvDraft, true);
+    assert.ok(loaded().background.researchExperience[0].relatedWork.length >= 2);
+    const bg = read('background.json');
+    bg.experience.push({id:'recent',title:'New role',type:'Volunteer',year:2026});
+    write('background.json',bg);
+    assert.equal(loaded().background.experience[0].id,'recent');
+    assert.equal(loaded().background.experience.slice(0,3).length,3);
+    assert.equal(loaded().background.awards.filter(e=>e.selected).length,1);
+    assert.equal(loaded().background.certifications.filter(e=>e.selected).length,1);
+    write('projects/new-project.json',{title:'New project',summary:'Description',year:2026,tags:['Software',' software ','AI/ML'],stack:['Python','Python'],links:[{label:'Research detail',href:'/research/example-thesis'}]});
+    assert.deepEqual(loaded().projects[0].tags,['Software','AI/ML']);
+    assert.deepEqual(loaded().projects[0].stack,['Python']);
+    write('settings.json',{preview:false});
+    assert.throws(loaded,/missing or unpublished detail route/);
+    const project = read('projects/new-project.json');
+    project.links=[{label:'Missing repository file',href:'/missing.pdf'}];
+    write('projects/new-project.json',project);
+    assert.throws(loaded,/missing asset/);
+    project.links=[{label:'Repository',href:'https://example.org/'}];
+    write('projects/new-project.json',project);
+    assert.equal(loaded().publications.length,0);
+    assert.equal(loaded().profile.cvUrl, undefined);
+    assert.equal(loaded().projects.length,1);
+    const profile=read('profile.json');
+    write('profile.json',{...profile,professionalExperienceId:'recent'});
+    assert.throws(loaded,/Professional experience entry/);
+    write('profile.json',profile);
+    fs.writeFileSync(path.join(tmp,'content/projects/new-project.md'),'## Details\n\n[Unpublished thesis](/research/example-thesis)\n');
+    assert.throws(loaded,/missing or unpublished detail route/);
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});
+
+
+test('Structured publications, related work references and sample CV visibility', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-refinements-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), {recursive: true});
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp,'content',file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp,'content',file),JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    const publications = read('publications.json');
+    write('publications.json', [{...publications[0], authors: []}]);
+    assert.throws(loaded, /at least one author required/);
+    write('publications.json', publications);
+    const background = read('background.json');
+    const role = background.researchExperience[0];
+    const original = role.relatedWork;
+    role.relatedWork = [{collection:'projects',id:'missing'}];
+    write('background.json',background);
+    assert.throws(loaded,/missing or unpublished related work/);
+    role.relatedWork = [original[0],original[0]];
+    write('background.json',background);
+    assert.throws(loaded,/duplicate related work/);
+    role.relatedWork = original;
+    role.draft = false;
+    write('background.json',background);
+    write('settings.json',{preview:false});
+    assert.throws(loaded,/missing or unpublished related work/);
+    role.draft = true;
+    write('background.json',background);
+    assert.equal(loaded().profile.cvUrl,undefined);
+    const profile = read('profile.json');
+    write('profile.json',{...profile,cvDraft:false});
+    assert.equal(loaded().profile.cvUrl,'/cv.pdf');
+    write('profile.json',{...profile,cvDraft:'true'});
+    assert.throws(loaded,/expected boolean/);
+    write('profile.json',profile);
+    write('settings.json',{preview:true});
+    write('projects/old-schema.json',{title:'Old schema',summary:'Description',types:['Software']});
+    assert.throws(loaded,/replace types with tags/);
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});

@@ -209,6 +209,15 @@ body {
   }
 }
 
+/* New rows gently enter the existing list; no height animation or nested list. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-entry { animation: reveal-entry 180ms ease-out both; }
+  @keyframes reveal-entry {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
