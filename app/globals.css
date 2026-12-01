@@ -301,17 +301,30 @@ body {
   isolation: isolate;
   aspect-ratio: 1040 / 1213;
 }
+.home-hero__portrait-fill,
 .home-hero__portrait-ring {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   aspect-ratio: 1;
-  border: clamp(2px, 0.25vw, 3px) solid color-mix(in srgb, var(--accent) 72%, var(--background));
+  box-sizing: border-box;
   border-radius: 50%;
+  border: clamp(2px, 0.25vw, 3px) solid color-mix(in srgb, var(--accent) 72%, var(--background));
+}
+.home-hero__portrait-fill {
+  z-index: 0;
   background: color-mix(in srgb, var(--accent-subtle) 55%, var(--background));
+}
+.home-hero__portrait-ring {
+  z-index: 2;
+  /* Restore the lower stroke above the clipped portrait without drawing
+     the upper arc across the head. Both arcs use the same circle geometry. */
+  clip-path: inset(50% 0 0 0);
+  pointer-events: none;
 }
 .home-hero__portrait-image {
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: block;
   inline-size: 100%;
