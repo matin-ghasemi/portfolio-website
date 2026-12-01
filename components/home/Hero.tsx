@@ -5,41 +5,44 @@ import SideNote from "@/components/ui/SideNote";
 import Section from "@/components/layout/Section";
 
 export default function Hero() {
+  const { profile } = content;
+
   return (
     <Section labelledBy="intro-title">
-      <div className={`grid items-start gap-x-4 gap-y-4 md:gap-x-10 md:gap-y-2 ${
-          content.profile.avatar
-            ? "grid-cols-[clamp(5rem,26vw,8rem)_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_200px]"
-            : "grid-cols-1"
-        }`}>
-        {content.profile.avatar && (
-          <Image
-            src={content.profile.avatar}
-            alt={`Portrait of ${content.profile.name}`}
-            width={200}
-            height={200}
-            preload
-            className="aspect-square h-auto w-full min-w-0 rounded-sm object-cover md:col-start-2 md:row-span-2 md:row-start-1"
-          />
-        )}
-        <div className="contents md:col-start-1 md:row-start-1 md:block md:min-w-0">
-          <div className="min-w-0 self-center">
-            <h1 id="intro-title" className="page-title text-2xl sm:text-3xl md:text-[length:var(--type-page-title)]">
-              {content.profile.name}
-            </h1>
-            <p className="mt-1 text-sm text-muted sm:text-base md:mt-2">{content.profile.title}</p>
-          </div>
-          <div className="col-span-full min-w-0 md:mt-5">
-            <p className="max-w-[60ch] lead-text">{content.profile.introduction}</p>
-          </div>
+      <div className={`home-hero${profile.avatar ? " home-hero--portrait" : ""}`}>
+        <div className="home-hero__identity">
+          <h1 id="intro-title" className="home-hero__name">
+            {profile.name}
+          </h1>
+          <p className="home-hero__role">{profile.title}</p>
         </div>
-        <div id="contact" className="col-span-full min-w-0 text-sm md:col-span-1 md:col-start-1 md:row-start-2">
-          <div id="contact-title">
-            <SideNote>
-              <p>{content.profile.contactText}</p>
-              <ProfileLinks />
-            </SideNote>
+
+        {profile.avatar && (
+          <div className="home-hero__portrait">
+            <div className="home-hero__portrait-art">
+              <div className="home-hero__portrait-ring" aria-hidden="true" />
+              <Image
+                src={profile.avatar}
+                alt={`Portrait of ${profile.name}`}
+                width={1040}
+                height={1213}
+                preload
+                sizes="(min-width: 64rem) 350px, (min-width: 48rem) 32vw, (min-width: 27rem) 224px, (min-width: 21.25rem) 52vw, 176px"
+                className="home-hero__portrait-image"
+              />
+            </div>
           </div>
+        )}
+
+        <div className="home-hero__intro">
+          <p className="lead-text">{profile.introduction}</p>
+        </div>
+
+        <div id="contact" className="home-hero__contact">
+          <div id="contact-title">
+            <SideNote><p>{profile.contactText}</p></SideNote>
+          </div>
+          <ProfileLinks variant="icons" />
         </div>
       </div>
     </Section>
