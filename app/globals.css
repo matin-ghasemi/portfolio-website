@@ -504,7 +504,7 @@ body {
   gap: var(--space-2);
   overflow-wrap: anywhere;
 }
-.home-project-grid, .projects-grid {
+.home-project-grid, .projects-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
@@ -512,14 +512,14 @@ body {
   padding: 0;
   list-style: none;
 }
-.home-project-grid > li, .projects-grid > li { min-inline-size: 0; }
+.home-project-grid > li, .projects-list > li { min-inline-size: 0; }
 .project-card {
   display: grid;
   align-content: start;
   gap: var(--space-2);
   min-inline-size: 0;
 }
-.project-card__heading, .project-card__body {
+.project-card__heading, .project-card__body, .project-card__information {
   min-inline-size: 0;
   display: grid;
   align-content: start;
@@ -549,10 +549,12 @@ body {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
-/* Keep resources on the left and tools on the right. Groups can move to
-   another line independently; their contents can wrap within the card. */
+/* Start each flex line on the right with tools, at every viewport width.
+   When the groups fit, links sit left and tools right; otherwise tools
+   occupy the first row. Both groups can wrap internally. */
 .project-card__footer {
   display: flex;
+  flex-direction: row-reverse;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -572,13 +574,8 @@ body {
   align-items: center;
   margin-inline-start: auto;
 }
-/* On mobile, start the right-to-left flex line with the noninteractive tools.
-   If both groups fit, links still sit on the left. If they wrap, tools come first. */
-@media (max-width: 47.999rem) {
-  .home-project-grid .project-card__footer, .projects-grid .project-card__footer { flex-direction: row-reverse; }
-  .home-project-grid .project-card__stack, .projects-grid .project-card__stack { order: -1; }
-  .home-project-grid .project-card__footer > .compact-resource-links, .projects-grid .project-card__footer > .compact-resource-links { margin-inline-end: auto; }
-}
+.project-card__footer > .compact-resource-links { margin-inline-end: auto; }
+
 .compact-resource-links {
   display: flex;
   flex-wrap: wrap;
@@ -638,10 +635,10 @@ body {
 .project-cover figcaption { overflow-wrap: anywhere; }
 @media (min-width: 48rem) {
   .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-  .home-project-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
-  .home-project-grid--single, .projects-grid--single { grid-template-columns: minmax(0, 1fr); }
+  .home-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+  .home-project-grid--single { grid-template-columns: minmax(0, 1fr); }
   /* A lone visual card uses the same width as a card in the two-column grid. */
-  .home-project-grid--single .project-card--visual, .projects-grid--single .project-card--visual {
+  .home-project-grid--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
 }
@@ -776,7 +773,21 @@ body {
   .timeline-list { --timeline-indent: var(--space-8); }
 }
 
-/* The Projects index uses the same visual grid and card rhythm as Home. */
+/* Projects is an editorial list on desktop and image-first on mobile.
+   Home and Academic retain their existing gallery compositions. */
+@media (min-width: 48rem) {
+  .projects-list { gap: 0; border-block-start: 1px solid var(--border); }
+  .projects-list > li { padding-block: var(--space-6); }
+  .projects-list > li + li { border-block-start: 1px solid var(--border); }
+  .projects-list > li:last-child { padding-block-end: 0; }
+  .project-card--horizontal {
+    grid-template-columns: minmax(0, min(34%, 20rem)) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .project-card--horizontal > .project-cover { margin-block-end: 0; }
+}
+
 .projects-collection, .projects-filter {
   display: grid;
   min-inline-size: 0;

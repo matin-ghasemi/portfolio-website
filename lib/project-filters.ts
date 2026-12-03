@@ -1,10 +1,9 @@
-/** Topic filters are useful only when the collection is large enough to browse. */
-export const MIN_FILTER_PROJECTS = 6;
+/** Offer topic filters whenever a tag can narrow the visible collection. */
 type TaggedProject = { tags: readonly string[] };
 const keyFor = (tag: string) => tag.trim().toLowerCase();
 
 export function projectTagOptions(projects: readonly TaggedProject[]) {
-  if (projects.length < MIN_FILTER_PROJECTS) return [];
+  if (projects.length < 2) return [];
   const topics = new Map<string, { key: string; label: string; count: number }>();
   for (const project of projects) {
     const seen = new Set<string>();

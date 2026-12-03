@@ -21,7 +21,7 @@ export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
       </fieldset>
       <p role="status" className="meta-text">{visible.length} of {cards.length} projects</p>
     </div>}
-    <ul className={`projects-grid${visible.length === 1 ? " projects-grid--single" : ""}`} aria-label="Projects" role="list">
+    <ul className="projects-list" aria-label="Projects" role="list">
       {visible.map(item => <li key={item.id}>{item.card}</li>)}
     </ul>
   </div>;
