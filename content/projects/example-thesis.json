@@ -20,5 +20,7 @@
   "tags": [
     "Bioinformatics",
     "AI/ML"
-  ]
+  ],
+  "legacyResearchRoute": true,
+  "academicSelected": true
 }

@@ -5,19 +5,19 @@ import { ResourceLinks } from "./ResourceLinks";
 import PageHeading from "./PageHeading";
 import PreviewNotice from "./PreviewNotice";
 import ArticleBody from "./ArticleBody";
-import type { WorkCollection, WorkRecord, ResearchRecord } from "@/lib/types";
+import type { WorkRecord } from "@/lib/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { content, displayPeriod } from "@/lib/content";
+import { content, displayPeriod, projectResources } from "@/lib/content";
 
-function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord | ResearchRecord; backHref: "/research" | "/projects"; backLabel: string }) {
+function WorkDetail({ entry }: { entry: WorkRecord }) {
   const blocks = entry.article ?? [];
   const headings = blocks.filter(block => block.kind === "heading" && block.level === 2);
   return (
     <PageLayout spacing="sections">
       <div className="min-w-0 space-y-4">
-        <Link href={backHref} className="text-link inline-flex min-h-11 items-center">← {backLabel}</Link>
-        <EntryMeta tags={entry.tags} kind={workKind(entry, backHref === "/research" ? "research" : "projects")} draft={entry.draft} period={displayPeriod(entry)} />
+        <Link href="/projects" className="text-link inline-flex min-h-11 items-center">← All projects</Link>
+        <EntryMeta tags={entry.tags} kind={workKind(entry)} draft={entry.draft} period={displayPeriod(entry)} />
         <PageHeading title={entry.title} description={entry.summary} />
         <Stack tags={entry.stack} />
         {entry.draft && <PreviewNotice />}
@@ -31,21 +31,20 @@ function WorkDetail({ entry, backHref, backLabel }: { entry: WorkRecord | Resear
         </nav>
       )}
       <ArticleBody blocks={blocks} />
-      <ResourceLinks links={entry.links} />
+      <ResourceLinks links={projectResources(entry)} />
     </PageLayout>
   );
 }
 /** A single implementation for every generated detail route. */
-export function createWorkPage(collection: WorkCollection, id: string) {
-  const entry = content[collection].find(item => item.id === id && item.article?.length);
-  const label = collection === "research" ? "research" : "projects";
+export function createWorkPage(id: string) {
+  const entry = content.projects.find(item => item.id === id && item.article?.length);
   const metadata: Metadata = entry
     ? { title: entry.title, description: entry.summary }
-    : { title: label === "research" ? "Research" : "Projects" };
+    : { title: "Projects" };
 
   function Page() {
     if (!entry) notFound();
-    return <WorkDetail entry={entry} backHref={`/${collection}`} backLabel={`All ${label}`} />;
+    return <WorkDetail entry={entry} />;
   }
 
   return { metadata, Page };

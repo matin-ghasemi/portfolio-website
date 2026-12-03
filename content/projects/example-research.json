@@ -10,5 +10,7 @@
   "draft": true,
   "tags": [
     "Bioinformatics"
-  ]
+  ],
+  "legacyResearchRoute": true,
+  "academicSelected": false
 }

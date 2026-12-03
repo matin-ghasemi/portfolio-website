@@ -12,6 +12,9 @@ export type ArticleBlock =
   | { kind: "table"; header: InlineToken[][]; rows: InlineToken[][][] };
 export interface DatedRecord { period?: string; startDate?: string; year?: number }
 export interface WorkRecord extends DraftRecord, DatedRecord {
+  kind?: "thesis" | "research" | "engineering" | "personal";
+  academicSelected?: boolean;
+  legacyResearchRoute?: boolean;
   tags?: string[];
   stack?: string[];
   id: string;
@@ -21,12 +24,11 @@ export interface WorkRecord extends DraftRecord, DatedRecord {
   links?: ResourceLink[];
   article?: ArticleBlock[];
 }
-export interface ResearchRecord extends WorkRecord { kind: "thesis" | "research" }
-export interface Publication extends DraftRecord { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string }
+export interface Publication extends DraftRecord { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string; relatedProjectId?: string }
 export interface WorkReference { collection: WorkCollection; id: string }
 export interface ResearchExperience extends BackgroundEntry { relatedWork?: WorkReference[] }
 export interface BackgroundEntry extends DraftRecord, DatedRecord {
-  type?: string; selected?: boolean; links?: ResourceLink[];
+  type?: string; selected?: boolean; links?: ResourceLink[]; scope?: "academic" | "professional";
   id: string; title: string; organization?: string; description?: string;
 }
 export interface ExpertiseEntry extends DraftRecord { title: string; items: string[] }
@@ -40,17 +42,16 @@ export interface Profile {
 export interface Content {
   preview: boolean;
   profile: Profile;
-  pages: Record<"research" | "projects" | "background", { title: string; description: string }>;
+  pages: Record<"academic" | "projects" | "experience", { title: string; description: string }>;
   interests: ResearchInterest[];
-  research: ResearchRecord[];
   projects: WorkRecord[];
   publications: Publication[];
   background: {
     education: BackgroundEntry[]; researchExperience: ResearchExperience[];
     experience: BackgroundEntry[]; skills: ExpertiseEntry[];
-    awards: BackgroundEntry[]; certifications: BackgroundEntry[];
+    awards: BackgroundEntry[]; certifications: BackgroundEntry[]; academicActivities: BackgroundEntry[];
   };
 }
 
-export type WorkCollection = "research" | "projects";
+export type WorkCollection = "projects";
 export type NavigationItem = { label: string; href: string; kind: "page" | "document" };

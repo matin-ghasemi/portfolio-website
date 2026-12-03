@@ -8,9 +8,9 @@ import ThemeToggle from "./ThemeToggle";
 export default function Header() {
   const navigation: NavigationItem[] = [
     { label: "Home", href: "/", kind: "page" },
-    { label: "Research", href: "/research", kind: "page" },
+    { label: "Academic", href: "/academic", kind: "page" },
     { label: "Projects", href: "/projects", kind: "page" },
-    { label: "Background", href: "/background", kind: "page" },
+    { label: "Experience", href: "/experience", kind: "page" },
   ];
   if (content.profile.cvUrl) navigation.push({ label: content.profile.cvDraft ? "CV (sample)" : "CV", href: content.profile.cvUrl, kind: "document" });
   return (

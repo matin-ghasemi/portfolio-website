@@ -29,16 +29,20 @@ test('Content sync, drafts, route lifecycle, stale detection and invalid content
     const loaded = () => loadContent(tmp);
     const route = id => path.join(tmp,'app/projects',id,'page.tsx');
     assert.equal(run('--check').status,0);
+    assert.equal(loaded().projects.length,4);
+    assert.equal(loaded().projects.find(entry => entry.id === 'example-thesis').kind, 'thesis');
+    assert.equal(fs.existsSync(route('example-thesis')),true);
+    assert.match(fs.readFileSync(path.join(tmp,'app/research/example-thesis/page.tsx'),'utf8'), /href="\/projects\/example-thesis"/);
     assert.equal(loaded().profile.title, 'AI Engineer · MSc in Bioinformatics');
     assert.equal(fs.existsSync(path.join(tmp, 'data')), false);
     write('content/settings.json',{preview:false});
     assert.notEqual(run('--check').status,0);
     assert.equal(run().status,0);
     assert.equal(loaded().projects.length,0);
-    assert.equal(loaded().research.length,0);
     assert.equal(loaded().publications.length,0);
     assert.equal(loaded().background.education.length,1);
     assert.equal(fs.existsSync(route('example-pipeline')),false);
+    assert.equal(fs.existsSync(route('example-thesis')),false);
     assert.equal(fs.existsSync(path.join(tmp,'app/research/example-thesis/page.tsx')),false);
     const profile = JSON.parse(fs.readFileSync(path.join(tmp, 'content/profile.json'), 'utf8'));
     write('content/profile.json', { ...profile, educationId: 'missing' });
@@ -53,7 +57,7 @@ test('Content sync, drafts, route lifecycle, stale detection and invalid content
     fs.writeFileSync(path.join(tmp,'content/projects/new-work.md'),'## Approach\n\nA description.\n');
     assert.equal(run().status,0);
     assert.equal(fs.existsSync(route('new-work')),true);
-    assert.match(fs.readFileSync(route('new-work'), 'utf8'), /createWorkPage\("projects", "new-work"\)/);
+    assert.match(fs.readFileSync(route('new-work'), 'utf8'), /createWorkPage\("new-work"\)/);
     assert.equal(fs.existsSync(path.join(tmp, 'data')), false);
     assert.equal(loaded().projects[0].id,'new-work');
     assert.equal(run('--check').status,0);
@@ -105,8 +109,9 @@ test('Typed content, resource links, date sorting and publication/draft isolatio
     assert.equal(loaded().background.experience[0].id,'recent');
     assert.equal(loaded().background.experience.slice(0,3).length,3);
     assert.equal(loaded().background.awards.filter(e=>e.selected).length,1);
-    assert.equal(loaded().background.certifications.filter(e=>e.selected).length,1);
-    write('projects/new-project.json',{title:'New project',summary:'Description',year:2026,tags:['Software',' software ','AI/ML'],stack:['Python','Python'],links:[{label:'Research detail',href:'/research/example-thesis'}]});
+    assert.equal(loaded().background.academicActivities.filter(e=>e.selected).length,1);
+    assert.equal(loaded().background.certifications.some(e=>e.id==='example-workshop'),false);
+    write('projects/new-project.json',{title:'New project',summary:'Description',year:2026,tags:['Software',' software ','AI/ML'],stack:['Python','Python'],links:[{label:'Research detail',href:'/projects/example-thesis'}]});
     assert.deepEqual(loaded().projects[0].tags,['Software','AI/ML']);
     assert.deepEqual(loaded().projects[0].stack,['Python']);
     write('settings.json',{preview:false});
@@ -124,7 +129,7 @@ test('Typed content, resource links, date sorting and publication/draft isolatio
     write('profile.json',{...profile,professionalExperienceId:'recent'});
     assert.throws(loaded,/Professional experience entry/);
     write('profile.json',profile);
-    fs.writeFileSync(path.join(tmp,'content/projects/new-project.md'),'## Details\n\n[Unpublished thesis](/research/example-thesis)\n');
+    fs.writeFileSync(path.join(tmp,'content/projects/new-project.md'),'## Details\n\n[Unpublished thesis](/projects/example-thesis)\n');
     assert.throws(loaded,/missing or unpublished detail route/);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
@@ -167,5 +172,56 @@ test('Structured publications, related work references and sample CV visibility'
     write('settings.json',{preview:true});
     write('projects/old-schema.json',{title:'Old schema',summary:'Description',types:['Software']});
     assert.throws(loaded,/replace types with tags/);
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});
+
+
+test('Unified project types, academic selection and publication references', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-unified-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), {recursive: true});
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp,'content',file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp,'content',file), JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    assert.deepEqual(Object.keys(loaded().pages).sort(), ['academic','experience','projects']);
+    assert.equal(loaded().projects.filter(p=>p.academicSelected).length, 1);
+    assert.equal(loaded().projects.filter(p=>p.selected).length, 2);
+    assert.equal(loaded().research, undefined);
+    assert.ok(loaded().background.researchExperience.every(r=>r.relatedWork.every(ref=>ref.collection==='projects')));
+    const pubs = read('publications.json');
+    pubs[0].relatedProjectId = 'example-thesis';
+    write('publications.json', pubs);
+    assert.equal(loaded().publications[0].relatedProjectId, 'example-thesis');
+    pubs[0].relatedProjectId = 'missing';
+    write('publications.json', pubs);
+    assert.throws(loaded, /missing or unpublished related project/);
+    pubs[0].relatedProjectId = 'example-thesis';
+    pubs[0].draft = false;
+    write('publications.json', pubs);
+    write('settings.json', {preview:false});
+    assert.throws(loaded, /missing or unpublished related project/);
+    pubs[0].draft = true;
+    write('publications.json', pubs);
+    assert.equal(loaded().projects.length,0);
+    assert.equal(loaded().background.academicActivities.length,0);
+    write('settings.json', {preview:true});
+    const thesis = read('projects/example-thesis.json');
+    write('projects/example-thesis.json', {...thesis, kind:'invalid'});
+    assert.throws(loaded, /invalid project kind/);
+    write('projects/example-thesis.json', {...thesis, academicSelected:'true'});
+    assert.throws(loaded, /expected boolean/);
+    write('projects/example-thesis.json', thesis);
+    const bg = read('background.json');
+    bg.awards[0].scope = 'academic';
+    write('background.json', bg);
+    assert.equal(loaded().background.awards[0].scope,'academic');
+    bg.awards[0].scope = 'invalid';
+    write('background.json', bg);
+    assert.throws(loaded, /scope must be academic or professional/);
+    delete bg.awards[0].scope;
+    write('background.json', bg);
+    fs.mkdirSync(path.join(tmp,'content/research'));
+    write('research/example-thesis.json',thesis);
+    assert.throws(loaded, /move research entries into content\/projects/);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });

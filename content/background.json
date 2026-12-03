@@ -25,7 +25,7 @@
       "links": [],
       "relatedWork": [
         {
-          "collection": "research",
+          "collection": "projects",
           "id": "example-thesis"
         },
         {
@@ -117,6 +117,14 @@
   ],
   "certifications": [
     {
+      "id": "example-certificate",
+      "title": "Example additional certificate",
+      "draft": true,
+      "year": 2024
+    }
+  ],
+  "academicActivities": [
+    {
       "id": "example-workshop",
       "title": "Example workshop certificate",
       "organization": "Example conference",
@@ -125,12 +133,6 @@
       "draft": true,
       "selected": true,
       "year": 2025
-    },
-    {
-      "id": "example-certificate",
-      "title": "Example additional certificate",
-      "draft": true,
-      "year": 2024
     }
   ]
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const cards = content.projects.map(entry => ({ id: entry.id, tags: entry.tags ?? [], card: <WorkCard entry={entry} collection="projects" heading="h2" /> }));
+  const cards = content.projects.map(entry => ({ id: entry.id, tags: entry.tags ?? [], card: <WorkCard entry={entry} heading="h2" /> }));
   return (
     <PageLayout spacing="sections">
       <div className="space-y-4">

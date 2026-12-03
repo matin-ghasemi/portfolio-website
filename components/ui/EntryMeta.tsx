@@ -1,7 +1,7 @@
-import type { WorkCollection, WorkRecord } from "@/lib/types";
+import type { WorkRecord } from "@/lib/types";
 
-export function workKind(entry: WorkRecord, collection: WorkCollection) {
-  return "kind" in entry && entry.kind === "thesis" ? "Thesis" : collection === "research" ? "Research" : "Project";
+export function workKind(entry: WorkRecord) {
+  return entry.kind ? ({ thesis: "Thesis", research: "Research", engineering: "Engineering", personal: "Personal" } as const)[entry.kind] : "Project";
 }
 
 export function EntryMeta({ tags, kind, draft, period }: {

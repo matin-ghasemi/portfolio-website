@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LegacyContactPage() {
-  return <LegacyPage title="Contact" message="My email and professional profiles are available on the homepage and in the footer. Academic profiles are on the Research page." href="/#contact-title" label="Find my contact details" />;
+  return <LegacyPage title="Contact" message="My email and professional profiles are available on the homepage and in the footer. Academic profiles are on the Academic page." href="/#contact-title" label="Find my contact details" />;
 }
