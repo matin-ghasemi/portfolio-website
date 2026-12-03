@@ -678,6 +678,18 @@ body {
   overflow-wrap: anywhere;
 }
 .academic-record__organization { color: var(--muted); }
+
+.academic-record__header--education {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.academic-record__header--education .academic-record__facts {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  justify-items: end;
+  text-align: end;
+}
 .academic-publication__title { color: var(--heading-link); text-decoration: none; }
 .academic-publication__title:hover, .academic-publication__title:focus-visible {
   color: var(--accent-hover);
@@ -771,9 +783,9 @@ body {
 .education-timeline .academic-record__facts {
   display: grid;
   gap: var(--space-1);
-  justify-content: start;
-  justify-items: start;
-  text-align: start;
+  justify-content: end;
+  justify-items: end;
+  text-align: end;
   min-inline-size: 0;
 }
 .education-timeline .academic-record__gpa { overflow-wrap: anywhere; }
