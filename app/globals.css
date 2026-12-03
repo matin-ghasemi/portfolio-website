@@ -168,9 +168,6 @@ body {
 .content-stack { gap: var(--space-2); }
 .page-introduction { gap: var(--space-3); }
 .compact-entry { gap: var(--space-2); padding-block: var(--space-4); }
-@media (min-width: 40rem) {
-  .background-entry { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); }
-}
 .article-flow { gap: var(--space-3); }
 .article-flow > * { min-inline-size: 0; margin-block: 0; }
 .article-flow > h2:not(:first-child) { margin-block-start: var(--space-3); }
@@ -656,11 +653,25 @@ body {
 .project-card--visual > .project-cover { margin-block-end: var(--space-1); }
 
 /* Academic history and citations: same editorial rhythm as project cards. */
-.academic-record__header {
+/* Shared dated entry headers: metadata stays at the upper right at every width.
+   Cap the date column so long labels cannot squeeze out the title. */
+.dated-entry-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1) var(--space-4);
   align-items: start;
+  gap: var(--space-1) var(--space-3);
+  min-inline-size: 0;
+}
+.dated-entry-header:has(> .dated-entry-header__date) {
+  grid-template-columns: minmax(0, 1fr) fit-content(min(40%, 12rem));
+}
+.dated-entry-header > * { min-inline-size: 0; }
+.dated-entry-header__date {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: end;
+  overflow-wrap: anywhere;
 }
 .academic-record__identity, .academic-publication__citation {
   display: grid;
@@ -679,17 +690,6 @@ body {
 }
 .academic-record__organization { color: var(--muted); }
 
-.academic-record__header--education {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-.academic-record__header--education .academic-record__facts {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  justify-self: end;
-  justify-items: end;
-  text-align: end;
-}
 .academic-publication__title { color: var(--heading-link); text-decoration: none; }
 .academic-publication__title:hover, .academic-publication__title:focus-visible {
   color: var(--accent-hover);
@@ -697,16 +697,12 @@ body {
   text-underline-offset: 0.18em;
 }
 .academic-record__date { overflow-wrap: anywhere; }
-@media (min-width: 40rem) {
-  .academic-record__header { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); }
-  .academic-record__date { text-align: end; }
-}
 
 /* Compact education details and inline scholarly citations. */
 .academic-organization-line { display: flex; align-items: baseline; gap: var(--space-2); }
 .academic-organization-line svg { flex: none; align-self: flex-start; margin-block-start: 0.2em; }
 .academic-organization-line span { min-inline-size: 0; overflow-wrap: anywhere; }
-.academic-record__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.academic-record__facts { display: grid; gap: var(--space-1); justify-items: end; text-align: end; min-inline-size: 0; }
 .academic-record__gpa strong, .academic-record__note strong { color: var(--foreground); font-weight: 600; }
 .education-details { display: grid; gap: var(--space-1); font-size: 0.9375rem; line-height: 1.5; }
 .education-details > div { display: grid; gap: var(--space-1) var(--space-3); }
@@ -714,14 +710,10 @@ body {
 .education-details dd { min-inline-size: 0; overflow-wrap: anywhere; }
 .academic-record__note { font-size: var(--type-small); color: var(--muted); overflow-wrap: anywhere; }
 .academic-publication { gap: var(--space-1); }
-.academic-publication__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
-.academic-publication__header h3 { flex: 1 1 22rem; min-inline-size: 0; }
-.academic-publication__year { flex: none; }
 .academic-publication__citation p { max-inline-size: none; }
 .academic-citation__venue { color: var(--muted); }
 .academic-citation__type { font-size: var(--type-small); }
 @media (min-width: 40rem) {
-  .academic-record__facts { justify-content: flex-end; text-align: end; }
   .education-details > div { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; }
 }
 
@@ -745,7 +737,7 @@ body {
   min-inline-size: 0;
   padding-inline-start: var(--timeline-indent);
 }
-/* Align the marker with the degree title, including preview-labelled entries. */
+/* Align the marker with the record title, including preview-labelled entries. */
 .timeline-list > li:has(.academic-record__identity > .meta-text) {
   --timeline-marker-top: calc(0.375rem + var(--type-small) * 1.5 + var(--space-1));
 }
@@ -778,22 +770,8 @@ body {
   background: color-mix(in srgb, var(--accent) 75%, var(--background));
   pointer-events: none;
 }
-.education-timeline .academic-record { padding-block: 0; }
-/* A date and GPA are one fact group, stacked even when space is plentiful. */
-.education-timeline .academic-record__facts {
-  display: grid;
-  gap: var(--space-1);
-  justify-content: end;
-  justify-items: end;
-  text-align: end;
-  min-inline-size: 0;
-}
-.education-timeline .academic-record__gpa { overflow-wrap: anywhere; }
+.academic-timeline .academic-record { padding-block: 0; }
+.academic-record__gpa { overflow-wrap: anywhere; }
 @media (min-width: 40rem) {
   .timeline-list { --timeline-indent: var(--space-8); }
-  .education-timeline .academic-record__facts {
-    justify-content: end;
-    justify-items: end;
-    text-align: end;
-  }
 }

@@ -105,3 +105,7 @@ Final responsive refinement validation: all 11 existing content/theme tests and 
 Education refinement: replace horizontal entry dividers with a theme-aware chronological timeline; stack GPA beneath the period on desktop and mobile; retain university icon, thesis, coursework, description, draft markers and resources. Education notes are no longer rendered; existing content is preserved. Other academic sections remain unchanged.
 
 Education timeline validation: content sync check and all 13 content/theme tests passed. 60 isolated Chromium layout checks across six viewport widths, two themes and five content states passed; verified stacked GPA, note removal, single-entry rail behavior and no education-section horizontal overflow. Full Next.js build, lint, typecheck and hydration remain unverified.
+
+Academic history refinement: reuse the education timeline for research and teaching experience. Use shared top-right date alignment across academic records, publications, project metadata and professional records at all widths; preserve GPA below dates. Shared editorial lists and the skills table omit trailing borders while retaining internal dividers. No content changes.
+
+Validation: content check and all 13 existing tests passed. 108 isolated Chromium layout checks (six widths, two themes, nine content/page states) verified top-right date placement, GPA alignment, trailing divider removal, timeline visibility and no horizontal overflow. Full Next.js build, lint, typecheck and hydration remain unverified.

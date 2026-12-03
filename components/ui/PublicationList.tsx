@@ -12,7 +12,7 @@ export default function PublicationList({ publications, ownName }: { publication
       const resources = [...(links ?? []).filter(link => link.href !== href), ...(related ? [{ label: "Related project", href: projectReferenceHref(related) }] : [])];
       return <li key={id}>
         <article id={`publication-${id}`} className="academic-publication compact-entry scroll-mt-6">
-          <header className="academic-publication__header"><h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title} <span className="project-card__title-arrow" aria-hidden="true">↗</span></a></h3><span className="meta-text tabular-nums academic-publication__year">{year}{draft && " · Draft"}</span></header>
+          <header className="academic-publication__header dated-entry-header"><h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title} <span className="project-card__title-arrow" aria-hidden="true">↗</span></a></h3><span className="meta-text tabular-nums academic-publication__year dated-entry-header__date">{year}{draft && " · Draft"}</span></header>
           <div className="academic-publication__citation">
             <p>{authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)} <span className="academic-citation__venue"> · <em>{venue}</em> <span className="academic-citation__type">({type})</span></span></p>
           </div>

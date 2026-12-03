@@ -40,7 +40,7 @@ export default function ExperiencePage() {
     <EntrySection title="Professional experience" entries={experience.filter(entry => entry.type?.toLowerCase() === "professional")} recent />
     {skills.length > 0 && <Section labelledBy="skills-title">
       <SectionHeading id="skills-title" title="Technical skills" />
-      <dl className="divide-y divide-border border-y border-border">
+      <dl className="divide-y divide-border border-t border-border">
         {skills.map(({ title, items, draft }) => <div key={title} className="grid gap-1 py-3 sm:grid-cols-[1fr_2fr]">
           <dt className="font-medium">{title}{draft && <span className="meta-text ml-2">· Draft</span>}</dt><dd>{items.join(" · ")}</dd>
         </div>)}

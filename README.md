@@ -207,7 +207,7 @@ Education, research experience and academic activities can use `relatedWork: [{ 
 
 ### Expanded academic records (Step 4 refinement)
 
-Edit `content/background.json` for academic history. Education uses a vertical timeline with dates above GPA; notes are not rendered for education (the existing optional field is retained for other activities). Education records support optional
+Edit `content/background.json` for academic history. Education, research experience and teaching experience use a shared vertical timeline. Dates stay at the top-right of all dated entries at every viewport width, with GPA beneath dates in education; notes are not rendered for education (the existing optional field is retained for other activities). Education records support optional
 `organization`, `location`, `period`, `startDate`, `gpa` (text, including its grading scale),
 `thesisTitle`, `coursework` (array of course titles), `description`, `links`, and
 `relatedWork` (project IDs). A thesis title links to a related thesis project when one is present.
@@ -233,3 +233,5 @@ All files under `public/documents/samples/` are fictional demonstrations. Draft 
 education details are hidden when preview is disabled. Public assets are still reachable by direct
 URL, so remove sample files and replace sample links before deployment (as well as the older sample
 CV and images). Do not publish private transcripts, restricted slides, or personal documents.
+
+Dated entries share the `dated-entry-header` grid, with a capped date column so titles and tags wrap on narrow screens. Editorial lists keep the top border and separators between entries, but omit the bottom border.

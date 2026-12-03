@@ -38,7 +38,7 @@
       "organization": "Example Institute of Technology",
       "period": "2019–2023",
       "startDate": "2019-01-01",
-      "draft": false,
+      "draft": true,
       "location": "Example City",
       "gpa": "3.6 / 4.0",
       "thesisTitle": "Data analysis toolkit (example)",
@@ -60,7 +60,7 @@
       "period": "2024–2025",
       "startDate": "2024-01-01",
       "description": "Illustrative role: investigated biological data representations, collaborated on experimental design, and maintained reproducible analysis workflows.",
-      "draft": false,
+      "draft": true,
       "links": [],
       "relatedWork": [
         {

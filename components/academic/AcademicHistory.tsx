@@ -8,7 +8,7 @@ function UniversityIcon() {
 }
 
 /** A compact dated record, with optional structured education details. */
-export default function AcademicHistory({ entries, education = false }: { entries: BackgroundEntry[]; education?: boolean }) {
+export default function AcademicHistory({ entries, education = false, timeline = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean }) {
   const records = entries.map(entry => {
     const period = displayPeriod(entry);
     const projects = (entry.relatedWork ?? []).flatMap(ref => content.projects.filter(item => item.id === ref.id));
@@ -17,13 +17,13 @@ export default function AcademicHistory({ entries, education = false }: { entrie
     const links = [...(entry.links ?? []), ...related];
     return <li key={entry.id}>
       <article className="academic-record compact-entry">
-        <header className={`academic-record__header${education ? " academic-record__header--education" : ""}`}>
+        <header className="academic-record__header dated-entry-header">
           <div className="academic-record__identity">
             {(entry.type || entry.draft || entry.sampleDetails) && <p className="meta-text">{[entry.type, entry.draft ? "Draft" : entry.sampleDetails ? "Sample details · Draft" : null].filter(Boolean).join(" · ")}</p>}
             <h3 className="entry-title">{entry.title}</h3>
-            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{education && entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
+            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline) && entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
-          {(period !== undefined || entry.gpa) && <div className="academic-record__facts">
+          {(period !== undefined || entry.gpa) && <div className="academic-record__facts dated-entry-header__date">
             {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
             {entry.gpa && <p className="academic-record__gpa meta-text"><strong>GPA</strong> {entry.gpa}</p>}
           </div>}
@@ -39,8 +39,8 @@ export default function AcademicHistory({ entries, education = false }: { entrie
     </li>;
   });
 
-  // Education is chronological; other academic activities retain their editorial lists.
-  return education
-    ? <ol className="timeline-list education-timeline" role="list">{records}</ol>
+  // Chronological histories share a timeline; standalone activities remain editorial lists.
+  return education || timeline
+    ? <ol className={`timeline-list academic-timeline${education ? " education-timeline" : ""}`} role="list">{records}</ol>
     : <EntryList>{records}</EntryList>;
 }

@@ -47,7 +47,7 @@ export default function AcademicPage() {
       </Section>}
       {roles.length > 0 && <Section labelledBy="research-experience-title">
         <SectionHeading id="research-experience-title" title="Research experience" />
-        <AcademicHistory entries={roles} />
+        <AcademicHistory entries={roles} timeline />
       </Section>}
       {selected.length > 0 && <Section labelledBy="research-work-title">
         <div className="home-section-heading">
@@ -60,7 +60,7 @@ export default function AcademicPage() {
       </Section>}
       {teachingExperience.length > 0 && <Section labelledBy="teaching-title">
         <SectionHeading id="teaching-title" title="Teaching experience" />
-        <AcademicHistory entries={teachingExperience} />
+        <AcademicHistory entries={teachingExperience} timeline />
       </Section>}
       {presentations.length > 0 && <Section labelledBy="presentations-title">
         <SectionHeading id="presentations-title" title="Presentations" />
