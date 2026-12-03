@@ -38,6 +38,10 @@ Implemented with homepage-specific interest and selected-project components, reu
 
 Commit: `feat: redesign homepage interests and selected projects`
 
+### Final Step 3 spacing refinement
+
+Adopt a shared 4px-based rem spacing scale: 4/8/12/16/24/32px, 40px mobile and 48px desktop section/page rhythm, and a 20px minimum site gutter. Use 12px between project cover and metadata, 8px between adjacent information groups, and 16px between shared list entries' boundaries and their content. Remove the redundant rule/padding above visual covers. Keep the approved portrait, hero typography and internal spacing unchanged. Share the open interest grid and compact WorkCard with Academic/Projects; list pages retain their list composition until Steps 4–5. Shared headings, list rows, article flow and page introductions follow the same scale; retain 44px link targets and readable line heights. Use these spacing roles for all future page redesigns.
+
 ## Step 4 — Academic page
 
 Improve research interests and personal motivation, education (with thesis links where verified), publications (accurate citation, own-name emphasis, concise summary, contribution and supporting resources), selected academic projects drawn from canonical project records, research experience and workshops. Classify workshop involvement accurately. Academic awards/certificates only where relevant. Keep academic profile links. Do not invent actual content; omit empty sections. The page should remain credible with one publication.
@@ -85,3 +89,5 @@ Step 3 validation: seven content tests and four theme tests passed; 60 isolated 
 Compact-card refinement validation: all 11 existing tests and 60 isolated Chromium layout checks passed. Verified title links, absence of duplicate project actions, icon labels, 44px resource link targets, unchanged cover dimensions and no horizontal overflow. Full Next.js build and lint remain unverified.
 
 Footer refinement: compact homepage resource links are left-aligned and technology tags right-aligned, with independent wrapping and inline icon/label pairs. The shared text-link variant and all other pages remain unchanged.
+
+Spacing refinement validation: all seven content and four theme tests passed; 110 isolated Chromium layout checks passed (five widths, two themes, six Home content states and five existing page/detail compositions). Checked actual cover-to-metadata, metadata-to-title and title-to-summary gaps, matching site gutters, footer alignment, inline resource icons, touch targets and overflow. Page/section spacing is intentionally reduced globally; Hero.tsx and internal portrait styles are unchanged. Static component previews omit header/footer and mock client hooks; full Next.js build, interactive hydration, lint and application typecheck remain unverified.

@@ -15,7 +15,7 @@ export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
   const tags = [...categories.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const visible = selected === null ? cards : cards.filter(card => card.tags.some(tag => tag.toLowerCase() === selected));
   const options: [string | null, string][] = [[null, "All projects"], ...tags];
-  return <div className="min-w-0">
+  return <div className="content-stack">
     {tags.length > 0 && <fieldset className="min-w-0">
       <legend className="meta-text mb-2 font-medium">Filter by tag</legend>
       <div className="flex flex-wrap gap-1.5">
@@ -27,7 +27,7 @@ export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
           </button>)}
       </div>
     </fieldset>}
-    <p role="status" className="meta-text mt-4">{visible.length} {visible.length === 1 ? "project" : "projects"}</p>
+    <p role="status" className="meta-text">{visible.length} {visible.length === 1 ? "project" : "projects"}</p>
     <EntryList>{visible.map(item => <li key={item.id}>{item.card}</li>)}</EntryList>
   </div>;
 }

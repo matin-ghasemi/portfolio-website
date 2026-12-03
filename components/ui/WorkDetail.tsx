@@ -15,11 +15,11 @@ function WorkDetail({ entry }: { entry: WorkRecord }) {
   const headings = blocks.filter(block => block.kind === "heading" && block.level === 2);
   return (
     <PageLayout spacing="sections">
-      <div className="min-w-0 space-y-4">
+      <div className="page-introduction">
         <Link href="/projects" className="text-link inline-flex min-h-11 items-center">← All projects</Link>
         <EntryMeta tags={entry.tags} kind={workKind(entry)} draft={entry.draft} period={displayPeriod(entry)} />
         <PageHeading title={entry.title} description={entry.summary} />
-        <Stack tags={entry.stack} />
+        <Stack tags={entry.stack} showLabel={false} />
         {entry.draft && <PreviewNotice />}
       </div>
       {headings.length >= 4 && (
@@ -31,7 +31,7 @@ function WorkDetail({ entry }: { entry: WorkRecord }) {
         </nav>
       )}
       <ArticleBody blocks={blocks} />
-      <ResourceLinks links={projectResources(entry)} />
+      <ResourceLinks links={projectResources(entry)} variant="compact" />
     </PageLayout>
   );
 }

@@ -6,10 +6,10 @@ export default function LegacyPage({ title, message, href, label }: {
 }) {
   return (
     <PageLayout>
-      <div>
+      <div className="page-introduction">
         <h1 className="page-title">{title}</h1>
-        <p className="mt-6 lead-text">{message}</p>
-        <Link href={href} className="mt-4 inline-flex min-h-11 items-center text-link">{label}</Link>
+        <p className="lead-text">{message}</p>
+        <Link href={href} className="inline-flex min-h-11 items-center text-link">{label}</Link>
       </div>
     </PageLayout>
   );

@@ -9,7 +9,7 @@ export function BackgroundRow({ entry }: { entry: ListEntry }) {
   const { title, organization, description, draft, type, links } = entry;
   const period = displayPeriod(entry);
   return (
-    <article className="grid min-w-0 gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-5">
+    <article className="compact-entry background-entry">
       <div className="min-w-0">
         {(type || draft) && <p className="meta-text mb-1">{[type, draft && "Draft"].filter(Boolean).join(" · ")}</p>}
         <h3 className="entry-title">{title}</h3>
@@ -17,10 +17,10 @@ export function BackgroundRow({ entry }: { entry: ListEntry }) {
       </div>
       {period !== undefined && <p className="meta-text tabular-nums sm:text-right">{period}</p>}
       {description && <p className="wrap-anywhere sm:col-span-2">{description}</p>}
-      {!!links?.length && <div className="sm:col-span-2"><ResourceLinks links={links} /></div>}
+      {!!links?.length && <div className="sm:col-span-2"><ResourceLinks links={links} variant="compact" /></div>}
       {!!entry.relatedLinks?.length && <div className="sm:col-span-2">
         <p className="meta-text font-medium">Related work</p>
-        <ResourceLinks links={entry.relatedLinks} label="Related work" />
+        <ResourceLinks links={entry.relatedLinks} label="Related work" variant="compact" />
       </div>}
     </article>
   );

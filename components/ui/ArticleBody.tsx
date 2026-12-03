@@ -14,12 +14,12 @@ function Inline({ tokens }: { tokens: InlineToken[] }) {
 }
 
 export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
-  return <div className="min-w-0 space-y-5">
+  return <div className="article-flow">
     {blocks.map((block, i) => {
       switch (block.kind) {
         case "heading": {
           const Heading = (`h${block.level}`) as "h2" | "h3" | "h4" | "h5" | "h6";
-          return <Heading key={i} id={block.id} className={`${block.level === 2 ? "section-title mt-10" : "entry-title mt-7"} scroll-mt-6`}>{block.text}</Heading>;
+          return <Heading key={i} id={block.id} className={`${block.level === 2 ? "section-title" : "entry-title"} scroll-mt-6`}>{block.text}</Heading>;
         }
         case "paragraph": return <p key={i} className="wrap-anywhere"><Inline tokens={block.content} /></p>;
         case "quote": return <blockquote key={i} className="max-w-[65ch] border-l-2 border-accent pl-4 italic"><Inline tokens={block.content} /></blockquote>;
@@ -34,7 +34,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           {/* Content authors can insert a local image without measuring its dimensions. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={block.src} alt={block.alt} loading="lazy" decoding="async" className="h-auto max-w-full border border-border" />
-          {block.caption && <figcaption className="meta-text mt-3">{block.caption}</figcaption>}
+          {block.caption && <figcaption className="meta-text">{block.caption}</figcaption>}
         </figure>;
         case "table": return <div key={i} tabIndex={0} role="region" aria-label="Article table" className="max-w-full overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">

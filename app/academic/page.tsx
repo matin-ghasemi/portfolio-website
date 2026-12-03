@@ -32,7 +32,7 @@ export default function AcademicPage() {
   const academicCertificates = certifications.filter(entry => entry.scope === "academic");
   return (
     <PageLayout spacing="sections">
-      <div className="space-y-4">
+      <div className="page-introduction">
         <PageHeading {...content.pages.academic} />
         {(social.googleScholar || social.orcid) && <SideNote>
           <p>Find my academic profiles and publication records here.</p>

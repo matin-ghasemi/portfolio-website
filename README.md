@@ -194,3 +194,7 @@ Extract the current ZIP into a fresh directory or apply the matching patch to yo
 ## Current validation status
 
 Content synchronization/check, six content tests and four theme tests pass for Step 2. Full Next.js build, application type checking, ESLint and live browser verification require the pinned dependencies. Run the development and validation commands above before deployment.
+
+### Shared editorial spacing
+
+Use the spacing tokens in `app/globals.css` rather than accumulating arbitrary margins: 4/8/12/16/24/32px at the default font size. `PageLayout` owns page and major-section spacing (40px mobile, 48px desktop); `Section` owns its internal content gap (12px mobile, 16px desktop). The shared site gutter is at least 20px. `WorkCard` is shared by Home, Academic and Projects: use `variant="visual"` for an optional 16:10 cover above the metadata, with a 12px gap; use the default list variant for existing editorial lists. Keep adjacent metadata, title, summary and footer groups 8px apart, use 16px list row padding, and preserve compact resource links on the left and tools on the right. `ResearchInterestList` is shared by Home and Academic. Keep the approved hero's internal portrait and identity styles intact and preserve 44px link targets. New page layouts should reuse these tokens and components before adding exceptions.

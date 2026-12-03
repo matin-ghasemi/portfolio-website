@@ -30,7 +30,7 @@ function EntrySection({ title, entries, recent = false }: { title: string; entri
 export default function ExperiencePage() {
   const { experience, skills, awards, certifications } = content.background;
   return <PageLayout spacing="sections">
-    <div className="space-y-4">
+    <div className="page-introduction">
       <PageHeading {...content.pages.experience} />
       {content.profile.cvUrl && <SideNote>
         <p>For a downloadable overview of my academic and professional background, see my CV.</p>
@@ -40,7 +40,7 @@ export default function ExperiencePage() {
     <EntrySection title="Professional experience" entries={experience.filter(entry => entry.type?.toLowerCase() === "professional")} recent />
     {skills.length > 0 && <Section labelledBy="skills-title">
       <SectionHeading id="skills-title" title="Technical skills" />
-      <dl className="mt-4 divide-y divide-border border-y border-border">
+      <dl className="divide-y divide-border border-y border-border">
         {skills.map(({ title, items, draft }) => <div key={title} className="grid gap-1 py-3 sm:grid-cols-[1fr_2fr]">
           <dt className="font-medium">{title}{draft && <span className="meta-text ml-2">· Draft</span>}</dt><dd>{items.join(" · ")}</dd>
         </div>)}

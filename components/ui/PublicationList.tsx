@@ -10,7 +10,7 @@ export default function PublicationList({ publications, ownName }: { publication
   return <EntryList>
     {publications.map(({ id, type, title, venue, authors, year, href, draft, relatedProjectId }) => (
       <li key={id}>
-        <article id={`publication-${id}`} className="min-w-0 scroll-mt-6 space-y-2 py-5">
+        <article id={`publication-${id}`} className="compact-entry scroll-mt-6">
           <EntryMeta tags={[type]} period={year} draft={draft} />
           <h3 className="entry-title"><a href={href} className="text-link">{title}</a></h3>
           <p className="text-sm">{authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)}</p>
