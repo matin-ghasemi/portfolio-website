@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { content, compareNewest, displayPeriod, projectReferenceHref, projectResources, workHref } from "@/lib/content";
+import { content, compareNewest, displayPeriod, projectReferenceHref, projectResources } from "@/lib/content";
 import type { WorkRecord } from "@/lib/types";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -10,21 +10,23 @@ import PreviewNotice from "@/components/ui/PreviewNotice";
 
 function SelectedProject({ entry }: { entry: WorkRecord }) {
   const href = projectReferenceHref(entry);
+  const resources = projectResources(entry);
   return (
     <article className={`home-project${entry.cover ? " home-project--visual" : ""}`}>
       {entry.cover && <ProjectCover cover={entry.cover} showCaption={false} />}
       <header className="home-project__heading">
         <EntryMeta tags={entry.tags} kind={workKind(entry)} draft={entry.draft} period={displayPeriod(entry)} />
-        <h3 className="entry-title"><Link href={href} className="text-link">{entry.title}</Link></h3>
+        <h3 className="entry-title"><Link href={href} className="home-project__title-link no-underline hover:underline focus-visible:underline">{entry.title} <span className="home-project__title-arrow" aria-hidden="true">→</span></Link></h3>
       </header>
       <div className="home-project__body">
         <p className="home-project__summary">{entry.summary}</p>
         {entry.contribution && <p className="home-project__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
-        <Stack tags={entry.stack} showLabel={false} />
-        <ResourceLinks links={projectResources(entry)} />
-        <Link href={href} className="home-section-link text-link" aria-label={`${workHref(entry) ? "View project" : "View project listing"}: ${entry.title}`}>
-          {workHref(entry) ? "View project" : "View project listing"} <span aria-hidden="true">→</span>
-        </Link>
+        {!!(entry.stack?.length || resources.length) && (
+          <div className="home-project__footer flex min-w-0 flex-wrap items-center justify-between gap-x-3">
+            <ResourceLinks links={resources} variant="compact" />
+            <Stack tags={entry.stack} showLabel={false} className="home-project__stack ml-auto justify-end" />
+          </div>
+        )}
       </div>
     </article>
   );
