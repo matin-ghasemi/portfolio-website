@@ -1,6 +1,6 @@
 # Personal scientific portfolio — redesign roadmap v3
 
-**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–6 are approved; Step 7 is implemented and awaits local review.
+**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–7 are approved; Step 8 is implemented and awaits local review.
 
 ## Purpose and decisions
 
@@ -76,7 +76,7 @@ Refinement: skill groups reuse the research-interest accent and heading style, w
 
 Commit: `feat: refine professional experience and demonstrated skills`
 
-## Step 7 — Project detail pages (implemented; awaiting review)
+## Step 7 — Project detail pages (approved)
 
 Keep one shared renderer and canonical project URLs. Scientific articles: question, data, methods, findings, individual role and limitations. Engineering case studies: problem, constraints, architecture, decisions, implementation, outcome and role. Use flexible headings, supporting resources near the top where useful, readable code/tables and conditional contents navigation. Distinguish conceptual figures from results and link to related publications without duplication.
 
@@ -86,9 +86,14 @@ Validation: content check, 11 content tests, four theme tests and 48 isolated Ch
 
 Commit: `feat: improve scientific and engineering project case studies`
 
-## Step 8 — Global design refinement
+## Step 8 — Global design refinement (implemented; awaiting review)
 
 Verify font loading, typography, spacing, consistent metadata, nav/footer, keyboard accessibility, focus, reduced motion, mobile overflow, zoom and neutral dark mode. Preserve approved hero. Check both themes and narrow/mobile/tablet/desktop widths; target WCAG 2.2 AA without claiming conformance without testing. No decorative filler or unnecessary new dependencies.
+
+
+Implementation: preserved the approved page layouts, hero component, design tokens and content records. Footer profile links reuse the hero's SVG icons; mobile header controls follow visual order in the DOM, with focus entering the disclosed menu and Escape returning focus. Current-page navigation uses neutral text and an accent underline; interactive borders, focus visibility and forced-colors styles are strengthened. Existing local font preferences and fallbacks are retained rather than adding remote fonts or dependencies. Removed unused project title-arrow CSS.
+
+Validation: content check, 11 content tests, four theme tests and 74 isolated Chromium browser states passed (five page types, six widths, both themes, open-menu states, 200% root text resizing at 640px, and a forced-colors/reduced-motion state). Checked page overflow, visible text contrast against the page background for selected roles, header tab order, native popover open/dismiss, footer targets and image loading. The mobile menu's expanded state is simulated, not hydrated; browser zoom, screen-reader behavior, full Next.js build, lint and application typecheck still require local verification.
 
 Commit: `refactor: polish portfolio design and accessibility`
 

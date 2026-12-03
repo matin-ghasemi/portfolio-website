@@ -22,7 +22,7 @@ function ProfileIcon({ label }: { label: string }) {
   );
 }
 
-export default function ProfileLinks({ scope = "contact", variant = "text" }: { scope?: "contact" | "academic" | "cv"; variant?: "text" | "icons" }) {
+export default function ProfileLinks({ scope = "contact", variant = "text" }: { scope?: "contact" | "academic" | "cv"; variant?: "text" | "icons" | "footer" }) {
   const { profile } = content;
   const cv = {
     label: profile.cvDraft ? "Download CV (sample)" : "Download CV",
@@ -50,9 +50,9 @@ export default function ProfileLinks({ scope = "contact", variant = "text" }: { 
   };
   const { label, links: candidates } = groups[scope];
   const links = candidates.flatMap(({ href, ...link }) => href ? [{ ...link, href }] : []);
-  if (variant === "icons") {
+  if (variant === "icons" || variant === "footer") {
     return (
-      <ul aria-label={label} className="hero-profile-links">
+      <ul aria-label={label} className={variant === "footer" ? "footer-profile-links" : "hero-profile-links"}>
         {links.map(({ label, href, ...link }) => (
           <li key={`${label}:${href}`}>
             <a href={href} download={"download" in link && link.download ? true : undefined}>

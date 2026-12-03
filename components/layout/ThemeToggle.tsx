@@ -34,7 +34,7 @@ export default function ThemeToggle() {
   return (
     <>
       <button ref={button} type="button" popoverTarget="theme-options" aria-label={`Appearance: ${label}. Change theme`} title={`Appearance: ${label}`}
-        className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted hover:bg-surface-muted hover:text-accent">
+        className="header-control inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted hover:bg-surface-muted hover:text-accent">
         <ThemeIcon theme={theme} />
       </button>
       <div ref={panel} id="theme-options" popover="auto" role="group" aria-label="Appearance" className="theme-options rounded-sm border border-border bg-surface p-1.5 text-foreground">

@@ -33,6 +33,13 @@ Serve `out/` with a static HTTP server. Do not use `next start` for a static exp
 
 The header appearance button offers System (default), Light and Dark. System follows the browser/OS color preference, including live changes. Manual choices are stored locally in the browser; choosing System removes the saved override. A small inline initialization script restores the override before first paint, and CSS handles the default even without JavaScript. The palette lives in `app/globals.css` and applies to all shared components. The native popover and `light-dark()` color function require a current browser; the site targets modern browsers. Images and the CV retain their original colors. In dark mode, linked entry titles use light ink, ordinary links use cool gray, and topic/publication labels use a subdued teal surface with soft gray-teal text. Teal is reserved primarily for active controls, hover/focus feedback and the shared callout rule; light mode retains its original colors.
 
+
+### Global typography and navigation
+
+The approved type scale and serif/sans-serif stacks remain in `app/globals.css`. Inter and Source Serif 4 are preferred **only if installed on the visitor's device**; otherwise the browser uses the existing system sans-serif and Georgia/Times fallbacks. No remote font request, bundled font file or build-time font download is required. Identical font rendering across operating systems is not guaranteed.
+
+The desktop header displays navigation followed by the theme control. On mobile, the theme button precedes the menu button in both visual and closed-menu keyboard order. Opening the menu moves focus into the disclosed links; Escape closes it and returns focus to the menu button. The footer reuses the hero's profile icons without repeating the hero's larger presentation. Keep 44px link and control heights, the visible current-page underline, the keyboard skip link and theme-aware focus outlines. Quiet content dividers remain subtle; interactive filter borders have a separate contrast token. Reduced-motion and forced-colors preferences are supported. These measures are not a claim of full accessibility conformance.
+
 ## Project structure
 
 ```text
