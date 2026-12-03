@@ -207,9 +207,9 @@ Education, research experience and academic activities can use `relatedWork: [{ 
 
 ### Expanded academic records (Step 4 refinement)
 
-Edit `content/background.json` for academic history. Education records support optional
+Edit `content/background.json` for academic history. Education uses a vertical timeline with dates above GPA; notes are not rendered for education (the existing optional field is retained for other activities). Education records support optional
 `organization`, `location`, `period`, `startDate`, `gpa` (text, including its grading scale),
-`thesisTitle`, `coursework` (array of course titles), `description`, `note`, `links`, and
+`thesisTitle`, `coursework` (array of course titles), `description`, `links`, and
 `relatedWork` (project IDs). A thesis title links to a related thesis project when one is present.
 Unknown facts should be omitted; no placeholder fields are required.
 

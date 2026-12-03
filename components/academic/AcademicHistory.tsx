@@ -9,7 +9,7 @@ function UniversityIcon() {
 
 /** A compact dated record, with optional structured education details. */
 export default function AcademicHistory({ entries, education = false }: { entries: BackgroundEntry[]; education?: boolean }) {
-  return <EntryList>{entries.map(entry => {
+  const records = entries.map(entry => {
     const period = displayPeriod(entry);
     const projects = (entry.relatedWork ?? []).flatMap(ref => content.projects.filter(item => item.id === ref.id));
     const thesis = education && entry.thesisTitle ? projects.find(project => project.kind === "thesis") : undefined;
@@ -33,9 +33,14 @@ export default function AcademicHistory({ entries, education = false }: { entrie
           {!!entry.coursework?.length && <div><dt>Relevant coursework</dt><dd>{entry.coursework.join(" · ")}</dd></div>}
         </dl>}
         {entry.description && <p className="academic-record__description">{entry.description}</p>}
-        {entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
+        {!education && entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
         <ResourceLinks links={links} variant="compact" />
       </article>
     </li>;
-  })}</EntryList>;
+  });
+
+  // Education is chronological; other academic activities retain their editorial lists.
+  return education
+    ? <ol className="timeline-list education-timeline" role="list">{records}</ol>
+    : <EntryList>{records}</EntryList>;
 }

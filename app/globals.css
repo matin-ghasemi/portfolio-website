@@ -712,3 +712,76 @@ body {
   .academic-record__facts { justify-content: flex-end; text-align: end; }
   .education-details > div { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; }
 }
+
+
+/* Chronological entries use a quiet vertical rail instead of horizontal dividers.
+   The rail connects only actual entries and ends at the final marker. */
+.timeline-list {
+  --timeline-gap: var(--space-6);
+  --timeline-indent: var(--space-6);
+  --timeline-marker: 0.625rem;
+  --timeline-marker-top: 0.375rem;
+  display: grid;
+  gap: var(--timeline-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-inline-size: 0;
+}
+.timeline-list > li {
+  position: relative;
+  min-inline-size: 0;
+  padding-inline-start: var(--timeline-indent);
+}
+/* Align the marker with the degree title, including preview-labelled entries. */
+.timeline-list > li:has(.academic-record__identity > .meta-text) {
+  --timeline-marker-top: calc(0.375rem + var(--type-small) * 1.5 + var(--space-1));
+}
+.timeline-list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--timeline-marker) / 2 - 0.5px);
+  inset-block-start: 0;
+  inset-block-end: calc(-1 * var(--timeline-gap));
+  inline-size: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.timeline-list > li:first-child::before { inset-block-start: var(--timeline-marker-top); }
+.timeline-list > li:last-child::before {
+  inset-block-end: auto;
+  block-size: calc(var(--timeline-marker-top) + var(--timeline-marker) / 2);
+}
+.timeline-list > li:only-child::before { display: none; }
+.timeline-list > li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: var(--timeline-marker-top);
+  inline-size: var(--timeline-marker);
+  block-size: var(--timeline-marker);
+  box-sizing: border-box;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 75%, var(--background));
+  pointer-events: none;
+}
+.education-timeline .academic-record { padding-block: 0; }
+/* A date and GPA are one fact group, stacked even when space is plentiful. */
+.education-timeline .academic-record__facts {
+  display: grid;
+  gap: var(--space-1);
+  justify-content: start;
+  justify-items: start;
+  text-align: start;
+  min-inline-size: 0;
+}
+.education-timeline .academic-record__gpa { overflow-wrap: anywhere; }
+@media (min-width: 40rem) {
+  .timeline-list { --timeline-indent: var(--space-8); }
+  .education-timeline .academic-record__facts {
+    justify-content: end;
+    justify-items: end;
+    text-align: end;
+  }
+}
