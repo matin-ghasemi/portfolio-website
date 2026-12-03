@@ -1,6 +1,6 @@
 # Personal scientific portfolio — redesign roadmap v3
 
-**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Step 0 and Step 1 are approved; Step 2 is implemented and awaits local review.
+**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–2 are approved; Step 3 is implemented and awaits local review.
 
 ## Purpose and decisions
 
@@ -18,7 +18,7 @@ Reviewed existing static export, content validation, generated detail routes, dr
 
 Approved portrait, theme-adaptive circular fill and upper stroke behind portrait, lower stroke in front, centered mobile identity and readable left-aligned prose, compact icon links and narrow-screen wrapping. Preserve `Hero.tsx`, `ProfileLinks.tsx`, portrait image, hero CSS, theme behavior and existing tag styling. Baseline: `portfolio-website-hero-step1-ring-corrected.zip`.
 
-## Step 2 — Information and content architecture (implemented; review pending)
+## Step 2 — Information and content architecture (approved)
 
 - Replace Research in navigation with Academic (`/academic`); replace Background with Experience (`/experience`). Preserve old page URLs as noindex compatibility pages with destination links, suitable for static export. Preserve old migrated article URL as a generated compatibility page only while its article is visible; no server-dependent redirects.
 - Move all research/thesis JSON and Markdown into `content/projects/`; do not duplicate article bodies. Project `kind` can be thesis, research, engineering or personal; tags and stack remain independent. Existing work without kind may remain generically labelled Project. Existing draft status, dates and content preserved.
@@ -30,9 +30,11 @@ Approved portrait, theme-adaptive circular fill and upper stroke behind portrait
 
 Commit: `refactor: unify projects and separate academic and professional experience`
 
-## Step 3 — Homepage content hierarchy and design (next after approval)
+## Step 3 — Homepage content hierarchy and design (implemented; review pending)
 
 Keep the hero unchanged. Use a compact editorial research-interests layout (three columns when space permits, stacked on mobile), using existing text until the owner approves refined scientific questions. Link to Academic. Make selected projects the visual centerpiece, with optional authentic cover images, descriptive alt text/captions, problem/approach/contribution and relevant links. Use two columns when there are two suitable entries, full width for a single entry, and stack on mobile. Extend the project schema with optional validated cover metadata when implementing the visual layout. Do not create filler images; no image should yield an intentional text-only layout. Keep drafts clearly labelled; omit empty sections. No dedicated publication block. Review sparse and populated states, long titles, both themes and viewport widths.
+
+Implemented with homepage-specific interest and selected-project components, reusable optional `ProjectCover`, optional `contribution` text, asset/alt validation, and the existing labelled draft thesis figure. The pipeline draft remains text-only. Metadata and resource links reuse shared components; the approved hero and other pages are unchanged. A development preview notice appears when selected draft projects are visible.
 
 Commit: `feat: redesign homepage interests and selected projects`
 
@@ -77,3 +79,5 @@ Commit: `chore: verify content and prepare portfolio for deployment`
 Implement only the agreed scope. Provide the complete project, changes, limitations and Git commit after every step. Review locally in both themes and on desktop/mobile before approving. Run `npm run content:check`, `npm run content:test`, `npm run theme:test`, `npm run lint`, `npx tsc --noEmit` and `npm run build` where dependencies are available. Never claim a full app render from an isolated preview. No automatic promotion of draft data.
 
 Step 2 validation: content sync/check and six content tests pass; four theme tests pass with available TypeScript. Full Next.js dependency-installed build, lint, application typecheck and browser rendering still need local verification. No new dependency added.
+
+Step 3 validation: seven content tests and four theme tests passed; 60 isolated Chromium layout checks (five widths, two themes, six content states) passed using rendered TSX markup and available Tailwind 4.1.10. The actual Next.js application, its pinned Tailwind version, full typecheck, lint and build were not available for verification. Header/footer are omitted from the isolated previews. Hero markup/assets and pre-existing CSS verified unchanged.

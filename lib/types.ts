@@ -11,9 +11,12 @@ export type ArticleBlock =
   | { kind: "image"; src: string; alt: string; caption: string }
   | { kind: "table"; header: InlineToken[][]; rows: InlineToken[][][] };
 export interface DatedRecord { period?: string; startDate?: string; year?: number }
+export interface ProjectCover { src: string; alt: string; caption?: string }
 export interface WorkRecord extends DraftRecord, DatedRecord {
   kind?: "thesis" | "research" | "engineering" | "personal";
   academicSelected?: boolean;
+  cover?: ProjectCover;
+  contribution?: string;
   legacyResearchRoute?: boolean;
   tags?: string[];
   stack?: string[];

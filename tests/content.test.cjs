@@ -225,3 +225,34 @@ test('Unified project types, academic selection and publication references', () 
     assert.throws(loaded, /move research entries into content\/projects/);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
+
+test('Optional project covers and contribution validate without changing draft visibility', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-cover-test-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), { recursive: true });
+    const file = path.join(tmp, 'content/projects/example-thesis.json');
+    const original = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const write = value => fs.writeFileSync(file, JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    assert.equal(loaded().projects.find(x => x.id === 'example-thesis').cover.src, '/images/sample-workflow.svg');
+    assert.equal(loaded().projects.find(x => x.id === 'example-pipeline').cover, undefined);
+    write({ ...original, contribution: 'Illustrative contribution for validation only.' });
+    assert.match(loaded().projects.find(x => x.id === 'example-thesis').contribution, /validation only/);
+    for (const [cover, error] of [
+      [{ src: '/images/missing.png', alt: 'Figure' }, /missing asset/],
+      [{ src: 'https://example.org/image.png', alt: 'Figure' }, /local path/],
+      [{ src: '/cv.pdf', alt: 'Figure' }, /image file/],
+      [{ src: '/images/sample-workflow.svg', alt: ' ' }, /expected nonempty text/],
+      [{ src: '/images/sample-workflow.svg', alt: 'Figure', caption: 123 }, /expected nonempty text/],
+      [null, /expected object/],
+    ]) {
+      write({ ...original, cover });
+      assert.throws(loaded, error);
+    }
+    write({ ...original, contribution: '' });
+    assert.throws(loaded, /expected nonempty text/);
+    write(original);
+    fs.writeFileSync(path.join(tmp, 'content/settings.json'), JSON.stringify({ preview: false }));
+    assert.equal(loaded().projects.length, 0);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

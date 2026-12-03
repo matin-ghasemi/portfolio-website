@@ -22,5 +22,10 @@
     "AI/ML"
   ],
   "legacyResearchRoute": true,
-  "academicSelected": true
+  "academicSelected": true,
+  "cover": {
+    "src": "/images/sample-workflow.svg",
+    "alt": "Illustrative workflow from expression data through preprocessing and modeling to evaluation",
+    "caption": "Conceptual workflow only — not an experimental result."
+  }
 }

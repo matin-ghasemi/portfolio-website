@@ -114,7 +114,22 @@ Create `content/projects/my-project.json`:
 }
 ```
 
-The filename is the URL slug, using lowercase letters, numbers and hyphens. `title` and `summary` are required; `year`, `selected`, `draft`, `tags`, `stack` and `links` are optional. Each tag becomes a card topic label and, for visible projects, a filter option. Filters compare tags case-insensitively and remove duplicate tags within a record. Use consistent spelling for display. The shared `EntryMeta.tsx` component renders category and publication type tags, draft labels and right-aligned dates above titles in listings and detail pages. Stack tags list tools or methods; resource links use the same understated text-link style as profile links (for example GitHub, Paper, or Demo). All project listings use one full-width entry per row. Optional `kind` is `thesis`, `research`, `engineering`, or `personal`; if omitted the generic label Project is used. Use `selected: true` for Home and `academicSelected: true` for Academic. Both selections are independent. `legacyResearchRoute: true` is reserved for migrated old research entries; the generator keeps an old detail URL with a destination link while the article is visible. Use an optional `period` for a date range and `startDate` for chronological ordering; `year` is the fallback. Dated entries sort newest first by start date, with year as the fallback; selected work on Home uses the same ordering.
+The filename is the URL slug, using lowercase letters, numbers and hyphens. `title` and `summary` are required; `year`, `selected`, `draft`, `tags`, `stack` and `links` are optional. Each tag becomes a card topic label and, for visible projects, a filter option. Filters compare tags case-insensitively and remove duplicate tags within a record. Use consistent spelling for display. The shared `EntryMeta.tsx` component renders category and publication type tags, draft labels and right-aligned dates above titles in listings and detail pages. Stack tags list tools or methods; resource links use the same understated text-link style as profile links (for example GitHub, Paper, or Demo). Academic and Projects listings currently use one full-width entry per row; Home uses a responsive selected-project grid. Optional `kind` is `thesis`, `research`, `engineering`, or `personal`; if omitted the generic label Project is used. Use `selected: true` for Home and `academicSelected: true` for Academic. Both selections are independent. `legacyResearchRoute: true` is reserved for migrated old research entries; the generator keeps an old detail URL with a destination link while the article is visible. Use an optional `period` for a date range and `startDate` for chronological ordering; `year` is the fallback. Dated entries sort newest first by start date, with year as the fallback; selected work on Home uses the same ordering.
+
+#### Optional project visuals and contribution
+
+Add these optional fields to a project JSON record:
+
+```json
+"cover": {
+  "src": "/images/projects/my-project/architecture.webp",
+  "alt": "Describe the architecture or scientific figure",
+  "caption": "Optional figure context or credit."
+},
+"contribution": "Describe your verified individual contribution."
+```
+
+Place the image in `public/images/` (a local image path in `public/` is required). Supported cover extensions: AVIF, WebP, PNG, JPG/JPEG, SVG and GIF. Alt text is required for a cover; caption and contribution are optional nonempty text. The homepage reserves a 16:10 frame and contains the entire image, without cropping. Omit `cover` for a text-only project. Do not use fabricated experimental results or screenshots; clearly label conceptual or draft illustrations. The existing thesis draft uses the existing illustrative workflow, and the pipeline draft is intentionally text-only. As with article images, files in `public/` are not private when preview is disabled.
 
 Edit `contactText` and `email` in `content/profile.json` to update the invitation in the Hero’s border-left note, above the contact links. Experience uses the same note style for the CV download.
 
