@@ -13,17 +13,19 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <PageLayout spacing="sections">
-      <div className="page-introduction">
-        <PageHeading {...content.pages.projects} />
-        {content.profile.social.github && <ResourceLinks links={[{ label: "GitHub", href: content.profile.social.github }]} variant="compact" label="More projects and source code" />}
-      </div>
-      {content.projects.length > 0 ? (
-        <div className="projects-collection">
-          {content.projects.some(entry => entry.draft) && <PreviewNotice />}
-          <ProjectCollection entries={content.projects} layout="horizontal" filter />
+    <PageLayout>
+      <div className="projects-collection">
+        <div className="page-introduction">
+          <PageHeading {...content.pages.projects} />
+          {content.profile.social.github && <ResourceLinks links={[{ label: "GitHub", href: content.profile.social.github }]} variant="compact" label="More projects and source code" />}
         </div>
-      ) : <p className="meta-text">No projects published yet.</p>}
+        {content.projects.length > 0 ? (
+          <>
+            {content.projects.some(entry => entry.draft) && <PreviewNotice />}
+            <ProjectCollection entries={content.projects} layout="horizontal" filter />
+          </>
+        ) : <p className="meta-text">No projects published yet.</p>}
+      </div>
     </PageLayout>
   );
 }
