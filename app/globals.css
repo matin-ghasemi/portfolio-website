@@ -66,12 +66,20 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-/* The native popover is anchored to the header's shared right gutter. */
+/* The native popover aligns with the theme button, including mobile. */
 .theme-options {
   position: absolute;
   inset: 3.75rem max(var(--layout-gutter), calc((100% - var(--layout-site-width)) / 2 + var(--layout-gutter))) auto auto;
   margin: 0;
   inline-size: min(10rem, calc(100% - 2 * var(--layout-gutter)));
+}
+
+/* Follow the visible control order for keyboard traversal where supported. */
+.header-actions { reading-flow: flex-visual; }
+@media (max-width: 55.999rem) {
+  .theme-options {
+    inset-inline-end: min(calc(var(--layout-gutter) + 3rem), max(var(--layout-gutter), calc(100% - var(--layout-gutter) - 10rem)));
+  }
 }
 
 /* Tailwind CSS theme */
@@ -462,6 +470,10 @@ body {
   font-size: var(--type-small);
   font-weight: 500;
 }
+/* Keep the short mobile action beside the interests heading. */
+.home-section-heading--interests { column-gap: var(--space-2); }
+.home-section-heading--interests .section-heading { min-inline-size: 0; }
+.home-section-heading--interests .home-section-link { flex: none; margin-inline-start: auto; }
 .interest-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -562,6 +574,13 @@ body {
   justify-content: flex-end;
   align-items: center;
   margin-inline-start: auto;
+}
+/* On mobile, start the right-to-left flex line with the noninteractive tools.
+   If both groups fit, links still sit on the left. If they wrap, tools come first. */
+@media (max-width: 47.999rem) {
+  .home-project-grid .project-card__footer { flex-direction: row-reverse; }
+  .home-project-grid .project-card__stack { order: -1; }
+  .home-project-grid .project-card__footer > .compact-resource-links { margin-inline-end: auto; }
 }
 .compact-resource-links {
   display: flex;

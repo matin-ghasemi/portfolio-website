@@ -9,11 +9,15 @@ export default function HomeResearchInterests() {
 
   return (
     <Section labelledBy="research-topics-title">
-      <SectionHeading id="research-topics-title" title="Research interests" />
+      <div className="home-section-heading home-section-heading--interests">
+        <SectionHeading id="research-topics-title" title="Research interests" />
+        <Link href="/academic#research-topics-title" className="home-section-link text-link" aria-label="More about my academic background">
+          <span className="hidden min-[48rem]:inline">More about my academic background</span>
+          <span className="min-[48rem]:hidden">More</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
       <ResearchInterestList />
-      <Link href="/academic#research-topics-title" className="home-section-link text-link">
-        More about my academic background <span aria-hidden="true">→</span>
-      </Link>
     </Section>
   );
 }
