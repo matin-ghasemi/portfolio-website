@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 export default function AcademicPage() {
   const roles = content.background.researchExperience;
   const social = content.profile.social;
-  const { education, academicActivities, awards, certifications } = content.background;
+  const { education, academicActivities, awards, certifications, teachingExperience, presentations, otherAcademicActivities } = content.background;
   const selected = content.projects.filter(entry => entry.academicSelected);
   const academicAwards = awards.filter(entry => entry.scope === "academic");
   const academicCertificates = certifications.filter(entry => entry.scope === "academic");
-  const hasDrafts = [...content.interests, ...education, ...content.publications, ...roles, ...selected, ...academicActivities, ...academicAwards, ...academicCertificates].some(entry => entry.draft);
+  const hasDrafts = [...content.interests, ...education, ...content.publications, ...roles, ...selected, ...academicActivities, ...academicAwards, ...academicCertificates, ...teachingExperience, ...presentations, ...otherAcademicActivities].some(entry => entry.draft) || education.some(entry => entry.sampleDetails);
   const profiles = [{ label: "Google Scholar", href: social.googleScholar }, { label: "ORCID", href: social.orcid }].flatMap(({ label, href }) => href ? [{ label, href }] : []);
   return (
     <PageLayout spacing="sections">
@@ -39,7 +39,7 @@ export default function AcademicPage() {
       </Section>}
       {education.length > 0 && <Section labelledBy="education-title">
         <SectionHeading id="education-title" title="Education" />
-        <AcademicHistory entries={education} />
+        <AcademicHistory entries={education} education />
       </Section>}
       {content.publications.length > 0 && <Section labelledBy="publications-title">
         <SectionHeading id="publications-title" title="Publications" />
@@ -58,6 +58,14 @@ export default function AcademicPage() {
           {selected.map(entry => <li key={entry.id}><WorkCard entry={entry} variant="visual" /></li>)}
         </ul>
       </Section>}
+      {teachingExperience.length > 0 && <Section labelledBy="teaching-title">
+        <SectionHeading id="teaching-title" title="Teaching experience" />
+        <AcademicHistory entries={teachingExperience} />
+      </Section>}
+      {presentations.length > 0 && <Section labelledBy="presentations-title">
+        <SectionHeading id="presentations-title" title="Presentations" />
+        <AcademicHistory entries={presentations} />
+      </Section>}
       {academicActivities.length > 0 && <Section labelledBy="academic-activities-title">
         <SectionHeading id="academic-activities-title" title="Conferences & workshops" />
         <AcademicHistory entries={academicActivities} />
@@ -69,6 +77,10 @@ export default function AcademicPage() {
       {academicCertificates.length > 0 && <Section labelledBy="academic-certifications-title">
         <SectionHeading id="academic-certifications-title" title="Academic certifications" />
         <AcademicHistory entries={academicCertificates} />
+      </Section>}
+      {otherAcademicActivities.length > 0 && <Section labelledBy="other-academic-activities-title">
+        <SectionHeading id="other-academic-activities-title" title="Other activities" />
+        <AcademicHistory entries={otherAcademicActivities} />
       </Section>}
     </PageLayout>
   );

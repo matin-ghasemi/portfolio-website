@@ -3,26 +3,37 @@ import { content, displayPeriod, projectReferenceHref } from "@/lib/content";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import EntryList from "@/components/ui/EntryList";
 
-/** A compact dated record, with the institution and role kept together. */
-export default function AcademicHistory({ entries }: { entries: BackgroundEntry[] }) {
+function UniversityIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 9-5 9 5H3Zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18M3 18h18"/></svg>;
+}
+
+/** A compact dated record, with optional structured education details. */
+export default function AcademicHistory({ entries, education = false }: { entries: BackgroundEntry[]; education?: boolean }) {
   return <EntryList>{entries.map(entry => {
     const period = displayPeriod(entry);
-    const related = (entry.relatedWork ?? []).flatMap(ref => {
-      const project = content.projects.find(item => item.id === ref.id);
-      return project ? [{ label: project.kind === "thesis" ? `Thesis: ${project.title}` : project.title, href: projectReferenceHref(project) }] : [];
-    });
+    const projects = (entry.relatedWork ?? []).flatMap(ref => content.projects.filter(item => item.id === ref.id));
+    const thesis = education && entry.thesisTitle ? projects.find(project => project.kind === "thesis") : undefined;
+    const related = projects.filter(project => project.id !== thesis?.id).map(project => ({ label: project.kind === "thesis" ? `Thesis: ${project.title}` : project.title, href: projectReferenceHref(project) }));
     const links = [...(entry.links ?? []), ...related];
     return <li key={entry.id}>
       <article className="academic-record compact-entry">
         <header className="academic-record__header">
           <div className="academic-record__identity">
-            {(entry.type || entry.draft) && <p className="meta-text">{[entry.type, entry.draft && "Draft"].filter(Boolean).join(" · ")}</p>}
+            {(entry.type || entry.draft || entry.sampleDetails) && <p className="meta-text">{[entry.type, entry.draft ? "Draft" : entry.sampleDetails ? "Sample details · Draft" : null].filter(Boolean).join(" · ")}</p>}
             <h3 className="entry-title">{entry.title}</h3>
-            {entry.organization && <p className="academic-record__organization">{entry.organization}</p>}
+            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{education && entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
-          {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
+          {(period !== undefined || entry.gpa) && <div className="academic-record__facts">
+            {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
+            {entry.gpa && <p className="academic-record__gpa meta-text"><strong>GPA</strong> {entry.gpa}</p>}
+          </div>}
         </header>
+        {education && (entry.thesisTitle || !!entry.coursework?.length) && <dl className="education-details">
+          {entry.thesisTitle && <div><dt>Thesis</dt><dd>{thesis ? <a href={projectReferenceHref(thesis)} className="text-link">{entry.thesisTitle}</a> : entry.thesisTitle}</dd></div>}
+          {!!entry.coursework?.length && <div><dt>Relevant coursework</dt><dd>{entry.coursework.join(" · ")}</dd></div>}
+        </dl>}
         {entry.description && <p className="academic-record__description">{entry.description}</p>}
+        {entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
         <ResourceLinks links={links} variant="compact" />
       </article>
     </li>;

@@ -68,7 +68,7 @@ Content changes are loaded when the server starts. Stop and restart `npm run dev
 
 In `profile.json`, `educationId` and `professionalExperienceId` reference the relevant entries in `background.json`. Their titles are used for the credentials in the hero. Edit the actual degree or role once, in `background.json`. Both IDs must reference visible records; the professional role must have type `Professional` (case-insensitive). Update these references if you change or remove an entry. The `introduction` remains an independently editable personal biography.
 
-The shared `background.json` is intentionally retained as the single source for academic and professional records. Academic displays `education`, `researchExperience`, `academicActivities` (conferences and workshops), and awards/certifications marked `"scope": "academic"`. Experience displays `experience`, `skills`, and other awards/certifications (including those with no scope yet). Use `"scope": "professional"` for explicitly professional awards/certificates. An academic activity has the same entry fields as an education/experience record; record the actual role in `type` or `description` (e.g. attendee, presenter, organizer) only when known. Experience entries use `type` such as Professional, Teaching or Volunteer. Professional entries appear separately from other experience.
+The shared `background.json` is intentionally retained as the single source for academic and professional records. Academic displays `education`, `researchExperience`, `teachingExperience`, `presentations`, `academicActivities` (conferences and workshops), `otherAcademicActivities`, and awards/certifications marked `"scope": "academic"`. Experience displays `experience`, `skills`, and other awards/certifications (including those with no scope yet). Use `"scope": "professional"` for explicitly professional awards/certificates. An academic activity has the same entry fields as an education/experience record; record the actual role in `type` or `description` (e.g. attendee, presenter, organizer) only when known. Experience entries use `type` such as Professional, Teaching or Volunteer. Professional entries appear separately from other experience.
 
 Use `startDate` (YYYY-MM-DD) for sorting, `year` as fallback, and `period` as an optional display label. Undated records sort after dated ones. `selected: true` highlights awards and certifications on Experience; where none are selected, the latest three show initially. Experience sections initially show the latest three entries and can expand. Empty sections are omitted. Research roles accept `relatedWork` references to the unified Projects collection.
 
@@ -114,7 +114,7 @@ Create `content/projects/my-project.json`:
 }
 ```
 
-The filename is the URL slug, using lowercase letters, numbers and hyphens. `title` and `summary` are required; `year`, `selected`, `draft`, `tags`, `stack` and `links` are optional. Each tag becomes a card topic label and, for visible projects, a filter option. Filters compare tags case-insensitively and remove duplicate tags within a record. Use consistent spelling for display. The shared `EntryMeta.tsx` component renders category and publication type tags, draft labels and right-aligned dates above titles in listings and detail pages. Stack tags list tools or methods; resource links use the same understated text-link style as profile links (for example GitHub, Paper, or Demo). Academic and Projects listings currently use one full-width entry per row; Home uses a responsive selected-project grid. Optional `kind` is `thesis`, `research`, `engineering`, or `personal`; if omitted the generic label Project is used. Use `selected: true` for Home and `academicSelected: true` for Academic. Both selections are independent. `legacyResearchRoute: true` is reserved for migrated old research entries; the generator keeps an old detail URL with a destination link while the article is visible. Use an optional `period` for a date range and `startDate` for chronological ordering; `year` is the fallback. Dated entries sort newest first by start date, with year as the fallback; selected work on Home uses the same ordering.
+The filename is the URL slug, using lowercase letters, numbers and hyphens. `title` and `summary` are required; `year`, `selected`, `draft`, `tags`, `stack` and `links` are optional. Each tag becomes a card topic label and, for visible projects, a filter option. Filters compare tags case-insensitively and remove duplicate tags within a record. Use consistent spelling for display. The shared `EntryMeta.tsx` component renders project category tags, draft labels and right-aligned dates above titles in project listings and detail pages. Stack tags list tools or methods; resource links use the same understated text-link style as profile links (for example GitHub, Paper, or Demo). Academic and Home use responsive selected-project grids; the main Projects listing uses full-width entries. Optional `kind` is `thesis`, `research`, `engineering`, or `personal`; if omitted the generic label Project is used. Use `selected: true` for Home and `academicSelected: true` for Academic. Both selections are independent. `legacyResearchRoute: true` is reserved for migrated old research entries; the generator keeps an old detail URL with a destination link while the article is visible. Use an optional `period` for a date range and `startDate` for chronological ordering; `year` is the fallback. Dated entries sort newest first by start date, with year as the fallback; selected work on Home uses the same ordering.
 
 #### Optional project visuals and contribution
 
@@ -204,3 +204,32 @@ Use the spacing tokens in `app/globals.css` rather than accumulating arbitrary m
 Publication records support optional `summary`, `contribution`, and `links` (an array of `{ "label": "Code", "href": "https://..." }` records). The title links to the required `href`; additional distinct resources can include DOI, code, dataset, presentation or PDF. The optional `relatedProjectId` connects a publication with a canonical project. Do not invent summaries, contributions or authorship; omit unknown fields.
 
 Education, research experience and academic activities can use `relatedWork: [{ "collection": "projects", "id": "project-slug" }]` to link an existing project (e.g. a thesis). A visible record must refer to a visible project. For workshops use `type` for the verified nature of involvement (e.g. Attendee, Presenter or Organizer), and `organization`, `period`, `description` and `links` only when verified. Empty sections are omitted, and draft records retain their draft indicators.
+
+### Expanded academic records (Step 4 refinement)
+
+Edit `content/background.json` for academic history. Education records support optional
+`organization`, `location`, `period`, `startDate`, `gpa` (text, including its grading scale),
+`thesisTitle`, `coursework` (array of course titles), `description`, `note`, `links`, and
+`relatedWork` (project IDs). A thesis title links to a related thesis project when one is present.
+Unknown facts should be omitted; no placeholder fields are required.
+
+The confirmed MSc entry (`msc`) supplies the homepage credential. Its fictional details are
+stored inside `previewDetails`, an education-only overlay which cannot change the degree title,
+ID, or draft status and is discarded when `preview` is false. Replace the sample overlay with
+verified fields at the top level and remove `previewDetails` when editing the actual degree.
+
+The Academic page also supports `teachingExperience`, `presentations`, and `otherAcademicActivities`
+arrays. Each record uses the ordinary background fields (`id`, `title`, `organization`, `type`,
+`period` or `year`, `description`, `links`, `draft`, and optional `relatedWork`). Keep workshop
+participation under `academicActivities` and use `presentations` for talks or posters actually given.
+The sample teaching record was moved from `experience` to `teachingExperience` to avoid repetition.
+
+Links may target local PDFs or PPTX files in `public/`, or external public resources. For example,
+`{"label":"Slides (PPTX)","href":"/documents/talk.pptx"}`. Local attachments are validated when
+visible. Publication titles link to the paper; authors, venue and publication type share an inline
+citation. Publication summaries and contributions are optional.
+
+All files under `public/documents/samples/` are fictional demonstrations. Draft entries and sample
+education details are hidden when preview is disabled. Public assets are still reachable by direct
+URL, so remove sample files and replace sample links before deployment (as well as the older sample
+CV and images). Do not publish private transcripts, restricted slides, or personal documents.

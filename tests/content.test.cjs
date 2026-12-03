@@ -303,3 +303,50 @@ test('Academic optional publication annotations and project references are valid
     assert.equal(loaded().background.academicActivities.length, 0);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('Education sample details and academic activities stay preview-only', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-academic-details-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), {recursive: true});
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp,'content',file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp,'content',file), JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    const bg = read('background.json');
+    const msc = loaded().background.education.find(e => e.id === 'msc');
+    assert.equal(msc.sampleDetails, true);
+    assert.ok(msc.gpa && msc.thesisTitle && msc.coursework.length && msc.note);
+    assert.equal(msc.previewDetails, undefined);
+    for (const key of ['teachingExperience','presentations','otherAcademicActivities']) assert.ok(loaded().background[key].length);
+    assert.equal(loaded().profile.title, 'AI Engineer · MSc in Bioinformatics');
+    const degree = bg.education.find(e => e.id === 'msc');
+    const details = degree.previewDetails;
+    degree.previewDetails = {...details, title:'Changed degree'};
+    write('background.json',bg);
+    assert.throws(loaded,/invalid previewDetails field/);
+    degree.previewDetails = {...details, coursework: 'Not an array'};
+    write('background.json',bg);
+    assert.throws(loaded,/expected array/);
+    degree.previewDetails = details;
+    const talk = bg.presentations[0];
+    const talkLinks = talk.links;
+    talk.links = [{label:'Slides',href:'/documents/samples/missing.pptx'}];
+    write('background.json',bg);
+    assert.throws(loaded,/missing asset/);
+    talk.links = talkLinks;
+    write('background.json',bg);
+    write('settings.json',{preview:false});
+    const clean = loaded();
+    assert.equal(clean.profile.title, 'AI Engineer · MSc in Bioinformatics');
+    assert.deepEqual(clean.background.education,[{id:'msc',title:'MSc in Bioinformatics'}]);
+    for (const key of ['teachingExperience','presentations','otherAcademicActivities']) assert.deepEqual(clean.background[key],[]);
+    assert.deepEqual(clean.publications,[]);
+    delete talk.relatedWork;
+    talk.draft = false;
+    write('background.json',bg);
+    assert.throws(loaded,/sample document is preview-only/);
+    // Older content remains valid without the new collections.
+    for (const key of ['teachingExperience','presentations','otherAcademicActivities']) delete bg[key];
+    write('background.json',bg);
+    assert.deepEqual(loaded().background.presentations,[]);
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});

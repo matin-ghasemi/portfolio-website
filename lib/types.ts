@@ -33,6 +33,8 @@ export type ResearchExperience = BackgroundEntry;
 export interface BackgroundEntry extends DraftRecord, DatedRecord {
   type?: string; selected?: boolean; links?: ResourceLink[]; relatedWork?: WorkReference[]; scope?: "academic" | "professional";
   id: string; title: string; organization?: string; description?: string;
+  location?: string; gpa?: string; thesisTitle?: string; coursework?: string[]; note?: string;
+  sampleDetails?: boolean;
 }
 export interface ExpertiseEntry extends DraftRecord { title: string; items: string[] }
 export interface ResearchInterest extends DraftRecord { id: string; title: string; description: string; question?: string; link?: ResourceLink }
@@ -53,6 +55,7 @@ export interface Content {
     education: BackgroundEntry[]; researchExperience: ResearchExperience[];
     experience: BackgroundEntry[]; skills: ExpertiseEntry[];
     awards: BackgroundEntry[]; certifications: BackgroundEntry[]; academicActivities: BackgroundEntry[];
+    teachingExperience: BackgroundEntry[]; presentations: BackgroundEntry[]; otherAcademicActivities: BackgroundEntry[];
   };
 }
 

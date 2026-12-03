@@ -50,9 +50,11 @@ Move the Academic link into the Home research-interests heading, using the full 
 
 Improve research interests and personal motivation, education (with thesis links where verified), publications (accurate citation, own-name emphasis, concise summary, contribution and supporting resources), selected academic projects drawn from canonical project records, research experience and workshops. Classify workshop involvement accurately. Academic awards/certificates only where relevant. Keep academic profile links. Do not invent actual content; omit empty sections. The page should remain credible with one publication.
 
-Implemented: compact academic history with dates and institutions, shared research interests and visual project cards, a single preview notice for visible drafts, inline academic profile links, and compact citations with optional summary, individual contribution and supporting links. Education, research roles and academic activities can reference canonical projects through `relatedWork`. No new achievements, dates, roles or publication relationships asserted. All empty sections remain conditional.
+Implemented: compact academic history with dates and institutions, shared research interests and visual project cards, a single preview notice for visible drafts, inline academic profile links, and compact citations with optional summary, individual contribution and supporting links. Education, research roles and academic activities can reference canonical projects through `relatedWork`. No new verified achievements, dates, roles or publication relationships asserted; the refinement adds labelled fictional examples only. All empty sections remain conditional.
 
 Commit: `feat: refine academic background and scholarly contributions`
+
+**Refinement:** recognizable Scholar/ORCID and institution icons; structured GPA, thesis, coursework and notes; compact inline publication citations; teaching, presentations and other activities; draft-only education examples and sample PDF/PPTX resources. Remove public sample assets before release.
 
 ## Step 5 — Projects page
 

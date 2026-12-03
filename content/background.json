@@ -2,15 +2,54 @@
   "education": [
     {
       "id": "msc",
-      "title": "MSc in Bioinformatics"
+      "title": "MSc in Bioinformatics",
+      "previewDetails": {
+        "organization": "Example University",
+        "location": "Example City, Germany",
+        "period": "2023–2025",
+        "startDate": "2023-10-01",
+        "gpa": "3.8 / 4.0",
+        "thesisTitle": "Learning representations of gene expression (example)",
+        "coursework": [
+          "Machine learning",
+          "Statistical genomics",
+          "Computational biology",
+          "Bioinformatics algorithms"
+        ],
+        "description": "Illustrative specialization: machine learning methods for high-dimensional biological data.",
+        "note": "Example academic distinction and thesis supervision details; replace with verified information.",
+        "relatedWork": [
+          {
+            "collection": "projects",
+            "id": "example-thesis"
+          }
+        ],
+        "links": [
+          {
+            "label": "Thesis overview (sample PDF)",
+            "href": "/documents/samples/thesis-overview.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "example-bsc",
       "title": "Example bachelor's degree",
-      "organization": "Example institution",
+      "organization": "Example Institute of Technology",
       "period": "2019–2023",
       "startDate": "2019-01-01",
-      "draft": true
+      "draft": true,
+      "location": "Example City",
+      "gpa": "3.6 / 4.0",
+      "thesisTitle": "Data analysis toolkit (example)",
+      "coursework": [
+        "Algorithms",
+        "Statistics",
+        "Database systems",
+        "Programming"
+      ],
+      "description": "Illustrative undergraduate foundation in computation and quantitative methods.",
+      "note": "Sample capstone and academic honors; not a verified credential."
     }
   ],
   "researchExperience": [
@@ -40,14 +79,6 @@
       "id": "ai-engineer",
       "title": "AI Engineer",
       "type": "Professional"
-    },
-    {
-      "id": "example-experience-0",
-      "title": "Example teaching role",
-      "type": "Teaching",
-      "startDate": "2023-01-01",
-      "period": "2023",
-      "draft": true
     },
     {
       "id": "example-experience-1",
@@ -113,6 +144,15 @@
       "selected": false,
       "draft": true,
       "year": 2023
+    },
+    {
+      "id": "example-academic-award",
+      "title": "Example academic recognition",
+      "organization": "Example University",
+      "year": 2024,
+      "scope": "academic",
+      "description": "Placeholder for a verified academic award or scholarship.",
+      "draft": true
     }
   ],
   "certifications": [
@@ -121,6 +161,15 @@
       "title": "Example additional certificate",
       "draft": true,
       "year": 2024
+    },
+    {
+      "id": "example-academic-certificate",
+      "title": "Example computational biology course",
+      "organization": "Example academic training program",
+      "year": 2024,
+      "scope": "academic",
+      "description": "Illustrative academic training entry.",
+      "draft": true
     }
   ],
   "academicActivities": [
@@ -129,10 +178,115 @@
       "title": "Example workshop certificate",
       "organization": "Example conference",
       "period": "2025",
-      "description": "Placeholder for the workshop topic, role and contribution.",
+      "description": "Example hands-on workshop on reproducible computational biology. Replace with the actual workshop title and role.",
       "draft": true,
       "selected": true,
-      "year": 2025
+      "year": 2025,
+      "type": "Workshop participation"
+    },
+    {
+      "id": "example-workshop-2",
+      "title": "Example workshop: Biological data visualization",
+      "organization": "Example conference",
+      "type": "Workshop participation",
+      "year": 2024,
+      "description": "Illustrative session on communicating biological data analysis.",
+      "draft": true
+    }
+  ],
+  "teachingExperience": [
+    {
+      "id": "example-experience-0",
+      "title": "Example teaching assistant — Introduction to Python",
+      "type": "Teaching",
+      "startDate": "2023-01-01",
+      "period": "2023",
+      "draft": true,
+      "organization": "Example University",
+      "description": "Illustrative role: prepared exercises, supported laboratory sessions, and helped students debug Python programs.",
+      "links": [
+        {
+          "label": "Teaching notes (sample PDF)",
+          "href": "/documents/samples/teaching-notes.pdf"
+        },
+        {
+          "label": "Lecture slides (sample PPTX)",
+          "href": "/documents/samples/lecture-slides.pptx"
+        }
+      ]
+    },
+    {
+      "id": "example-tutor",
+      "title": "Example peer tutor — Statistics",
+      "organization": "Example study group",
+      "period": "2022",
+      "year": 2022,
+      "type": "Tutoring",
+      "description": "Sample small-group tutorials on probability and basic statistical reasoning.",
+      "draft": true
+    }
+  ],
+  "presentations": [
+    {
+      "id": "example-seminar",
+      "title": "Example seminar: Machine learning for biological data",
+      "organization": "Example computational biology seminar",
+      "type": "Research talk",
+      "period": "2025",
+      "year": 2025,
+      "description": "Illustrative presentation on research questions, data preparation and evaluation.",
+      "links": [
+        {
+          "label": "Slides (sample PPTX)",
+          "href": "/documents/samples/presentation.pptx"
+        },
+        {
+          "label": "Talk abstract (sample PDF)",
+          "href": "/documents/samples/talk-abstract.pdf"
+        }
+      ],
+      "relatedWork": [
+        {
+          "collection": "projects",
+          "id": "example-thesis"
+        }
+      ],
+      "draft": true
+    },
+    {
+      "id": "example-poster",
+      "title": "Example poster: Reproducible biological data analysis",
+      "organization": "Example student research symposium",
+      "type": "Poster presentation",
+      "year": 2024,
+      "description": "Illustrative poster discussion of data quality and reproducibility.",
+      "links": [
+        {
+          "label": "Poster outline (sample PDF)",
+          "href": "/documents/samples/poster-outline.pdf"
+        }
+      ],
+      "draft": true
+    }
+  ],
+  "otherAcademicActivities": [
+    {
+      "id": "example-reading-group",
+      "title": "Example computational biology reading group",
+      "organization": "Example research community",
+      "type": "Academic community",
+      "year": 2025,
+      "description": "Illustrative participation in paper discussions and peer learning.",
+      "draft": true
+    },
+    {
+      "id": "example-outreach",
+      "title": "Example science outreach activity",
+      "organization": "Example student society",
+      "type": "Volunteering",
+      "year": 2024,
+      "description": "Sample activity explaining computational research concepts to students.",
+      "draft": true
     }
   ]
 }
