@@ -27,11 +27,11 @@ export interface WorkRecord extends DraftRecord, DatedRecord {
   links?: ResourceLink[];
   article?: ArticleBlock[];
 }
-export interface Publication extends DraftRecord { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string; relatedProjectId?: string }
+export interface Publication extends DraftRecord { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string; relatedProjectId?: string; summary?: string; contribution?: string; links?: ResourceLink[] }
 export interface WorkReference { collection: WorkCollection; id: string }
-export interface ResearchExperience extends BackgroundEntry { relatedWork?: WorkReference[] }
+export type ResearchExperience = BackgroundEntry;
 export interface BackgroundEntry extends DraftRecord, DatedRecord {
-  type?: string; selected?: boolean; links?: ResourceLink[]; scope?: "academic" | "professional";
+  type?: string; selected?: boolean; links?: ResourceLink[]; relatedWork?: WorkReference[]; scope?: "academic" | "professional";
   id: string; title: string; organization?: string; description?: string;
 }
 export interface ExpertiseEntry extends DraftRecord { title: string; items: string[] }

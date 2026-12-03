@@ -30,7 +30,7 @@ Approved portrait, theme-adaptive circular fill and upper stroke behind portrait
 
 Commit: `refactor: unify projects and separate academic and professional experience`
 
-## Step 3 — Homepage content hierarchy and design (implemented; review pending)
+## Step 3 — Homepage content hierarchy and design (approved)
 
 Keep the hero unchanged. Use a compact editorial research-interests layout (three columns when space permits, stacked on mobile), using existing text until the owner approves refined scientific questions. Link to Academic. Make selected projects the visual centerpiece, with optional authentic cover images, descriptive alt text/captions, problem/approach/contribution and relevant links. Use two columns when there are two suitable entries, the same card width for a single visual entry (full width for text-only work), and stack on mobile. Extend the project schema with optional validated cover metadata when implementing the visual layout. Do not create filler images; no image should yield an intentional text-only layout. Keep drafts clearly labelled; omit empty sections. No dedicated publication block. Review sparse and populated states, long titles, both themes and viewport widths.
 
@@ -46,9 +46,11 @@ Adopt a shared 4px-based rem spacing scale: 4/8/12/16/24/32px, 40px mobile and 4
 
 Move the Academic link into the Home research-interests heading, using the full label on desktop and “More” on mobile (accessible name remains descriptive). On mobile, place the theme control left of the menu and align its popover accordingly; desktop navigation remains unchanged. In Home project footers, preserve left-aligned resources and right-aligned tools on one line, but show tools first if the mobile groups wrap. Retain the approved spacing, hero and shared components.
 
-## Step 4 — Academic page
+## Step 4 — Academic page (implemented; review pending)
 
 Improve research interests and personal motivation, education (with thesis links where verified), publications (accurate citation, own-name emphasis, concise summary, contribution and supporting resources), selected academic projects drawn from canonical project records, research experience and workshops. Classify workshop involvement accurately. Academic awards/certificates only where relevant. Keep academic profile links. Do not invent actual content; omit empty sections. The page should remain credible with one publication.
+
+Implemented: compact academic history with dates and institutions, shared research interests and visual project cards, a single preview notice for visible drafts, inline academic profile links, and compact citations with optional summary, individual contribution and supporting links. Education, research roles and academic activities can reference canonical projects through `relatedWork`. No new achievements, dates, roles or publication relationships asserted. All empty sections remain conditional.
 
 Commit: `feat: refine academic background and scholarly contributions`
 

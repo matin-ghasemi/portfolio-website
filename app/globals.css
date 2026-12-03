@@ -654,3 +654,38 @@ body {
 /* A visual card has a deliberate image-to-metadata gap, not an extra divider. */
 .project-card--visual { row-gap: var(--space-2); }
 .project-card--visual > .project-cover { margin-block-end: var(--space-1); }
+
+/* Academic history and citations: same editorial rhythm as project cards. */
+.academic-record__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  align-items: start;
+}
+.academic-record__identity, .academic-publication__citation {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.academic-record .entry-title, .academic-publication .entry-title {
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  line-height: 1.3;
+}
+.academic-record__organization, .academic-record__description,
+.academic-publication__citation {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.academic-record__organization { color: var(--muted); }
+.academic-publication__title { color: var(--heading-link); text-decoration: none; }
+.academic-publication__title:hover, .academic-publication__title:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.academic-record__date { overflow-wrap: anywhere; }
+@media (min-width: 40rem) {
+  .academic-record__header { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); }
+  .academic-record__date { text-align: end; }
+}

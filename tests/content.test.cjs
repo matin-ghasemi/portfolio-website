@@ -259,3 +259,47 @@ test('Optional project covers and contribution validate without changing draft v
     assert.equal(loaded().projects.length, 0);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('Academic optional publication annotations and project references are validated', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-academic-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), { recursive: true });
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp, 'content', file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp, 'content', file), JSON.stringify(value));
+    const publications = read('publications.json');
+    const background = read('background.json');
+    const loaded = () => loadContent(tmp);
+    const ref = { collection: 'projects', id: 'example-thesis' };
+    Object.assign(publications[0], { summary: 'Test summary', contribution: 'Test contribution', links: [{ label: 'Code', href: 'https://example.org/code' }] });
+    background.education.find(e => e.draft).relatedWork = [ref];
+    background.academicActivities[0].relatedWork = [ref];
+    write('publications.json', publications);
+    write('background.json', background);
+    assert.equal(loaded().publications.find(p => p.id === publications[0].id).summary, 'Test summary');
+    assert.deepEqual(loaded().background.education.find(e => e.draft).relatedWork, [ref]);
+    assert.deepEqual(loaded().background.academicActivities[0].relatedWork, [ref]);
+    for (const [field, value, error] of [
+      ['summary', '', /expected nonempty text/],
+      ['contribution', 3, /expected nonempty text/],
+      ['links', [{ label: 'Code', href: 'javascript:alert(1)' }], /expected HTTP/],
+      ['links', [{ label: 'Paper', href: '/missing-paper.pdf' }], /missing asset/],
+    ]) {
+      write('publications.json', [{ ...publications[0], [field]: value }, ...publications.slice(1)]);
+      assert.throws(loaded, error);
+    }
+    write('publications.json', publications);
+    const degree = background.education.find(e => e.draft);
+    degree.relatedWork = [{ ...ref, id: 'missing-project' }];
+    write('background.json', background);
+    assert.throws(loaded, /missing or unpublished related work/);
+    degree.relatedWork = [ref, ref];
+    write('background.json', background);
+    assert.throws(loaded, /duplicate related work/);
+    degree.relatedWork = [ref];
+    write('background.json', background);
+    write('settings.json', { preview: false });
+    assert.equal(loaded().publications.length, 0);
+    assert.equal(loaded().background.education.length, 1);
+    assert.equal(loaded().background.academicActivities.length, 0);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
