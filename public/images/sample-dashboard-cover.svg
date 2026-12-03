@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f0efeb"/>
+  <g font-family="system-ui,sans-serif" fill="#20252b">
+    <text x="40" y="44" fill="#254b56" font-size="18">Interface concept · Draft example</text>
+    <text x="40" y="83" font-size="29" font-weight="600">Experiment tracking dashboard</text>
+    <rect x="40" y="114" width="720" height="344" rx="8" fill="#fff" stroke="#b4c0c2" stroke-width="2"/>
+    <path d="M40 162H760M204 162V458" stroke="#b4c0c2" stroke-width="2"/>
+    <circle cx="59" cy="138" r="5" fill="#648f94"/><circle cx="76" cy="138" r="5" fill="#b4c0c2"/>
+    <text x="224" y="145" font-size="18" font-weight="600">Experiment workspace</text>
+    <rect x="53" y="178" width="138" height="40" rx="4" fill="#e1ebe9"/>
+    <g font-size="17"><text x="68" y="203" fill="#254b56">Runs</text><text x="68" y="249" fill="#5f6f83">Configurations</text><text x="68" y="293" fill="#5f6f83">Evaluation</text></g>
+    <text x="225" y="199" font-size="20" font-weight="600">Run comparison</text>
+    <g fill="#f8f7f4" stroke="#b4c0c2"><rect x="225" y="219" width="513" height="108" rx="4"/><rect x="225" y="345" width="248" height="92" rx="4"/><rect x="490" y="345" width="248" height="92" rx="4"/></g>
+    <g font-size="16" fill="#254b56"><text x="242" y="245">Run</text><text x="390" y="245">Configuration</text><text x="585" y="245">Metrics</text><text x="242" y="374">Parameters</text><text x="507" y="374">Evaluation view</text></g>
+    <path d="M225 256H738M225 289H738" stroke="#d2d9d9"/>
+    <g stroke="#b4c0c2" stroke-width="5" stroke-linecap="round"><path d="M242 272H326M390 272H502M585 272H670M242 305H311M390 305H482M585 305H653M242 393H388M242 414H355M507 393H687M507 414H649"/></g>
+  </g>
+</svg>

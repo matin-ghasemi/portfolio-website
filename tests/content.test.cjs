@@ -350,3 +350,23 @@ test('Education sample details and academic activities stay preview-only', () =>
     assert.deepEqual(loaded().background.presentations,[]);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
+
+// The conditional topic filter uses the same pure logic as the client component.
+test('Project filters remain hidden for small collections and narrow larger collections', () => {
+  const ts = require('typescript');
+  const vm = require('node:vm');
+  const source = fs.readFileSync(path.join(root, 'lib/project-filters.ts'), 'utf8');
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const context = vm.createContext({ exports: {} });
+  vm.runInContext(compiled, context);
+  const { projectTagOptions, filterProjects } = context.exports;
+  const projects = Array.from({length: 6}, (_, i) => ({ id: `p${i}`, tags: ['Common', i < 3 ? 'AI/ML' : 'Software', ...(i === 0 ? ['ai/ml'] : [])] }));
+  assert.equal(projectTagOptions(projects.slice(0, 5)).length, 0);
+  assert.equal(projectTagOptions([]).length, 0);
+  assert.equal(projectTagOptions(projects.map(p => ({ ...p, tags: ['Common'] }))).length, 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(projectTagOptions(projects))), [{key:'ai/ml',label:'AI/ML',count:3},{key:'software',label:'Software',count:3}]);
+  assert.equal(filterProjects(projects, null).length, 6);
+  assert.equal(filterProjects(projects, 'ai/ml').length, 3);
+  assert.equal(filterProjects(projects, 'software').length, 3);
+  assert.equal(filterProjects(projects, 'unknown').length, 0);
+});

@@ -12,5 +12,10 @@
     "Bioinformatics"
   ],
   "legacyResearchRoute": true,
-  "academicSelected": false
+  "academicSelected": false,
+  "cover": {
+    "src": "/images/sample-representation-cover.svg",
+    "alt": "Conceptual methodology diagram comparing two alternative feature representations using the same downstream evaluation protocol",
+    "caption": "Illustrative study design, not experimental findings."
+  }
 }

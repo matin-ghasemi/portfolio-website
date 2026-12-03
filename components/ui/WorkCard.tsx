@@ -5,10 +5,10 @@ import { EntryMeta, Stack, workKind } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
 import ProjectCover from "./ProjectCover";
 
-export default function WorkCard({ entry, heading: Heading = "h3", variant = "list" }: {
-  entry: WorkRecord; heading?: "h2" | "h3"; variant?: "list" | "visual";
+export default function WorkCard({ entry, heading: Heading = "h3", variant = "list", linkToListing = true }: {
+  entry: WorkRecord; heading?: "h2" | "h3"; variant?: "list" | "visual"; linkToListing?: boolean;
 }) {
-  const href = variant === "visual" ? projectReferenceHref(entry) : workHref(entry);
+  const href = variant === "visual" && linkToListing ? projectReferenceHref(entry) : workHref(entry);
   const resources = projectResources(entry);
   return (
     <article id={`projects-${entry.id}`} className={`project-card min-w-0 scroll-mt-6${variant === "list" ? " project-card--list" : entry.cover ? " project-card--visual" : ""}`}>

@@ -1,6 +1,6 @@
 # Personal scientific portfolio — redesign roadmap v3
 
-**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–2 are approved; Step 3 is implemented and awaits local review.
+**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–4 are approved; Step 5 is implemented and awaits local review.
 
 ## Purpose and decisions
 
@@ -46,7 +46,7 @@ Adopt a shared 4px-based rem spacing scale: 4/8/12/16/24/32px, 40px mobile and 4
 
 Move the Academic link into the Home research-interests heading, using the full label on desktop and “More” on mobile (accessible name remains descriptive). On mobile, place the theme control left of the menu and align its popover accordingly; desktop navigation remains unchanged. In Home project footers, preserve left-aligned resources and right-aligned tools on one line, but show tools first if the mobile groups wrap. Retain the approved spacing, hero and shared components.
 
-## Step 4 — Academic page (implemented; review pending)
+## Step 4 — Academic page (approved)
 
 Improve research interests and personal motivation, education (with thesis links where verified), publications (accurate citation, own-name emphasis, concise summary, contribution and supporting resources), selected academic projects drawn from canonical project records, research experience and workshops. Classify workshop involvement accurately. Academic awards/certificates only where relevant. Keep academic profile links. Do not invent actual content; omit empty sections. The page should remain credible with one publication.
 
@@ -56,9 +56,11 @@ Commit: `feat: refine academic background and scholarly contributions`
 
 **Refinement:** recognizable Scholar/ORCID and institution icons; structured GPA, thesis, coursework and notes; compact inline publication citations; teaching, presentations and other activities; draft-only education examples and sample PDF/PPTX resources. Remove public sample assets before release.
 
-## Step 5 — Projects page
+## Step 5 — Projects page (implemented; review pending)
 
 Present scientific, engineering and personal projects in one collection, visually curated with optional cover images (real research figures, application screenshots, diagrams, demonstrations). Preserve tag/date styling above title; retain project kind separately from topic tags and tools. Make contributions, constraints and outcomes clear. Scientific visuals should not crop important information. Use meaningful filters only when the collection warrants them; defer unnecessary complexity. Confidential projects may omit code and data, with shareable summaries. Reuse the homepage cover schema/components where possible.
+
+Implemented: one chronological visual project grid using the approved Home WorkCard, cover dimensions and compact footer. All four drafts have labelled conceptual covers; covers remain optional. Topic filters are conditional on six visible projects and meaningful categories; the four-project example collection needs no controls. Preserve listing anchors and link only to actual detail articles on the Projects page. Keep dates top-right, mobile technology-first wrapping, and no redundant View project links. GitHub is a compact profile resource and the draft notice appears above the collection. No changes to the approved Home or Academic layouts.
 
 Commit: `feat: showcase unified projects with visual evidence`
 
@@ -109,3 +111,5 @@ Education timeline validation: content sync check and all 13 content/theme tests
 Academic history refinement: reuse the education timeline for research and teaching experience. Use shared top-right date alignment across academic records, publications, project metadata and professional records at all widths; preserve GPA below dates. Shared editorial lists and the skills table omit trailing borders while retaining internal dividers. No content changes.
 
 Validation: content check and all 13 existing tests passed. 108 isolated Chromium layout checks (six widths, two themes, nine content/page states) verified top-right date placement, GPA alignment, trailing divider removal, timeline visibility and no horizontal overflow. Full Next.js build, lint, typecheck and hydration remain unverified.
+
+Step 5 validation: content check, ten content/filter tests and four theme tests passed. 96 isolated Chromium layout checks across six widths, two themes and eight project collection states (normal, single, text-only, mixed, empty, large, filtered, long metadata) passed. Verified 16:10 covers, date placement, mobile footer wrapping, no self-links and no horizontal overflow. Filter logic is unit-tested; filtered browser snapshots use a mocked React state, not actual hydrated interaction. Full Next.js build, application typecheck, lint and hydration remain unverified. No new dependencies.

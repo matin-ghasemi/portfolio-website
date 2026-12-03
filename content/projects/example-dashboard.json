@@ -18,5 +18,10 @@
     "Product",
     "AI/ML"
   ],
-  "kind": "engineering"
+  "kind": "engineering",
+  "cover": {
+    "src": "/images/sample-dashboard-cover.svg",
+    "alt": "Conceptual experiment tracking interface with run comparison, parameters and evaluation panels",
+    "caption": "Illustrative interface wireframe, not a working application or experimental results."
+  }
 }

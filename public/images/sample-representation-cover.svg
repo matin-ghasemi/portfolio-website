@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f0efeb"/>
+  <g font-family="system-ui,sans-serif" fill="#20252b">
+    <text x="40" y="44" font-size="18" fill="#254b56">Methodology concept · Draft example</text>
+    <text x="40" y="83" font-size="29" font-weight="600">Comparing data representations</text>
+    <g fill="#fff" stroke="#254b56" stroke-width="2"><rect x="246" y="117" width="308" height="69" rx="7"/><rect x="40" y="241" width="332" height="86" rx="7"/><rect x="428" y="241" width="332" height="86" rx="7"/><rect x="246" y="383" width="308" height="74" rx="7"/></g>
+    <g text-anchor="middle" font-size="22" font-weight="600"><text x="400" y="159">Biological dataset</text><text x="206" y="276">Representation A</text><text x="594" y="276">Representation B</text><text x="400" y="413">Downstream evaluation</text></g>
+    <g text-anchor="middle" font-size="17" fill="#5f6f83"><text x="206" y="303">Alternative feature set</text><text x="594" y="303">Alternative feature set</text><text x="400" y="439">Compare using the same protocol</text></g>
+    <g stroke="#648f94" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M400 186V212H206V234M400 212H594V234M200 228L206 234L212 228M588 228L594 234L600 228M206 327V354H400V376M594 327V354H400M394 370L400 376L406 370"/></g>
+  </g>
+</svg>
