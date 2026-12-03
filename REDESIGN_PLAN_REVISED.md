@@ -1,6 +1,6 @@
 # Personal scientific portfolio — redesign roadmap v3
 
-**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–5 are approved; Step 6 is implemented and awaits local review.
+**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–6 are approved; Step 7 is implemented and awaits local review.
 
 ## Purpose and decisions
 
@@ -76,9 +76,13 @@ Refinement: skill groups reuse the research-interest accent and heading style, w
 
 Commit: `feat: refine professional experience and demonstrated skills`
 
-## Step 7 — Project detail pages
+## Step 7 — Project detail pages (implemented; awaiting review)
 
 Keep one shared renderer and canonical project URLs. Scientific articles: question, data, methods, findings, individual role and limitations. Engineering case studies: problem, constraints, architecture, decisions, implementation, outcome and role. Use flexible headings, supporting resources near the top where useful, readable code/tables and conditional contents navigation. Distinguish conceptual figures from results and link to related publications without duplication.
+
+Implemented: shared project detail header with metadata above the title, right-aligned date, summary and optional contribution; technology tags on the left and icon-based resources on the right, with technologies preceding resources on wrapping. Resources appear once near the top. Cover images retain natural proportions and are omitted from the header when the same image already occurs in the article. The contents panel appears for four or more level-two headings, alongside the article at wide widths and above it on smaller screens. Reading-column width, section spacing, image captions, accessible scrolling code blocks with optional language labels, and editorial tables with internal separators are refined. No content records, article Markdown, project routes, or dependencies changed.
+
+Validation: content check, 11 content tests, four theme tests and 48 isolated Chromium layout checks passed across six widths, both themes, and four article states (thesis, pipeline, long content, short text-only). Checked top-right dates, footer wrapping, heading anchors, contents placement, figures without duplication, local code overflow, keyboard-focusable scrolling regions and no page-level horizontal overflow. Browser preview used transpiled component markup, Tailwind 4.1.10 and mocked client hooks, not a running Next.js application. Full pinned build, typecheck, lint and hydration remain unverified.
 
 Commit: `feat: improve scientific and engineering project case studies`
 

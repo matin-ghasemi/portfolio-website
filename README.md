@@ -166,6 +166,8 @@ Describe your actual contribution.
 
 Add the referenced image under `public/images/` before starting the application. The synchronizer creates `/projects/my-project` automatically. A JSON entry without Markdown appears in the list only. Removing the Markdown or record removes its generated route at the next synchronization.
 
+Project detail pages share one editorial renderer. The header uses the same tags, date placement and technology-first resource layout as the project cards. Optional contribution text is shown near the summary; resources appear once near the top. A cover is shown at natural proportions when it is not already included in the Markdown article. Four or more level-two headings enable an on-page contents panel (above the article on smaller screens and alongside it on wide screens). Figures retain captions, code retains whitespace and can scroll, and wide tables scroll within the article. Scientific articles should describe the question, methodology, evidence, contribution and limitations; engineering case studies should explain the problem, constraints, implementation, decisions and verified outcomes. These are flexible authoring guidelines rather than required headings.
+
 The built-in Markdown renderer is intentionally limited: paragraphs, headings, basic inline emphasis, links, code, flat lists, quotes, standalone local images with optional captions, and simple pipe tables. It does not implement full CommonMark/GFM, math, footnotes, nested lists, or raw HTML. Text is rendered through React without injecting HTML. If richer academic formatting is needed, replace the parser/renderer with a maintained library rather than expanding the custom dialect indefinitely.
 
 ### Publications and interests
