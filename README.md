@@ -214,7 +214,7 @@ Edit `content/background.json` for academic history. Education, research experie
 Unknown facts should be omitted; no placeholder fields are required.
 
 The confirmed MSc entry (`msc`) supplies the homepage credential. Its fictional details are
-stored inside `previewDetails`, an education-only overlay which cannot change the degree title,
+stored inside `previewDetails`, an education/experience overlay which cannot change the degree title,
 ID, or draft status and is discarded when `preview` is false. Replace the sample overlay with
 verified fields at the top level and remove `previewDetails` when editing the actual degree.
 
@@ -239,3 +239,24 @@ Dated entries share the `dated-entry-header` grid, with a capped date column so 
 ### Project layout
 
 The Projects index displays a horizontal editorial list on desktop (16:10 cover on the left, information on the right, dividers above and between entries); on mobile it keeps the image-first composition. Home and Academic retain their visual grids. All three pages use `ProjectCollection` and `ProjectList` for the same `WorkCard` presentation. All mobile project lists and the desktop Projects list have a top border and separators between entries, never a trailing border. Every shared project-card footer places technologies left and resources right when they fit; when the groups wrap, technology tags always appear first, at every viewport width. Project titles retain their links without arrow glyphs. The Home and Projects profile links reuse `GitHubIcon`.
+
+
+### Professional experience (Step 6)
+
+Experience reuses the academic timeline for professional and other roles. Dates stay top-right on every screen; certificates and awards use editorial lists without a trailing divider. All visible roles are shown in chronological order rather than hidden behind a disclosure button. Academic teaching is maintained on Academic, not duplicated here. The page introduction uses compact profile and CV links and displays a preview warning when sample content is visible.
+
+Edit `experience`, `skills`, `certifications` and `awards` in `content/background.json`. A professional role has `type: "Professional"`, optional `organization`, `location`, `period`, `startDate`, `description`, `links` and `relatedWork`. The existing AI Engineer title is confirmed; its fictional employer, dates and responsibilities are confined to `previewDetails`. When supplying actual employment information, move verified details to the top level and remove `previewDetails`. This overlay can never change the role ID, title, type or draft status.
+
+Skill groups have `title`, `items`, optional `description`, optional `relatedWork`, and `draft`. Related work uses the same canonical project references as academic entries, for example:
+
+```json
+{
+  "title": "AI & machine learning",
+  "items": ["Python", "Model evaluation"],
+  "description": "Describe a verified capability.",
+  "relatedWork": [{"collection": "projects", "id": "example-thesis"}],
+  "draft": true
+}
+```
+
+This is an illustrative draft, not a verified skill claim. References must resolve to visible projects. Remove fictional examples and use your actual project IDs before publishing. Skills use a two-column editorial layout on desktop and a single column on mobile, with neutral tags and optional project links, never skill percentages. Certificates and awards can use their existing `links` field for credential verification or supporting documents when available. Scope academic certificates/awards as `academic` to keep them on Academic.

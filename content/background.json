@@ -78,7 +78,24 @@
     {
       "id": "ai-engineer",
       "title": "AI Engineer",
-      "type": "Professional"
+      "type": "Professional",
+      "previewDetails": {
+        "organization": "Example AI Studio",
+        "location": "Example City",
+        "period": "2024–2025",
+        "startDate": "2024-01-01",
+        "description": "Illustrative responsibilities: develop data processing workflows, evaluate machine learning models and collaborate on reusable software components. Replace with verified employment details.",
+        "relatedWork": [
+          {
+            "collection": "projects",
+            "id": "example-pipeline"
+          },
+          {
+            "collection": "projects",
+            "id": "example-dashboard"
+          }
+        ]
+      }
     },
     {
       "id": "example-experience-1",
@@ -86,47 +103,86 @@
       "type": "Volunteer",
       "startDate": "2022-01-01",
       "period": "2022",
-      "draft": true
+      "draft": true,
+      "organization": "Example community group",
+      "description": "Illustrative volunteer activity: help organize technical learning sessions and support peer learning."
     },
     {
       "id": "example-experience-2",
-      "title": "Example professional role",
+      "title": "Example junior software engineer",
       "type": "Professional",
       "startDate": "2021-01-01",
       "period": "2021",
-      "draft": true
+      "draft": true,
+      "organization": "Example Software Lab",
+      "location": "Example City",
+      "description": "Illustrative role: contribute to application features, maintain data processing scripts and document implementation decisions.",
+      "relatedWork": [
+        {
+          "collection": "projects",
+          "id": "example-dashboard"
+        }
+      ]
     }
   ],
   "skills": [
     {
-      "title": "Developer",
+      "title": "AI & machine learning",
       "items": [
         "Python",
+        "scikit-learn",
+        "Model evaluation"
+      ],
+      "description": "Illustrative capability: develop and evaluate models with reproducible experiments.",
+      "relatedWork": [
+        {
+          "collection": "projects",
+          "id": "example-thesis"
+        }
+      ],
+      "draft": true
+    },
+    {
+      "title": "Bioinformatics & data analysis",
+      "items": [
+        "pandas",
+        "Statistical analysis",
+        "Biological data processing"
+      ],
+      "description": "Illustrative capability: prepare biological datasets and interpret computational results.",
+      "relatedWork": [
+        {
+          "collection": "projects",
+          "id": "example-pipeline"
+        }
+      ],
+      "draft": true
+    },
+    {
+      "title": "Software engineering",
+      "items": [
+        "Git",
         "SQL",
-        "Git"
+        "TypeScript",
+        "React"
+      ],
+      "description": "Illustrative capability: build maintainable applications and structured data workflows.",
+      "relatedWork": [
+        {
+          "collection": "projects",
+          "id": "example-dashboard"
+        }
       ],
       "draft": true
     },
     {
-      "title": "Researcher",
+      "title": "Product & collaboration",
       "items": [
-        "Model evaluation",
-        "Bioinformatics"
-      ],
-      "draft": true
-    },
-    {
-      "title": "Product manager",
-      "items": [
-        "Product discovery"
-      ],
-      "draft": true
-    },
-    {
-      "title": "Personal",
-      "items": [
+        "Product discovery",
+        "Documentation",
         "Communication"
       ],
+      "description": "Illustrative capability: translate requirements into practical technical solutions.",
       "draft": true
     }
   ],
@@ -136,14 +192,20 @@
       "title": "Example: Selected award",
       "selected": true,
       "draft": true,
-      "year": 2025
+      "year": 2025,
+      "organization": "Example professional organization",
+      "description": "Illustrative recognition for a technical contribution.",
+      "scope": "professional"
     },
     {
       "id": "example-award-1",
       "title": "Example: Additional award",
       "selected": false,
       "draft": true,
-      "year": 2023
+      "year": 2023,
+      "organization": "Example professional organization",
+      "description": "Illustrative recognition for collaborative work.",
+      "scope": "professional"
     },
     {
       "id": "example-academic-award",
@@ -158,9 +220,12 @@
   "certifications": [
     {
       "id": "example-certificate",
-      "title": "Example additional certificate",
+      "title": "Example professional machine learning course",
       "draft": true,
-      "year": 2024
+      "year": 2024,
+      "organization": "Example training provider",
+      "description": "Illustrative professional development in model evaluation and practical machine learning.",
+      "scope": "professional"
     },
     {
       "id": "example-academic-certificate",

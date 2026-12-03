@@ -7,8 +7,12 @@ function UniversityIcon() {
   return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 9-5 9 5H3Zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18M3 18h18"/></svg>;
 }
 
-/** A compact dated record, with optional structured education details. */
-export default function AcademicHistory({ entries, education = false, timeline = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean }) {
+function CompanyIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg>;
+}
+
+/** A shared dated record, with optional structured education details. */
+export default function AcademicHistory({ entries, education = false, timeline = false, professional = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean; professional?: boolean }) {
   const records = entries.map(entry => {
     const period = displayPeriod(entry);
     const projects = (entry.relatedWork ?? []).flatMap(ref => content.projects.filter(item => item.id === ref.id));
@@ -21,7 +25,7 @@ export default function AcademicHistory({ entries, education = false, timeline =
           <div className="academic-record__identity">
             {(entry.type || entry.draft || entry.sampleDetails) && <p className="meta-text">{[entry.type, entry.draft ? "Draft" : entry.sampleDetails ? "Sample details · Draft" : null].filter(Boolean).join(" · ")}</p>}
             <h3 className="entry-title">{entry.title}</h3>
-            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline) && entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
+            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline || professional) && entry.organization && (professional ? <CompanyIcon /> : <UniversityIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
           {(period !== undefined || entry.gpa) && <div className="academic-record__facts dated-entry-header__date">
             {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}

@@ -372,3 +372,44 @@ test('Project filters narrow both small and large collections', () => {
   assert.equal(filterProjects(projects, 'software').length, 3);
   assert.equal(filterProjects(projects, 'unknown').length, 0);
 });
+
+test('Professional preview details and skill evidence are validated and isolated from production', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-experience-'));
+  try {
+    for (const dir of ['content', 'public']) fs.cpSync(path.join(root, dir), path.join(tmp, dir), {recursive: true});
+    const read = file => JSON.parse(fs.readFileSync(path.join(tmp,'content',file), 'utf8'));
+    const write = (file, value) => fs.writeFileSync(path.join(tmp,'content',file), JSON.stringify(value));
+    const loaded = () => loadContent(tmp);
+    const bg = read('background.json');
+    const role = bg.experience.find(e => e.id === 'ai-engineer');
+    const details = role.previewDetails;
+    const ref = {collection:'projects',id:'example-pipeline'};
+    assert.equal(loaded().background.experience[0].sampleDetails, true);
+    assert.ok(loaded().background.experience[0].organization);
+    assert.equal(loaded().background.skills.length,4);
+    role.previewDetails = {...details, title:'False title'};
+    write('background.json',bg);
+    assert.throws(loaded,/invalid previewDetails field/);
+    role.previewDetails = {...details, relatedWork:[ref,ref]};
+    write('background.json',bg);
+    assert.throws(loaded,/duplicate related work/);
+    role.previewDetails = details;
+    const evidence = bg.skills[0].relatedWork;
+    bg.skills[0].relatedWork = [{...ref,id:'missing-project'}];
+    write('background.json',bg);
+    assert.throws(loaded,/missing or unpublished related work/);
+    bg.skills[0].relatedWork = evidence;
+    write('background.json',bg);
+    write('settings.json',{preview:false});
+    assert.deepEqual(loaded().background.experience,[{id:'ai-engineer',title:'AI Engineer',type:'Professional'}]);
+    assert.deepEqual(loaded().background.skills,[]);
+    assert.equal(loaded().profile.title,'AI Engineer · MSc in Bioinformatics');
+    role.relatedWork = [ref];
+    write('background.json',bg);
+    assert.throws(loaded,/missing or unpublished related work/);
+    delete role.relatedWork;
+    bg.skills[0].draft = false;
+    write('background.json',bg);
+    assert.throws(loaded,/missing or unpublished related work/);
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});

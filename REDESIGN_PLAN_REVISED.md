@@ -1,6 +1,6 @@
 # Personal scientific portfolio — redesign roadmap v3
 
-**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–4 are approved; Step 5 is implemented and awaits local review.
+**Active plan.** Supersedes `REDESIGN_PLAN.md` and earlier revised plans. Steps 0–5 are approved; Step 6 is implemented and awaits local review.
 
 ## Purpose and decisions
 
@@ -56,7 +56,7 @@ Commit: `feat: refine academic background and scholarly contributions`
 
 **Refinement:** recognizable Scholar/ORCID and institution icons; structured GPA, thesis, coursework and notes; compact inline publication citations; teaching, presentations and other activities; draft-only education examples and sample PDF/PPTX resources. Remove public sample assets before release.
 
-## Step 5 — Projects page (implemented; review pending)
+## Step 5 — Projects page (approved)
 
 Present scientific, engineering and personal projects in one collection, visually curated with optional cover images (real research figures, application screenshots, diagrams, demonstrations). Preserve tag/date styling above title; retain project kind separately from topic tags and tools. Make contributions, constraints and outcomes clear. Scientific visuals should not crop important information. Use tag filters whenever a topic can narrow the visible collection; defer unnecessary complexity. Confidential projects may omit code and data, with shareable summaries. Reuse the homepage cover schema/components where possible.
 
@@ -64,9 +64,13 @@ Implemented: one chronological project list using the approved Home WorkCard, co
 
 Commit: `feat: showcase unified projects with visual evidence`
 
-## Step 6 — Experience page
+## Step 6 — Experience page (implemented; review pending)
 
 Refine professional experience, role context and related project links; technical skills grouped by useful capabilities, certifications/professional development, teaching and volunteering as appropriate. No skill percentages, fabricated achievements or duplicated academic history. Keep the verified CV accessible. Review chronology, conditional sections and responsive layout.
+
+Implemented: shared timeline for employment and other experience, organization icons and top-right dates; compact profile/CV links and conditional preview notice; two-column skill groups with neutral tags, descriptions and optional project references; compact certificate and award lists with no trailing divider. All visible records are shown without the old expandable lists. Existing academic content remains unchanged. The confirmed AI Engineer title is preserved with fictional preview-only employer and role details; other examples remain drafts. No dependencies or assets added.
+
+Validation: content check, 11 content tests, four theme tests and 48 isolated browser state checks passed across six widths, both themes, and normal, long-content, preview-disabled and empty states. Full pinned Next.js build, lint, type checking and hydration remain unverified.
 
 Commit: `feat: refine professional experience and demonstrated skills`
 

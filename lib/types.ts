@@ -36,7 +36,7 @@ export interface BackgroundEntry extends DraftRecord, DatedRecord {
   location?: string; gpa?: string; thesisTitle?: string; coursework?: string[]; note?: string;
   sampleDetails?: boolean;
 }
-export interface ExpertiseEntry extends DraftRecord { title: string; items: string[] }
+export interface ExpertiseEntry extends DraftRecord { title: string; items: string[]; description?: string; relatedWork?: WorkReference[] }
 export interface ResearchInterest extends DraftRecord { id: string; title: string; description: string; question?: string; link?: ResourceLink }
 export interface Profile {
   contactText: string;
