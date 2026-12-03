@@ -72,6 +72,8 @@ Implemented: shared timeline for employment and other experience, organization i
 
 Validation: content check, 11 content tests, four theme tests and 48 isolated browser state checks passed across six widths, both themes, and normal, long-content, preview-disabled and empty states. Full pinned Next.js build, lint, type checking and hydration remain unverified.
 
+Refinement: skill groups reuse the research-interest accent and heading style, with the shared project Stack component for neutral technology tags. Responsive utility classes provide a layout fallback; content and preview behavior are unchanged.
+
 Commit: `feat: refine professional experience and demonstrated skills`
 
 ## Step 7 — Project detail pages
