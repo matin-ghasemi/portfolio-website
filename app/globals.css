@@ -504,7 +504,7 @@ body {
   gap: var(--space-2);
   overflow-wrap: anywhere;
 }
-.home-project-grid, .projects-list {
+.project-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
@@ -512,7 +512,10 @@ body {
   padding: 0;
   list-style: none;
 }
-.home-project-grid > li, .projects-list > li { min-inline-size: 0; }
+.project-list > li { min-inline-size: 0; padding-block: var(--space-6); }
+.project-list { gap: 0; border-block-start: 1px solid var(--border); }
+.project-list > li + li { border-block-start: 1px solid var(--border); }
+.project-list > li:last-child { padding-block-end: 0; }
 .project-card {
   display: grid;
   align-content: start;
@@ -549,12 +552,11 @@ body {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
-/* Start each flex line on the right with tools, at every viewport width.
-   When the groups fit, links sit left and tools right; otherwise tools
-   occupy the first row. Both groups can wrap internally. */
+/* Technologies first, left aligned; resource links right aligned.
+   Normal flex wrapping preserves this order on every viewport width. */
 .project-card__footer {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -570,11 +572,14 @@ body {
 .project-card__footer .project-card__stack {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
-  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
-.project-card__footer > .compact-resource-links { margin-inline-end: auto; }
+.project-card__footer > .compact-resource-links {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
 
 .compact-resource-links {
   display: flex;
@@ -635,10 +640,12 @@ body {
 .project-cover figcaption { overflow-wrap: anywhere; }
 @media (min-width: 48rem) {
   .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-  .home-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
-  .home-project-grid--single { grid-template-columns: minmax(0, 1fr); }
+  .project-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); border-block-start: 0; }
+  .project-list--grid > li { padding-block: 0; }
+  .project-list--grid > li + li { border-block-start: 0; }
+  .project-list--grid.project-list--single { grid-template-columns: minmax(0, 1fr); }
   /* A lone visual card uses the same width as a card in the two-column grid. */
-  .home-project-grid--single .project-card--visual {
+  .project-list--grid.project-list--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
 }
@@ -773,13 +780,8 @@ body {
   .timeline-list { --timeline-indent: var(--space-8); }
 }
 
-/* Projects is an editorial list on desktop and image-first on mobile.
-   Home and Academic retain their existing gallery compositions. */
+/* The list layout changes only the cover position at desktop widths. */
 @media (min-width: 48rem) {
-  .projects-list { gap: 0; border-block-start: 1px solid var(--border); }
-  .projects-list > li { padding-block: var(--space-6); }
-  .projects-list > li + li { border-block-start: 1px solid var(--border); }
-  .projects-list > li:last-child { padding-block-end: 0; }
   .project-card--horizontal {
     grid-template-columns: minmax(0, min(34%, 20rem)) minmax(0, 1fr);
     column-gap: var(--space-6);

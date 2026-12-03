@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { filterProjects, projectTagOptions } from "@/lib/project-filters";
 
-type ProjectItem = { id: string; tags: string[]; card: ReactNode };
+import ProjectList, { type ProjectItem } from "./ProjectList";
 
-export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
+export default function ProjectFilter({ cards, layout = "horizontal" }: { cards: ProjectItem[]; layout?: "grid" | "horizontal" }) {
   const [selected, setSelected] = useState<string | null>(null);
   const tags = projectTagOptions(cards);
   const active = tags.some(tag => tag.key === selected) ? selected : null;
@@ -21,8 +21,6 @@ export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
       </fieldset>
       <p role="status" className="meta-text">{visible.length} of {cards.length} projects</p>
     </div>}
-    <ul className="projects-list" aria-label="Projects" role="list">
-      {visible.map(item => <li key={item.id}>{item.card}</li>)}
-    </ul>
+    <ProjectList cards={visible} layout={layout} />
   </div>;
 }

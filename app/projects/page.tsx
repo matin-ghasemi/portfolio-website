@@ -1,5 +1,4 @@
-import WorkCard from "@/components/ui/WorkCard";
-import ProjectFilter from "@/components/ui/ProjectFilter";
+import ProjectCollection from "@/components/ui/ProjectCollection";
 import { content } from "@/lib/content";
 import type { Metadata } from "next";
 import PageLayout from "@/components/layout/PageLayout";
@@ -13,17 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const cards = content.projects.map(entry => ({ id: entry.id, tags: entry.tags ?? [], card: <WorkCard entry={entry} heading="h2" variant="horizontal" linkToListing={false} /> }));
   return (
     <PageLayout spacing="sections">
       <div className="page-introduction">
         <PageHeading {...content.pages.projects} />
         {content.profile.social.github && <ResourceLinks links={[{ label: "GitHub", href: content.profile.social.github }]} variant="compact" label="More projects and source code" />}
       </div>
-      {cards.length > 0 ? (
+      {content.projects.length > 0 ? (
         <div className="projects-collection">
           {content.projects.some(entry => entry.draft) && <PreviewNotice />}
-          <ProjectFilter cards={cards} />
+          <ProjectCollection entries={content.projects} layout="horizontal" filter />
         </div>
       ) : <p className="meta-text">No projects published yet.</p>}
     </PageLayout>

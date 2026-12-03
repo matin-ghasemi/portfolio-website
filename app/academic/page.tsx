@@ -1,6 +1,6 @@
 import AcademicHistory from "@/components/academic/AcademicHistory";
 import Link from "next/link";
-import WorkCard from "@/components/ui/WorkCard";
+import ProjectCollection from "@/components/ui/ProjectCollection";
 import { content } from "@/lib/content";
 import type { Metadata } from "next";
 import ResearchInterestList from "@/components/ui/ResearchInterestList";
@@ -54,9 +54,7 @@ export default function AcademicPage() {
           <SectionHeading id="research-work-title" title="Selected academic projects" />
           <Link href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></Link>
         </div>
-        <ul className={`home-project-grid${selected.length === 1 ? " home-project-grid--single" : ""}`}>
-          {selected.map(entry => <li key={entry.id}><WorkCard entry={entry} variant="visual" /></li>)}
-        </ul>
+        <ProjectCollection entries={selected} />
       </Section>}
       {teachingExperience.length > 0 && <Section labelledBy="teaching-title">
         <SectionHeading id="teaching-title" title="Teaching experience" />
