@@ -129,7 +129,7 @@ Add these optional fields to a project JSON record:
 "contribution": "Describe your verified individual contribution."
 ```
 
-Place the image in `public/images/` (a local image path in `public/` is required). Supported cover extensions: AVIF, WebP, PNG, JPG/JPEG, SVG and GIF. Alt text is required for a cover; caption and contribution are optional nonempty text. The homepage reserves a 16:10 frame and contains the entire image, without cropping. Omit `cover` for a text-only project. Do not use fabricated experimental results or screenshots; clearly label conceptual or draft illustrations. The existing thesis draft uses the existing illustrative workflow, and the pipeline draft is intentionally text-only. As with article images, files in `public/` are not private when preview is disabled.
+Place the image in `public/images/` (a local image path in `public/` is required). Supported cover extensions: AVIF, WebP, PNG, JPG/JPEG, SVG and GIF. Alt text is required for a cover; caption and contribution are optional nonempty text. The homepage reserves a 16:10 frame and contains the entire image, without cropping. Omit `cover` for a text-only project. Do not use fabricated experimental results or screenshots; clearly label conceptual or draft illustrations. Homepage covers appear above all metadata and titles, with no visible caption; captions remain available for other presentations. Both selected drafts have clearly labelled conceptual workflow covers, not verified results. As with article images, files in `public/` are not private when preview is disabled.
 
 Edit `contactText` and `email` in `content/profile.json` to update the invitation in the Hero’s border-left note, above the contact links. Experience uses the same note style for the CV download.
 

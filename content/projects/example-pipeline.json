@@ -24,5 +24,10 @@
     "Bioinformatics",
     "Software"
   ],
-  "kind": "engineering"
+  "kind": "engineering",
+  "cover": {
+    "src": "/images/sample-pipeline-cover.svg",
+    "alt": "Illustrative draft pipeline: ingestion, validation, preprocessing and export",
+    "caption": "Conceptual pipeline only — not a completed implementation."
+  }
 }

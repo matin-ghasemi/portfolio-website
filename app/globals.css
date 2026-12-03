@@ -491,14 +491,20 @@ body {
   align-content: start;
   gap: 0.65rem;
 }
+/* Smaller card titles; shared entry headings on other pages are unchanged. */
+.home-project .entry-title {
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  line-height: 1.3;
+}
 .home-project__summary, .home-project__contribution { overflow-wrap: anywhere; }
 .home-project__contribution { font-size: var(--type-small); color: var(--muted); }
 .home-project__contribution strong { color: var(--foreground); font-weight: 600; }
 /* Keep complete figures visible. No artificial image slot for text-only work. */
 .project-cover { min-inline-size: 0; margin: 0; display: grid; gap: 0.5rem; }
 .project-cover__media {
-  display: grid;
-  place-items: center;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
   aspect-ratio: 16 / 10;
   min-inline-size: 0;
   border: 1px solid var(--border);
@@ -507,6 +513,8 @@ body {
   overflow: hidden;
 }
 .project-cover__media img {
+  position: absolute;
+  inset: 0;
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -518,14 +526,8 @@ body {
   .home-interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .home-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
   .home-project-grid--single { grid-template-columns: minmax(0, 1fr); }
+  /* A lone visual card uses the same width as a card in the two-column grid. */
   .home-project-grid--single .home-project--visual {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "heading cover" "body cover";
-    grid-template-rows: auto 1fr;
-    align-items: start;
-    gap: 0.75rem 2rem;
+    max-inline-size: calc((100% - 2rem) / 2);
   }
-  .home-project-grid--single .home-project--visual .home-project__heading { grid-area: heading; }
-  .home-project-grid--single .home-project--visual .home-project__body { grid-area: body; }
-  .home-project-grid--single .home-project--visual .project-cover { grid-area: cover; }
 }

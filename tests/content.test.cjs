@@ -235,7 +235,10 @@ test('Optional project covers and contribution validate without changing draft v
     const write = value => fs.writeFileSync(file, JSON.stringify(value));
     const loaded = () => loadContent(tmp);
     assert.equal(loaded().projects.find(x => x.id === 'example-thesis').cover.src, '/images/sample-workflow.svg');
-    assert.equal(loaded().projects.find(x => x.id === 'example-pipeline').cover, undefined);
+    assert.equal(loaded().projects.find(x => x.id === 'example-pipeline').cover.src, '/images/sample-pipeline-cover.svg');
+    const { cover: omittedCover, ...withoutCover } = original;
+    write(withoutCover);
+    assert.equal(loaded().projects.find(x => x.id === 'example-thesis').cover, undefined);
     write({ ...original, contribution: 'Illustrative contribution for validation only.' });
     assert.match(loaded().projects.find(x => x.id === 'example-thesis').contribution, /validation only/);
     for (const [cover, error] of [
