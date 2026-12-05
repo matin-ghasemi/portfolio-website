@@ -12,7 +12,7 @@ function CompanyIcon() {
 }
 
 /** A shared dated record, with optional structured education details. */
-export default function AcademicHistory({ entries, education = false, timeline = false, professional = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean; professional?: boolean }) {
+export default function HistoryList({ entries, education = false, timeline = false, professional = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean; professional?: boolean }) {
   const records = entries.map(entry => {
     const period = displayPeriod(entry);
     const projects = (entry.relatedProjectIds ?? []).flatMap(id => content.projects.filter(item => item.id === id));
@@ -37,8 +37,8 @@ export default function AcademicHistory({ entries, education = false, timeline =
           {!!entry.coursework?.length && <div><dt>Relevant coursework</dt><dd>{entry.coursework.join(" · ")}</dd></div>}
         </dl>}
         {entry.description && <p className="academic-record__description">{entry.description}</p>}
-        {!education && entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
-        <ResourceLinks links={links} variant="compact" />
+        {entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
+        <ResourceLinks links={links} />
       </article>
     </li>;
   });

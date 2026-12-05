@@ -1,4 +1,4 @@
-import AcademicHistory from "@/components/academic/AcademicHistory";
+import HistoryList from "@/components/ui/HistoryList";
 import Link from "next/link";
 import ProjectCollection from "@/components/ui/ProjectCollection";
 import { content } from "@/lib/content";
@@ -28,7 +28,7 @@ export default function AcademicPage() {
     <PageLayout spacing="sections">
       <div className="page-introduction">
         <PageHeading {...content.pages.academic} />
-        <ResourceLinks links={profiles} label="Academic profiles" variant="compact" />
+        <ResourceLinks links={profiles} label="Academic profiles" />
       </div>
       {content.interests.length > 0 && <Section labelledBy="research-topics-title">
         <SectionHeading id="research-topics-title" title="Research interests" />
@@ -36,7 +36,7 @@ export default function AcademicPage() {
       </Section>}
       {education.length > 0 && <Section labelledBy="education-title">
         <SectionHeading id="education-title" title="Education" />
-        <AcademicHistory entries={education} education />
+        <HistoryList entries={education} education />
       </Section>}
       {content.publications.length > 0 && <Section labelledBy="publications-title">
         <SectionHeading id="publications-title" title="Publications" />
@@ -44,7 +44,7 @@ export default function AcademicPage() {
       </Section>}
       {roles.length > 0 && <Section labelledBy="research-experience-title">
         <SectionHeading id="research-experience-title" title="Research experience" />
-        <AcademicHistory entries={roles} timeline />
+        <HistoryList entries={roles} timeline />
       </Section>}
       {selected.length > 0 && <Section labelledBy="research-work-title">
         <div className="home-section-heading">
@@ -55,27 +55,27 @@ export default function AcademicPage() {
       </Section>}
       {teachingExperience.length > 0 && <Section labelledBy="teaching-title">
         <SectionHeading id="teaching-title" title="Teaching experience" />
-        <AcademicHistory entries={teachingExperience} timeline />
+        <HistoryList entries={teachingExperience} timeline />
       </Section>}
       {presentations.length > 0 && <Section labelledBy="presentations-title">
         <SectionHeading id="presentations-title" title="Presentations" />
-        <AcademicHistory entries={presentations} />
+        <HistoryList entries={presentations} />
       </Section>}
       {academicActivities.length > 0 && <Section labelledBy="academic-activities-title">
         <SectionHeading id="academic-activities-title" title="Conferences & workshops" />
-        <AcademicHistory entries={academicActivities} />
+        <HistoryList entries={academicActivities} />
       </Section>}
       {academicAwards.length > 0 && <Section labelledBy="academic-awards-title">
         <SectionHeading id="academic-awards-title" title="Academic awards" />
-        <AcademicHistory entries={academicAwards} />
+        <HistoryList entries={academicAwards} />
       </Section>}
       {academicCertificates.length > 0 && <Section labelledBy="academic-certifications-title">
         <SectionHeading id="academic-certifications-title" title="Academic certifications" />
-        <AcademicHistory entries={academicCertificates} />
+        <HistoryList entries={academicCertificates} />
       </Section>}
       {otherAcademicActivities.length > 0 && <Section labelledBy="other-academic-activities-title">
         <SectionHeading id="other-academic-activities-title" title="Other activities" />
-        <AcademicHistory entries={otherAcademicActivities} />
+        <HistoryList entries={otherAcademicActivities} />
       </Section>}
     </PageLayout>
   );

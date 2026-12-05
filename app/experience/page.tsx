@@ -5,7 +5,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
-import AcademicHistory from "@/components/academic/AcademicHistory";
+import HistoryList from "@/components/ui/HistoryList";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import SkillGroups from "@/components/experience/SkillGroups";
 
@@ -19,7 +19,7 @@ function EntrySection({ title, entries, timeline = false }: { title: string; ent
   const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-title";
   return <Section labelledBy={id}>
     <SectionHeading id={id} title={title} />
-    <AcademicHistory entries={entries} timeline={timeline} professional />
+    <HistoryList entries={entries} timeline={timeline} professional />
   </Section>;
 }
 
@@ -38,7 +38,7 @@ export default function ExperiencePage() {
   return <PageLayout spacing="sections">
     <div className="page-introduction">
       <PageHeading {...content.pages.experience} />
-      <ResourceLinks links={profiles} label="Professional profiles and CV" variant="compact" />
+      <ResourceLinks links={profiles} label="Professional profiles and CV" />
     </div>
     <EntrySection title="Professional experience" entries={professional} timeline />
     {skills.length > 0 && <Section labelledBy="skills-title">

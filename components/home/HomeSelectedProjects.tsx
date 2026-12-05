@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { content, compareNewest } from "@/lib/content";
+import { content } from "@/lib/content";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectCollection from "@/components/ui/ProjectCollection";
 
 export default function HomeSelectedProjects() {
-  const selected = content.projects.filter(entry => entry.selected).sort(compareNewest);
+  const selected = content.projects.filter(entry => entry.selected);
   if (!selected.length) return null;
 
   return (

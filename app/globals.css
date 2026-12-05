@@ -279,15 +279,6 @@ body {
   }
 }
 
-/* New rows gently enter the existing list; no height animation or nested list. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-entry { animation: reveal-entry 180ms ease-out both; }
-  @keyframes reveal-entry {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -630,7 +621,6 @@ body {
   min-block-size: 0;
   object-fit: contain;
 }
-.project-cover figcaption { overflow-wrap: anywhere; }
 @media (min-width: 48rem) {
   .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
   .project-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); border-block-start: 0; }
@@ -643,8 +633,6 @@ body {
   }
 }
 
-/* Existing lists use the same compact content rhythm as visual cards. */
-.project-card--list { padding-block: var(--space-4); }
 /* A visual card has a deliberate image-to-metadata gap, not an extra divider. */
 .project-card--visual { row-gap: var(--space-2); }
 .project-card--visual > .project-cover { margin-block-end: var(--space-1); }

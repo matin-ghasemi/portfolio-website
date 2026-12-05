@@ -13,8 +13,8 @@ export default function SkillGroups({ entries }: { entries: ExpertiseEntry[] }) 
           <h3 className="skill-group__title font-sans text-base leading-snug font-semibold">{entry.title}</h3>
         </div>
         {entry.description && <p className="skill-group__description text-sm text-muted">{entry.description}</p>}
-        <Stack tags={entry.items} showLabel={false} className="skill-group__items" />
-        <ResourceLinks links={links} label={`Related work: ${entry.title}`} variant="compact" />
+        <Stack tags={entry.items} className="skill-group__items" />
+        <ResourceLinks links={links} label={`Related work: ${entry.title}`} />
       </li>;
     })}
   </ul>;

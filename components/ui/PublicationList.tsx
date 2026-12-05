@@ -18,7 +18,7 @@ export default function PublicationList({ publications, ownName }: { publication
           </div>
           {summary && <p className="academic-record__description">{summary}</p>}
           {contribution && <p className="project-card__contribution"><strong>My contribution:</strong> {contribution}</p>}
-          <ResourceLinks links={resources} label="Publication resources" variant="compact" />
+          <ResourceLinks links={resources} label="Publication resources" />
         </article>
       </li>;
     })}

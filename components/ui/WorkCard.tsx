@@ -5,10 +5,9 @@ import { EntryMeta, Stack, workKind } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
 import ProjectCover from "./ProjectCover";
 
-export default function WorkCard({ entry, heading: Heading = "h3", variant = "list", linkToListing = true }: {
-  entry: WorkRecord; heading?: "h2" | "h3"; variant?: "list" | "visual" | "horizontal"; linkToListing?: boolean;
-}) {
-  const href = variant !== "list" && linkToListing ? projectReferenceHref(entry) : workHref(entry);
+export default function WorkCard({ entry, horizontal }: { entry: WorkRecord; horizontal: boolean }) {
+  const Heading = horizontal ? "h2" : "h3";
+  const href = horizontal ? workHref(entry) : projectReferenceHref(entry);
   const resources = projectResources(entry);
   const information = (
     <>
@@ -21,17 +20,17 @@ export default function WorkCard({ entry, heading: Heading = "h3", variant = "li
         {entry.contribution && <p className="project-card__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
         {!!(entry.stack?.length || resources.length) && (
           <div className="project-card__footer flex min-w-0 flex-row flex-wrap items-center justify-between gap-x-3">
-            <Stack tags={entry.stack} showLabel={false} className="project-card__stack mr-auto justify-start" />
-            <ResourceLinks links={resources} variant="compact" className="project-card__resources ml-auto justify-end" />
+            <Stack tags={entry.stack} className="project-card__stack mr-auto justify-start" />
+            <ResourceLinks links={resources} className="project-card__resources ml-auto justify-end" />
           </div>
         )}
       </div>
     </>
   );
-  const visual = variant !== "list" && !!entry.cover;
+  const visual = !!entry.cover;
   return (
-    <article id={`projects-${entry.id}`} className={`project-card min-w-0 scroll-mt-6${variant === "list" ? " project-card--list" : visual ? " project-card--visual" : ""}${variant === "horizontal" && visual ? " project-card--horizontal" : ""}`}>
-      {variant !== "list" && entry.cover && <ProjectCover cover={entry.cover} showCaption={false} />}
+    <article id={`projects-${entry.id}`} className={`project-card min-w-0 scroll-mt-6${visual ? " project-card--visual" : ""}${horizontal && visual ? " project-card--horizontal" : ""}`}>
+      {entry.cover && <ProjectCover cover={entry.cover} />}
       <div className="project-card__information">{information}</div>
     </article>
   );

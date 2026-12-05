@@ -9,7 +9,7 @@ export default function ProjectCollection({ entries, layout = "grid", filter = f
   const cards = entries.map(entry => ({
     id: entry.id,
     tags: entry.tags ?? [],
-    card: <WorkCard entry={entry} heading={layout === "horizontal" ? "h2" : "h3"} variant={layout === "horizontal" ? "horizontal" : "visual"} linkToListing={layout !== "horizontal"} />,
+    card: <WorkCard entry={entry} horizontal={layout === "horizontal"} />,
   }));
   return filter ? <ProjectFilter cards={cards} layout={layout} /> : <ProjectList cards={cards} layout={layout} />;
 }

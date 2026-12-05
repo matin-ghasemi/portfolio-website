@@ -10,7 +10,7 @@ export default function ProjectsPage() {
       <div className="projects-collection">
         <div className="page-introduction">
           <PageHeading {...content.pages.projects} />
-          {content.profile.social.github && <ResourceLinks links={[{ label: "GitHub", href: content.profile.social.github }]} variant="compact" label="More projects and source code" />}
+          {content.profile.social.github && <ResourceLinks links={[{ label: "GitHub", href: content.profile.social.github }]} label="More projects and source code" />}
         </div>
         {content.projects.length > 0 ? (
           <ProjectCollection entries={content.projects} layout="horizontal" filter />
