@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { content } from "@/lib/content";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -12,7 +11,7 @@ export default function HomeSelectedProjects() {
     <Section labelledBy="selected-work">
       <div className="home-section-heading">
         <SectionHeading id="selected-work" title="Selected projects" />
-        <Link href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></Link>
+        <a href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></a>
       </div>
       <ProjectCollection entries={selected} />
     </Section>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -63,12 +62,8 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
           const className = "flex min-h-11 items-center site-nav-link text-sm text-muted underline-offset-4 hover:text-accent hover:underline aria-[current=page]:underline min-[56rem]:whitespace-nowrap";
           return (
             <li key={item.href}>
-              {item.kind === "document" ? (
-                <a href={item.href} onClick={() => setOpenPath(null)} className={className}>{item.label}</a>
-              ) : (
-                <Link href={item.href} aria-current={active ? "page" : undefined}
-                  onClick={() => setOpenPath(null)} className={className}>{item.label}</Link>
-              )}
+              <a href={item.href} aria-current={active ? "page" : undefined}
+                onClick={() => setOpenPath(null)} className={className}>{item.label}</a>
             </li>
           );
         })}

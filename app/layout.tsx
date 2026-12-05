@@ -1,4 +1,5 @@
 import { content } from "@/lib/content";
+import { siteOrigin } from "@/lib/metadata";
 import { themeInitScript } from "@/lib/theme";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -9,6 +10,8 @@ import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: siteOrigin ?? null,
+  robots: siteOrigin ? undefined : { index: false, follow: false },
   title: {
     default: `${content.profile.name}`,
     template: `%s | ${content.profile.name}`,

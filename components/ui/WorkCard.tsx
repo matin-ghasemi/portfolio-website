@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { workHref, projectReferenceHref, displayPeriod, projectResources } from "@/lib/content";
 import type { WorkRecord } from "@/lib/types";
 import { EntryMeta, Stack, workKind } from "./EntryMeta";
@@ -13,7 +12,7 @@ export default function WorkCard({ entry, horizontal }: { entry: WorkRecord; hor
     <>
       <header className="project-card__heading">
         <EntryMeta tags={entry.tags} kind={workKind(entry)} period={displayPeriod(entry)} />
-        <Heading className="entry-title">{href ? <Link href={href} className="project-card__title-link no-underline hover:underline focus-visible:underline">{entry.title}</Link> : entry.title}</Heading>
+        <Heading className="entry-title">{href ? <a href={href} className="project-card__title-link no-underline hover:underline focus-visible:underline">{entry.title}</a> : entry.title}</Heading>
       </header>
       <div className="project-card__body">
         <p className="project-card__summary">{entry.summary}</p>

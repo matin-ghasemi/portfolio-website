@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import ProjectsIndex from "@/components/ui/ProjectsIndex";
@@ -18,9 +19,9 @@ function getArticle(slug: string[]) {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  if (!slug?.length) return content.pages.projects;
+  if (!slug?.length) return pageMetadata("/projects/", content.pages.projects.title, content.pages.projects.description);
   const entry = getArticle(slug);
-  return { title: entry.title, description: entry.summary };
+  return pageMetadata(`/projects/${entry.id}/`, entry.title, entry.summary);
 }
 
 export default async function Page({ params }: Props) {

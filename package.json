@@ -10,7 +10,8 @@
     "content:test": "node --test tests/content.test.cjs",
     "theme:test": "node --test tests/theme.test.cjs",
     "test": "node --test tests/*.test.cjs",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:export": "node --test tests/export.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",

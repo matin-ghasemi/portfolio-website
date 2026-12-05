@@ -5,7 +5,8 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  // Static hosts serve each navigation directly from its exported HTML file.
+  { rules: { "@next/next/no-html-link-for-pages": "off" } },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

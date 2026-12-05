@@ -1,8 +1,7 @@
 import HistoryList from "@/components/ui/HistoryList";
-import Link from "next/link";
 import ProjectCollection from "@/components/ui/ProjectCollection";
 import { content } from "@/lib/content";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ResearchInterestList from "@/components/ui/ResearchInterestList";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
@@ -11,10 +10,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import PublicationList from "@/components/ui/PublicationList";
 
-export const metadata: Metadata = {
-  title: content.pages.academic.title,
-  description: content.pages.academic.description,
-};
+export const metadata = pageMetadata("/academic/", content.pages.academic.title, content.pages.academic.description);
 
 export default function AcademicPage() {
   const roles = content.background.researchExperience;
@@ -49,7 +45,7 @@ export default function AcademicPage() {
       {selected.length > 0 && <Section labelledBy="research-work-title">
         <div className="home-section-heading">
           <SectionHeading id="research-work-title" title="Selected academic projects" />
-          <Link href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></Link>
+          <a href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></a>
         </div>
         <ProjectCollection entries={selected} />
       </Section>}

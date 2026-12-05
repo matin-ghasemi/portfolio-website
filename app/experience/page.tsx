@@ -1,6 +1,6 @@
 import { content } from "@/lib/content";
 import type { BackgroundEntry } from "@/lib/types";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -9,10 +9,7 @@ import HistoryList from "@/components/ui/HistoryList";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import SkillGroups from "@/components/experience/SkillGroups";
 
-export const metadata: Metadata = {
-  title: content.pages.experience.title,
-  description: content.pages.experience.description,
-};
+export const metadata = pageMetadata("/experience/", content.pages.experience.title, content.pages.experience.description);
 
 function EntrySection({ title, entries, timeline = false }: { title: string; entries: BackgroundEntry[]; timeline?: boolean }) {
   if (!entries.length) return null;

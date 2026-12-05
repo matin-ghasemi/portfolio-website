@@ -1,4 +1,3 @@
-import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
 import { EntryMeta, Stack, workKind } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
@@ -18,10 +17,10 @@ export default function WorkDetail({ entry }: { entry: WorkRecord }) {
     <PageLayout spacing="subsections">
       <article className="work-detail min-w-0">
         <header className="work-detail__header grid min-w-0 gap-3">
-          <Link href="/projects" className="work-detail__back inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium hover:underline focus-visible:underline">
+          <a href="/projects" className="work-detail__back inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium hover:underline focus-visible:underline">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
             All projects
-          </Link>
+          </a>
           <EntryMeta tags={entry.tags} kind={workKind(entry)} period={displayPeriod(entry)} />
           <h1 className="page-title work-detail__title">{entry.title}</h1>
           <p className="lead-text">{entry.summary}</p>
