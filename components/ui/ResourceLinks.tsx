@@ -23,11 +23,11 @@ function ResourceIcon({ label, href }: ResourceLink) {
 }
 
 /** The same understated link treatment used for profile and work resources. */
-export function ResourceLinks({ links, label = "Resources", className = "" }: {
-  links?: (ResourceLink & { download?: boolean })[]; label?: string; className?: string;
+export function ResourceLinks({ links, label = "Resources" }: {
+  links?: (ResourceLink & { download?: boolean })[]; label?: string;
 }) {
   if (!links?.length) return null;
-  return <ul aria-label={label} className={`compact-resource-links m-0 flex min-w-0 max-w-full list-none flex-wrap items-center gap-x-3 p-0 ${className}`.trim()}>
-    {links.map(({ label, href, download }) => <li key={`${label}:${href}`} className="min-w-0 max-w-full"><a href={href} download={download || undefined} className="inline-flex min-h-11 max-w-full items-center gap-1.5 text-xs font-medium no-underline hover:underline focus-visible:underline"><ResourceIcon label={label} href={href} /><span>{label}</span></a></li>)}
+  return <ul aria-label={label} className="compact-resource-links">
+    {links.map(({ label, href, download }) => <li key={`${label}:${href}`}><a href={href} download={download || undefined}><ResourceIcon label={label} href={href} /><span>{label}</span></a></li>)}
   </ul>;
 }

@@ -18,9 +18,9 @@ export default function WorkCard({ entry, horizontal }: { entry: WorkRecord; hor
         <p className="project-card__summary">{entry.summary}</p>
         {entry.contribution && <p className="project-card__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
         {!!(entry.stack?.length || resources.length) && (
-          <div className="project-card__footer flex min-w-0 flex-row flex-wrap items-center justify-between gap-x-3">
-            <Stack tags={entry.stack} className="project-card__stack mr-auto justify-start" />
-            <ResourceLinks links={resources} className="project-card__resources ml-auto justify-end" />
+          <div className="project-card__footer">
+            <Stack tags={entry.stack} className="project-card__stack" />
+            <ResourceLinks links={resources} />
           </div>
         )}
       </div>

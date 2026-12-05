@@ -93,7 +93,6 @@
   --color-muted: var(--muted);
 
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-accent-subtle: var(--accent-subtle);
 
   --color-border: var(--border);
@@ -103,8 +102,6 @@
 
   /* Typography */
   --font-sans: var(--type-sans);
-  --font-serif: var(--type-serif);
-  --container-site: var(--layout-site-width);
   --spacing-gutter: var(--layout-gutter);
 }
 
@@ -160,12 +157,11 @@ body {
 }
 
 /* Parent owns spacing; no accumulated child top margins. */
-.content-stack, .compact-entry, .page-introduction, .article-flow {
+.compact-entry, .page-introduction, .article-flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
 }
-.content-stack { gap: var(--space-2); }
 .page-introduction { gap: var(--space-3); }
 .compact-entry { gap: var(--space-2); padding-block: var(--space-4); }
 .article-flow { gap: var(--space-3); }
@@ -498,13 +494,13 @@ body {
 .project-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
+  gap: 0;
+  border-block-start: 1px solid var(--border);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .project-list > li { min-inline-size: 0; padding-block: var(--space-6); }
-.project-list { gap: 0; border-block-start: 1px solid var(--border); }
 .project-list > li + li { border-block-start: 1px solid var(--border); }
 .project-list > li:last-child { padding-block-end: 0; }
 .project-card {
@@ -878,7 +874,7 @@ body {
 .article-figure img { display: block; inline-size: auto; max-inline-size: 100%; block-size: auto; max-block-size: 32rem; object-fit: contain; border: 1px solid var(--border); border-radius: 0.375rem; }
 .article-figure figcaption { margin-block-start: var(--space-2); overflow-wrap: anywhere; }
 .article-code { overflow: hidden; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--surface-muted); }
-.article-code__language { padding: var(--space-2) var(--space-4); border-block-end: 1px solid var(--border); }
+.article-code__language { color: var(--foreground); padding: var(--space-2) var(--space-4); border-block-end: 1px solid var(--border); }
 .article-code pre { margin: 0; padding: var(--space-4); overflow-x: auto; max-inline-size: 100%; font-size: var(--type-small); line-height: 1.6; white-space: pre; }
 .article-code pre:focus-visible { outline-offset: -3px; }
 .article-table { max-inline-size: 100%; overflow-x: auto; }

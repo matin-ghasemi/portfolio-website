@@ -25,9 +25,9 @@ export default function WorkDetail({ entry }: { entry: WorkRecord }) {
           <h1 className="page-title work-detail__title">{entry.title}</h1>
           <p className="lead-text">{entry.summary}</p>
           {entry.contribution && <p className="work-detail__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
-          {!!(entry.stack?.length || resources.length) && <div className="project-card__footer flex min-w-0 flex-wrap items-center justify-between gap-x-3">
-            <Stack tags={entry.stack} className="project-card__stack mr-auto justify-start" />
-            <ResourceLinks links={resources} label="Project resources" className="ml-auto justify-end" />
+          {!!(entry.stack?.length || resources.length) && <div className="project-card__footer">
+            <Stack tags={entry.stack} className="project-card__stack" />
+            <ResourceLinks links={resources} label="Project resources" />
           </div>}
         </header>
         <div className={`work-detail__layout grid min-w-0${hasContents ? " work-detail__layout--contents" : ""}`}>
