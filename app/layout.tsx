@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     default: `${content.profile.name}`,
     template: `%s | ${content.profile.name}`,
   },
-  ...(content.preview ? { robots: { index: false, follow: false } } : {}),
   description: content.profile.description,
 };
 

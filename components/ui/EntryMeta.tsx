@@ -4,15 +4,14 @@ export function workKind(entry: WorkRecord) {
   return entry.kind ? ({ thesis: "Thesis", research: "Research", engineering: "Engineering", personal: "Personal" } as const)[entry.kind] : "Project";
 }
 
-export function EntryMeta({ tags, kind, draft, period }: {
-  tags?: string[]; kind?: string; draft?: boolean; period?: number | string;
+export function EntryMeta({ tags, kind, period }: {
+  tags?: string[]; kind?: string; period?: number | string;
 }) {
   return (
     <div className="dated-entry-header min-w-0">
       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
         {kind && <span className="font-medium text-work-kind">{kind}</span>}
         {tags?.map(tag => <span key={tag} className="rounded-sm bg-tag-background px-1.5 py-0.5 text-tag-foreground wrap-anywhere">{tag}</span>)}
-        {draft && <span className="text-muted">Draft</span>}
       </div>
       {period !== undefined && <span className="meta-text dated-entry-header__date tabular-nums">{period}</span>}
     </div>

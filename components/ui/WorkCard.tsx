@@ -13,7 +13,7 @@ export default function WorkCard({ entry, heading: Heading = "h3", variant = "li
   const information = (
     <>
       <header className="project-card__heading">
-        <EntryMeta tags={entry.tags} kind={workKind(entry)} draft={entry.draft} period={displayPeriod(entry)} />
+        <EntryMeta tags={entry.tags} kind={workKind(entry)} period={displayPeriod(entry)} />
         <Heading className="entry-title">{href ? <Link href={href} className="project-card__title-link no-underline hover:underline focus-visible:underline">{entry.title}</Link> : entry.title}</Heading>
       </header>
       <div className="project-card__body">

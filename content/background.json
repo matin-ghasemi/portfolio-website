@@ -3,34 +3,29 @@
     {
       "id": "msc",
       "title": "MSc in Bioinformatics",
-      "previewDetails": {
-        "organization": "Example University",
-        "location": "Example City, Germany",
-        "period": "2023–2025",
-        "startDate": "2023-10-01",
-        "gpa": "3.8 / 4.0",
-        "thesisTitle": "Learning representations of gene expression (example)",
-        "coursework": [
-          "Machine learning",
-          "Statistical genomics",
-          "Computational biology",
-          "Bioinformatics algorithms"
-        ],
-        "description": "Illustrative specialization: machine learning methods for high-dimensional biological data.",
-        "note": "Example academic distinction and thesis supervision details; replace with verified information.",
-        "relatedWork": [
-          {
-            "collection": "projects",
-            "id": "example-thesis"
-          }
-        ],
-        "links": [
-          {
-            "label": "Thesis overview (sample PDF)",
-            "href": "/documents/samples/thesis-overview.pdf"
-          }
-        ]
-      }
+      "organization": "Example University",
+      "location": "Example City, Germany",
+      "period": "2023–2025",
+      "startDate": "2023-10-01",
+      "gpa": "3.8 / 4.0",
+      "thesisTitle": "Learning representations of gene expression (example)",
+      "coursework": [
+        "Machine learning",
+        "Statistical genomics",
+        "Computational biology",
+        "Bioinformatics algorithms"
+      ],
+      "description": "Illustrative specialization: machine learning methods for high-dimensional biological data.",
+      "note": "Example academic distinction and thesis supervision details; replace with verified information.",
+      "links": [
+        {
+          "label": "Thesis overview (sample PDF)",
+          "href": "/documents/samples/thesis-overview.pdf"
+        }
+      ],
+      "relatedProjectIds": [
+        "example-thesis"
+      ]
     },
     {
       "id": "example-bsc",
@@ -38,7 +33,6 @@
       "organization": "Example Institute of Technology",
       "period": "2019–2023",
       "startDate": "2019-01-01",
-      "draft": true,
       "location": "Example City",
       "gpa": "3.6 / 4.0",
       "thesisTitle": "Data analysis toolkit (example)",
@@ -60,17 +54,10 @@
       "period": "2024–2025",
       "startDate": "2024-01-01",
       "description": "Illustrative role: investigated biological data representations, collaborated on experimental design, and maintained reproducible analysis workflows.",
-      "draft": true,
       "links": [],
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-thesis"
-        },
-        {
-          "collection": "projects",
-          "id": "example-pipeline"
-        }
+      "relatedProjectIds": [
+        "example-thesis",
+        "example-pipeline"
       ]
     }
   ],
@@ -79,23 +66,15 @@
       "id": "ai-engineer",
       "title": "AI Engineer",
       "type": "Professional",
-      "previewDetails": {
-        "organization": "Example AI Studio",
-        "location": "Example City",
-        "period": "2024–2025",
-        "startDate": "2024-01-01",
-        "description": "Illustrative responsibilities: develop data processing workflows, evaluate machine learning models and collaborate on reusable software components. Replace with verified employment details.",
-        "relatedWork": [
-          {
-            "collection": "projects",
-            "id": "example-pipeline"
-          },
-          {
-            "collection": "projects",
-            "id": "example-dashboard"
-          }
-        ]
-      }
+      "organization": "Example AI Studio",
+      "location": "Example City",
+      "period": "2024–2025",
+      "startDate": "2024-01-01",
+      "description": "Illustrative responsibilities: develop data processing workflows, evaluate machine learning models and collaborate on reusable software components. Replace with verified employment details.",
+      "relatedProjectIds": [
+        "example-pipeline",
+        "example-dashboard"
+      ]
     },
     {
       "id": "example-experience-1",
@@ -103,7 +82,6 @@
       "type": "Volunteer",
       "startDate": "2022-01-01",
       "period": "2022",
-      "draft": true,
       "organization": "Example community group",
       "description": "Illustrative volunteer activity: help organize technical learning sessions and support peer learning."
     },
@@ -113,15 +91,11 @@
       "type": "Professional",
       "startDate": "2021-01-01",
       "period": "2021",
-      "draft": true,
       "organization": "Example Software Lab",
       "location": "Example City",
       "description": "Illustrative role: contribute to application features, maintain data processing scripts and document implementation decisions.",
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-dashboard"
-        }
+      "relatedProjectIds": [
+        "example-dashboard"
       ]
     }
   ],
@@ -134,13 +108,9 @@
         "Model evaluation"
       ],
       "description": "Illustrative capability: develop and evaluate models with reproducible experiments.",
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-thesis"
-        }
-      ],
-      "draft": true
+      "relatedProjectIds": [
+        "example-thesis"
+      ]
     },
     {
       "title": "Bioinformatics & data analysis",
@@ -150,13 +120,9 @@
         "Biological data processing"
       ],
       "description": "Illustrative capability: prepare biological datasets and interpret computational results.",
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-pipeline"
-        }
-      ],
-      "draft": true
+      "relatedProjectIds": [
+        "example-pipeline"
+      ]
     },
     {
       "title": "Software engineering",
@@ -167,13 +133,9 @@
         "React"
       ],
       "description": "Illustrative capability: build maintainable applications and structured data workflows.",
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-dashboard"
-        }
-      ],
-      "draft": true
+      "relatedProjectIds": [
+        "example-dashboard"
+      ]
     },
     {
       "title": "Product & collaboration",
@@ -182,16 +144,13 @@
         "Documentation",
         "Communication"
       ],
-      "description": "Illustrative capability: translate requirements into practical technical solutions.",
-      "draft": true
+      "description": "Illustrative capability: translate requirements into practical technical solutions."
     }
   ],
   "awards": [
     {
       "id": "example-award-0",
       "title": "Example: Selected award",
-      "selected": true,
-      "draft": true,
       "year": 2025,
       "organization": "Example professional organization",
       "description": "Illustrative recognition for a technical contribution.",
@@ -200,8 +159,6 @@
     {
       "id": "example-award-1",
       "title": "Example: Additional award",
-      "selected": false,
-      "draft": true,
       "year": 2023,
       "organization": "Example professional organization",
       "description": "Illustrative recognition for collaborative work.",
@@ -213,15 +170,13 @@
       "organization": "Example University",
       "year": 2024,
       "scope": "academic",
-      "description": "Placeholder for a verified academic award or scholarship.",
-      "draft": true
+      "description": "Placeholder for a verified academic award or scholarship."
     }
   ],
   "certifications": [
     {
       "id": "example-certificate",
       "title": "Example professional machine learning course",
-      "draft": true,
       "year": 2024,
       "organization": "Example training provider",
       "description": "Illustrative professional development in model evaluation and practical machine learning.",
@@ -233,8 +188,7 @@
       "organization": "Example academic training program",
       "year": 2024,
       "scope": "academic",
-      "description": "Illustrative academic training entry.",
-      "draft": true
+      "description": "Illustrative academic training entry."
     }
   ],
   "academicActivities": [
@@ -244,8 +198,6 @@
       "organization": "Example conference",
       "period": "2025",
       "description": "Example hands-on workshop on reproducible computational biology. Replace with the actual workshop title and role.",
-      "draft": true,
-      "selected": true,
       "year": 2025,
       "type": "Workshop participation"
     },
@@ -255,8 +207,7 @@
       "organization": "Example conference",
       "type": "Workshop participation",
       "year": 2024,
-      "description": "Illustrative session on communicating biological data analysis.",
-      "draft": true
+      "description": "Illustrative session on communicating biological data analysis."
     }
   ],
   "teachingExperience": [
@@ -266,7 +217,6 @@
       "type": "Teaching",
       "startDate": "2023-01-01",
       "period": "2023",
-      "draft": true,
       "organization": "Example University",
       "description": "Illustrative role: prepared exercises, supported laboratory sessions, and helped students debug Python programs.",
       "links": [
@@ -287,8 +237,7 @@
       "period": "2022",
       "year": 2022,
       "type": "Tutoring",
-      "description": "Sample small-group tutorials on probability and basic statistical reasoning.",
-      "draft": true
+      "description": "Sample small-group tutorials on probability and basic statistical reasoning."
     }
   ],
   "presentations": [
@@ -310,13 +259,9 @@
           "href": "/documents/samples/talk-abstract.pdf"
         }
       ],
-      "relatedWork": [
-        {
-          "collection": "projects",
-          "id": "example-thesis"
-        }
-      ],
-      "draft": true
+      "relatedProjectIds": [
+        "example-thesis"
+      ]
     },
     {
       "id": "example-poster",
@@ -330,8 +275,7 @@
           "label": "Poster outline (sample PDF)",
           "href": "/documents/samples/poster-outline.pdf"
         }
-      ],
-      "draft": true
+      ]
     }
   ],
   "otherAcademicActivities": [
@@ -341,8 +285,7 @@
       "organization": "Example research community",
       "type": "Academic community",
       "year": 2025,
-      "description": "Illustrative participation in paper discussions and peer learning.",
-      "draft": true
+      "description": "Illustrative participation in paper discussions and peer learning."
     },
     {
       "id": "example-outreach",
@@ -350,8 +293,7 @@
       "organization": "Example student society",
       "type": "Volunteering",
       "year": 2024,
-      "description": "Sample activity explaining computational research concepts to students.",
-      "draft": true
+      "description": "Sample activity explaining computational research concepts to students."
     }
   ]
 }

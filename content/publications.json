@@ -11,7 +11,6 @@
     ],
     "year": 2025,
     "href": "/documents/samples/paper.pdf",
-    "draft": true,
     "summary": "Illustrative investigation of representation learning for gene expression data; no real experimental results are claimed.",
     "contribution": "Example contribution: data preparation, model evaluation and interpretation.",
     "links": [
@@ -37,7 +36,6 @@
     ],
     "year": 2024,
     "href": "/documents/samples/conference-paper.pdf",
-    "draft": true,
     "summary": "Example comparison of feature representations and evaluation strategies.",
     "links": [
       {

@@ -6,7 +6,6 @@ import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
 import AcademicHistory from "@/components/academic/AcademicHistory";
-import PreviewNotice from "@/components/ui/PreviewNotice";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import SkillGroups from "@/components/experience/SkillGroups";
 
@@ -34,14 +33,12 @@ export default function ExperiencePage() {
   const profiles = [
     ...(profile.social.linkedin ? [{ label: "LinkedIn", href: profile.social.linkedin }] : []),
     ...(profile.social.github ? [{ label: "GitHub", href: profile.social.github }] : []),
-    ...(profile.cvUrl ? [{ label: profile.cvDraft ? "Download CV (sample)" : "Download CV", href: profile.cvUrl, download: profile.cvUrl.startsWith("/") }] : []),
+    ...(profile.cvUrl ? [{ label: "Download CV", href: profile.cvUrl, download: profile.cvUrl.startsWith("/") }] : []),
   ];
-  const hasDrafts = [...experience, ...certificates, ...professionalAwards].some(entry => entry.draft || entry.sampleDetails) || skills.some(entry => entry.draft) || (profile.cvUrl && profile.cvDraft);
   return <PageLayout spacing="sections">
     <div className="page-introduction">
       <PageHeading {...content.pages.experience} />
       <ResourceLinks links={profiles} label="Professional profiles and CV" variant="compact" />
-      {hasDrafts && <PreviewNotice />}
     </div>
     <EntrySection title="Professional experience" entries={professional} timeline />
     {skills.length > 0 && <Section labelledBy="skills-title">

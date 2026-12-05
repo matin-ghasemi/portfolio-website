@@ -2,14 +2,11 @@ import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
 import { EntryMeta, Stack, workKind } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
-import PreviewNotice from "./PreviewNotice";
 import ArticleBody from "./ArticleBody";
 import type { WorkRecord } from "@/lib/types";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { content, displayPeriod, projectResources } from "@/lib/content";
+import { displayPeriod, projectResources } from "@/lib/content";
 
-function WorkDetail({ entry }: { entry: WorkRecord }) {
+export default function WorkDetail({ entry }: { entry: WorkRecord }) {
   const blocks = entry.article ?? [];
   const headings = blocks.flatMap(block => block.kind === "heading" && block.level === 2 ? [block] : []);
   const resources = projectResources(entry);
@@ -25,7 +22,7 @@ function WorkDetail({ entry }: { entry: WorkRecord }) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
             All projects
           </Link>
-          <EntryMeta tags={entry.tags} kind={workKind(entry)} draft={entry.draft} period={displayPeriod(entry)} />
+          <EntryMeta tags={entry.tags} kind={workKind(entry)} period={displayPeriod(entry)} />
           <h1 className="page-title work-detail__title">{entry.title}</h1>
           <p className="lead-text">{entry.summary}</p>
           {entry.contribution && <p className="work-detail__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
@@ -33,7 +30,6 @@ function WorkDetail({ entry }: { entry: WorkRecord }) {
             <Stack tags={entry.stack} showLabel={false} className="project-card__stack mr-auto justify-start" />
             <ResourceLinks links={resources} label="Project resources" variant="compact" className="ml-auto justify-end" />
           </div>}
-          {entry.draft && <PreviewNotice />}
         </header>
         <div className={`work-detail__layout grid min-w-0${hasContents ? " work-detail__layout--contents" : ""}`}>
           {hasContents && <nav aria-label="On this page" className="work-detail__contents min-w-0">
@@ -55,18 +51,4 @@ function WorkDetail({ entry }: { entry: WorkRecord }) {
       </article>
     </PageLayout>
   );
-}
-/** A single implementation for every generated detail route. */
-export function createWorkPage(id: string) {
-  const entry = content.projects.find(item => item.id === id && item.article?.length);
-  const metadata: Metadata = entry
-    ? { title: entry.title, description: entry.summary }
-    : { title: "Projects" };
-
-  function Page() {
-    if (!entry) notFound();
-    return <WorkDetail entry={entry} />;
-  }
-
-  return { metadata, Page };
 }

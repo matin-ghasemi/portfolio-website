@@ -17,6 +17,6 @@ export function projectReferenceHref(entry: WorkRecord) {
 export function projectResources(entry: WorkRecord) {
   const publicationLinks = content.publications
     .filter(publication => publication.relatedProjectId === entry.id)
-    .map(publication => ({ label: `Publication: ${publication.title}${publication.draft ? " (draft)" : ""}`, href: `/academic#publication-${publication.id}` }));
+    .map(publication => ({ label: `Publication: ${publication.title}`, href: `/academic#publication-${publication.id}` }));
   return [...(entry.links ?? []), ...publicationLinks];
 }

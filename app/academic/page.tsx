@@ -8,7 +8,6 @@ import PageLayout from "@/components/layout/PageLayout";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHeading from "@/components/ui/PageHeading";
-import PreviewNotice from "@/components/ui/PreviewNotice";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
 import PublicationList from "@/components/ui/PublicationList";
 
@@ -24,14 +23,12 @@ export default function AcademicPage() {
   const selected = content.projects.filter(entry => entry.academicSelected);
   const academicAwards = awards.filter(entry => entry.scope === "academic");
   const academicCertificates = certifications.filter(entry => entry.scope === "academic");
-  const hasDrafts = [...content.interests, ...education, ...content.publications, ...roles, ...selected, ...academicActivities, ...academicAwards, ...academicCertificates, ...teachingExperience, ...presentations, ...otherAcademicActivities].some(entry => entry.draft) || education.some(entry => entry.sampleDetails);
   const profiles = [{ label: "Google Scholar", href: social.googleScholar }, { label: "ORCID", href: social.orcid }].flatMap(({ label, href }) => href ? [{ label, href }] : []);
   return (
     <PageLayout spacing="sections">
       <div className="page-introduction">
         <PageHeading {...content.pages.academic} />
         <ResourceLinks links={profiles} label="Academic profiles" variant="compact" />
-        {hasDrafts && <PreviewNotice />}
       </div>
       {content.interests.length > 0 && <Section labelledBy="research-topics-title">
         <SectionHeading id="research-topics-title" title="Research interests" />

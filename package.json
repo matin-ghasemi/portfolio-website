@@ -6,12 +6,11 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "lint": "eslint",
-    "content:sync": "node scripts/sync-content.cjs",
-    "content:check": "node scripts/sync-content.cjs --check",
-    "predev": "npm run content:sync",
-    "prebuild": "npm run content:sync",
+    "content:check": "node -e \"require('./lib/read-content.cjs').loadContent(process.cwd())\"",
     "content:test": "node --test tests/content.test.cjs",
-    "theme:test": "node --test tests/theme.test.cjs"
+    "theme:test": "node --test tests/theme.test.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",

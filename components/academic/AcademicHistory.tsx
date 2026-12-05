@@ -15,7 +15,7 @@ function CompanyIcon() {
 export default function AcademicHistory({ entries, education = false, timeline = false, professional = false }: { entries: BackgroundEntry[]; education?: boolean; timeline?: boolean; professional?: boolean }) {
   const records = entries.map(entry => {
     const period = displayPeriod(entry);
-    const projects = (entry.relatedWork ?? []).flatMap(ref => content.projects.filter(item => item.id === ref.id));
+    const projects = (entry.relatedProjectIds ?? []).flatMap(id => content.projects.filter(item => item.id === id));
     const thesis = education && entry.thesisTitle ? projects.find(project => project.kind === "thesis") : undefined;
     const related = projects.filter(project => project.id !== thesis?.id).map(project => ({ label: project.kind === "thesis" ? `Thesis: ${project.title}` : project.title, href: projectReferenceHref(project) }));
     const links = [...(entry.links ?? []), ...related];
@@ -23,7 +23,7 @@ export default function AcademicHistory({ entries, education = false, timeline =
       <article className="academic-record compact-entry">
         <header className="academic-record__header dated-entry-header">
           <div className="academic-record__identity">
-            {(entry.type || entry.draft || entry.sampleDetails) && <p className="meta-text">{[entry.type, entry.draft ? "Draft" : entry.sampleDetails ? "Sample details · Draft" : null].filter(Boolean).join(" · ")}</p>}
+            {entry.type && <p className="meta-text">{entry.type}</p>}
             <h3 className="entry-title">{entry.title}</h3>
             {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline || professional) && entry.organization && (professional ? <CompanyIcon /> : <UniversityIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>

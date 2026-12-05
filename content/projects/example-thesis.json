@@ -10,7 +10,6 @@
     "scikit-learn"
   ],
   "selected": true,
-  "draft": true,
   "links": [
     {
       "label": "Paper (example)",
@@ -21,7 +20,6 @@
     "Bioinformatics",
     "AI/ML"
   ],
-  "legacyResearchRoute": true,
   "academicSelected": true,
   "cover": {
     "src": "/images/sample-workflow.svg",

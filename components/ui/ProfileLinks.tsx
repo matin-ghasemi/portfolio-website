@@ -25,7 +25,7 @@ function ProfileIcon({ label }: { label: string }) {
 export default function ProfileLinks({ scope = "contact", variant = "text" }: { scope?: "contact" | "academic" | "cv"; variant?: "text" | "icons" | "footer" }) {
   const { profile } = content;
   const cv = {
-    label: profile.cvDraft ? "Download CV (sample)" : "Download CV",
+    label: "Download CV",
     href: profile.cvUrl,
     download: profile.cvUrl?.startsWith("/"),
   };

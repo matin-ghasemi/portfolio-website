@@ -3,7 +3,6 @@ import { content, compareNewest } from "@/lib/content";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectCollection from "@/components/ui/ProjectCollection";
-import PreviewNotice from "@/components/ui/PreviewNotice";
 
 export default function HomeSelectedProjects() {
   const selected = content.projects.filter(entry => entry.selected).sort(compareNewest);
@@ -15,7 +14,6 @@ export default function HomeSelectedProjects() {
         <SectionHeading id="selected-work" title="Selected projects" />
         <Link href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></Link>
       </div>
-      {selected.some(entry => entry.draft) && <PreviewNotice />}
       <ProjectCollection entries={selected} />
     </Section>
   );
