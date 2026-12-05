@@ -14,7 +14,7 @@ export default function Hero() {
           <h1 id="intro-title" className="home-hero__name">
             {profile.name}
           </h1>
-          <p className="home-hero__role">{profile.title}</p>
+          {profile.title && <p className="home-hero__role">{profile.title}</p>}
         </div>
 
         {profile.avatar && (

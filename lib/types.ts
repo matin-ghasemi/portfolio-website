@@ -35,8 +35,8 @@ export interface ExpertiseEntry { title: string; items: string[]; description?: 
 export interface ResearchInterest { id: string; title: string; description: string; question?: string; link?: ResourceLink }
 export interface Profile {
   contactText: string;
-  name: string; title: string; education: string; professionalRole: string;
-  description: string; introduction: string; avatar: string; cvUrl?: string; email: string;
+  name: string; title: string;
+  description: string; introduction: string; avatar?: string; cvUrl?: string; email: string;
   social: { github?: string; linkedin?: string; googleScholar?: string; orcid?: string };
 }
 export interface Content {

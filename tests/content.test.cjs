@@ -85,3 +85,37 @@ test('Articles, listing-only projects and evidence references', t => {
   fs.unlinkSync(file);
   assert.throws(find, /missing matching JSON/);
 });
+
+test('Empty collections and optional profile credentials', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-empty-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const folder = path.join(dir, 'content');
+  fs.mkdirSync(folder);
+  const save = (name, data) => fs.writeFileSync(path.join(folder, name), JSON.stringify(data));
+  const profile = { name: 'Test', introduction: 'Intro', description: 'Description', contactText: 'Contact', email: 'test@example.org' };
+  save('profile.json', profile);
+  save('background.json', {});
+  save('publications.json', []);
+  save('research-interests.json', []);
+  fs.copyFileSync(path.join(root, 'content/pages.json'), path.join(folder, 'pages.json'));
+  const site = loadContent(dir);
+  assert.deepEqual(site.projects, []);
+  assert.deepEqual(site.background.education, []);
+  assert.equal(site.profile.title, '');
+  save('profile.json', { ...profile, educationId: 'missing' });
+  assert.throws(() => loadContent(dir), /must reference an education entry/);
+});
+
+test('Publications require valid project references and resources', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-publication-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  for (const folder of ['public', 'content']) fs.cpSync(path.join(root, folder), path.join(dir, folder), { recursive: true });
+  const file = path.join(dir, 'content/publications.json');
+  const record = { id: 'paper', type: 'Article', title: 'Paper', authors: ['Author'], venue: 'Journal', year: 2025, href: 'https://example.org' };
+  fs.writeFileSync(file, JSON.stringify([{ ...record, relatedProjectId: 'missing' }]));
+  assert.throws(() => loadContent(dir), /missing related project/);
+  fs.writeFileSync(file, JSON.stringify([{ ...record, href: '/missing.pdf' }]));
+  assert.throws(() => loadContent(dir), /missing asset/);
+  fs.writeFileSync(file, JSON.stringify([record, record]));
+  assert.throws(() => loadContent(dir), /duplicate ID/);
+});
