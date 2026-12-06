@@ -2,16 +2,16 @@
   {
     "id": "ai-for-biology",
     "title": "Machine Learning for Biology",
-    "description": "How can machine learning help us interpret patterns in biological data?"
+    "description": "Using machine learning to understand complex biological data and uncover meaningful patterns in biological systems."
   },
   {
     "id": "computational-biology",
-    "title": "Computational Biology",
-    "description": "Using computational models to study how biological systems behave and which mechanisms might explain that behavior."
+    "title": "Spatial Biology & Bioinformatics",
+    "description": "Studying gene expression, spatial relationships within tissues, and how different types of biological data can be combined."
   },
   {
     "id": "bioinformatics",
-    "title": "Bioinformatics",
-    "description": "Developing methods to analyze biological datasets and bring results from different sources together."
+    "title": "AI for Healthcare",
+    "description": "Developing machine learning methods for medical image analysis, with a particular interest in computational pathology and cancer research."
   }
 ]
