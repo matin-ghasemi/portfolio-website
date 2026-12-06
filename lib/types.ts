@@ -32,7 +32,7 @@ export interface BackgroundEntry extends DatedRecord {
   location?: string; gpa?: string; thesisTitle?: string; coursework?: string[]; note?: string;
 }
 export interface ExpertiseEntry { title: string; items: string[]; description?: string; relatedProjectIds?: string[] }
-export interface ResearchInterest { id: string; title: string; description: string; question?: string; link?: ResourceLink }
+export interface ResearchInterest { id: string; title: string; description: string; tags?: string[]; question?: string; link?: ResourceLink }
 export interface Profile {
   contactText: string;
   name: string; title: string;
