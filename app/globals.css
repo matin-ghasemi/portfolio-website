@@ -700,6 +700,7 @@ body {
 .education-details dd { min-inline-size: 0; overflow-wrap: anywhere; }
 .academic-record__note { font-size: var(--type-small); color: var(--muted); overflow-wrap: anywhere; }
 .academic-publication { gap: var(--space-1); }
+.academic-record > p, .academic-publication > p { max-inline-size: none; }
 .academic-publication__citation p { max-inline-size: none; }
 .academic-citation__venue { color: var(--muted); }
 .academic-citation__type { font-size: var(--type-small); }
