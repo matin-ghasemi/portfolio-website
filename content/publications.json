@@ -1,7 +1,6 @@
 [
   {
     "id": "example-journal",
-    "type": "Journal article",
     "title": "Example: Representation learning for biological data",
     "venue": "Example Journal of Computational Biology",
     "authors": [
@@ -10,24 +9,10 @@
       "Jordan Example"
     ],
     "year": 2025,
-    "href": "/documents/samples/paper.pdf",
-    "summary": "Illustrative investigation of representation learning for gene expression data; no real experimental results are claimed.",
-    "contribution": "Example contribution: data preparation, model evaluation and interpretation.",
-    "links": [
-      {
-        "label": "Paper (sample PDF)",
-        "href": "/documents/samples/paper.pdf"
-      },
-      {
-        "label": "Code (example)",
-        "href": "https://example.org/code"
-      }
-    ],
-    "relatedProjectId": "example-thesis"
+    "href": "/documents/samples/paper.pdf"
   },
   {
     "id": "example-conference",
-    "type": "Conference paper",
     "title": "Example: Evaluating biological feature representations",
     "venue": "Example Conference on Computational Biology",
     "authors": [
@@ -35,13 +20,6 @@
       "Taylor Example"
     ],
     "year": 2024,
-    "href": "/documents/samples/conference-paper.pdf",
-    "summary": "Example comparison of feature representations and evaluation strategies.",
-    "links": [
-      {
-        "label": "Slides (sample PPTX)",
-        "href": "/documents/samples/presentation.pptx"
-      }
-    ]
+    "href": "/documents/samples/conference-paper.pdf"
   }
 ]

@@ -25,7 +25,7 @@ export interface WorkRecord extends DatedRecord {
   links?: ResourceLink[];
   article?: ArticleBlock[];
 }
-export interface Publication { id: string; type: string; title: string; venue: string; authors: string[]; year: number; href: string; relatedProjectId?: string; summary?: string; contribution?: string; links?: ResourceLink[] }
+export interface Publication { id: string; title: string; venue: string; authors: string[]; year: number; href: string }
 export interface BackgroundEntry extends DatedRecord {
   type?: string; links?: ResourceLink[]; relatedProjectIds?: string[]; scope?: "academic" | "professional";
   id: string; title: string; organization?: string; description?: string;

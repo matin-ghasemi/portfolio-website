@@ -699,7 +699,7 @@ body {
 .education-details dt { font-weight: 600; font-size: var(--type-small); color: var(--muted); }
 .education-details dd { min-inline-size: 0; overflow-wrap: anywhere; }
 .academic-record__note { font-size: var(--type-small); color: var(--muted); overflow-wrap: anywhere; }
-.academic-publication { gap: var(--space-1); }
+.academic-publication { gap: var(--space-1); padding-block: var(--space-3); }
 .academic-record > p, .academic-publication > p { max-inline-size: none; }
 .academic-publication__citation p { max-inline-size: none; }
 .academic-citation__venue { color: var(--muted); }
