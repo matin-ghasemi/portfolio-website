@@ -678,7 +678,7 @@ body {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.academic-record__organization { color: var(--muted); }
+.academic-record__organization { max-inline-size: none; color: var(--muted); }
 
 .academic-publication__title { color: var(--heading-link); text-decoration: none; }
 .academic-publication__title:hover, .academic-publication__title:focus-visible {
