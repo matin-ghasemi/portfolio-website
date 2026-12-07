@@ -1,51 +1,38 @@
 {
   "education": [
-    {
-      "id": "msc",
-      "title": "MSc in Bioinformatics",
-      "organization": "Example University",
-      "location": "Example City, Germany",
-      "period": "2023–2025",
-      "startDate": "2023-10-01",
-      "gpa": "3.8 / 4.0",
-      "thesisTitle": "Learning representations of gene expression (example)",
-      "coursework": [
-        "Machine learning",
-        "Statistical genomics",
-        "Computational biology",
-        "Bioinformatics algorithms"
-      ],
-      "description": "Illustrative specialization: machine learning methods for high-dimensional biological data.",
-      "note": "Example academic distinction and thesis supervision details; replace with verified information.",
-      "links": [
-        {
-          "label": "Thesis overview (sample PDF)",
-          "href": "/documents/samples/thesis-overview.pdf"
-        }
-      ],
-      "relatedProjectIds": [
-        "example-thesis"
-      ]
-    },
-    {
-      "id": "example-bsc",
-      "title": "Example bachelor's degree",
-      "organization": "Example Institute of Technology",
-      "period": "2019–2023",
-      "startDate": "2019-01-01",
-      "location": "Example City",
-      "gpa": "3.6 / 4.0",
-      "thesisTitle": "Data analysis toolkit (example)",
-      "coursework": [
-        "Algorithms",
-        "Statistics",
-        "Database systems",
-        "Programming"
-      ],
-      "description": "Illustrative undergraduate foundation in computation and quantitative methods.",
-      "note": "Sample capstone and academic honors; not a verified credential."
-    }
-  ],
+  {
+    "id": "msc",
+    "title": "MSc in Bioinformatics",
+    "organization": "Amirkabir University of Technology (Tehran Polytechnic)",
+    "location": "Tehran, Iran",
+    "period": "2023–2026",
+    "startDate": "2023-09-01",
+    "gpa": "19.00 / 20",
+    "thesisTitle": "Predicting Spatial RNA-Seq from Histopathology Slides",
+    "coursework": [
+      "Machine Learning",
+      "Deep Learning",
+      "Gene Expression Analysis",
+      "Systems Biology"
+    ],
+    "description": "Ranked first by GPA in my MSc Bioinformatics cohort and in the top 2% nationwide in the MSc Computer Science Entrance Exam. At the Computational Biology Research Center (CBRC), I conducted research on spatial transcriptomics, multimodal learning, and medical image analysis."
+  },
+  {
+    "id": "bsc",
+    "title": "BSc in Railway Transportation Engineering",
+    "organization": "Iran University of Science and Technology",
+    "location": "Tehran, Iran",
+    "period": "2018–2023",
+    "startDate": "2018-09-01",
+    "gpa": "15.97 / 20",
+    "thesisTitle": "Black-Spot Identification in Iran Railway Network",
+    "coursework": [
+      "Fundamentals of Computer Programming",
+      "Probability Theory and Applications",
+      "Engineering Statistics"
+    ]
+  }
+],
   "researchExperience": [
     {
       "id": "example-research-role",
