@@ -166,77 +166,100 @@
     }
   ],
   "academicActivities": [
-    {
-      "id": "example-workshop",
-      "title": "Example workshop certificate",
-      "organization": "Example conference",
-      "period": "2025",
-      "description": "Example hands-on workshop on reproducible computational biology. Replace with the actual workshop title and role.",
-      "year": 2025,
-      "type": "Workshop participation"
-    },
-    {
-      "id": "example-workshop-2",
-      "title": "Example workshop: Biological data visualization",
-      "organization": "Example conference",
-      "type": "Workshop participation",
-      "year": 2024,
-      "description": "Illustrative session on communicating biological data analysis."
-    },
-    {
-      "id": "cbrc-event-organizer",
-      "title": "Event Organizer",
-      "organization": "Computational Biology Research Center (CBRC)",
-      "location": "Tehran, Iran",
-      "period": "Mar 2025 - Mar 2026",
-      "startDate": "2025-03-01",
-      "description": "Contributed to organizing academic events and bioinformatics workshops, supporting knowledge sharing and collaboration within the research community."
-    },
-    {
-      "id": "icb13-executive-committee",
-      "title": "Executive Committee Member",
-      "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
-      "location": "Tehran, Iran",
-      "period": "Dec 2024 - Feb 2025",
-      "startDate": "2024-12-01",
-      "description": "Contributed to the planning and organization of an international bioinformatics conference, collaborating with researchers, students, and other committee members."
-    },
-    {
-      "id": "student-association-president",
-      "title": "Student Association President",
-      "organization": "Iran University of Science and Technology",
-      "location": "Tehran, Iran",
-      "period": "Oct 2020 - Nov 2021",
-      "startDate": "2020-10-01",
-      "description": "Led student association activities, coordinated academic events, and supported collaboration and engagement among students."
-    }
-  ],
-"teachingExperience": [
   {
-    "id": "bioinformatics-teaching-assistant",
-    "title": "Teaching Assistant — Bioinformatics",
-    "type": "Teaching",
-    "organization": "Amirkabir University of Technology",
-    "period": "Sep 2024–Feb 2025",
-    "startDate": "2024-09-01",
-    "description": "Assisted in teaching graduate-level bioinformatics, developed course materials and practical exercises, and guided more than 20 students through computational assignments and research projects."
+    "id": "cbrc-event-organizer",
+    "title": "Event Organizer",
+    "type": "Academic Service",
+    "organization": "Computational Biology Research Center (CBRC)",
+    "location": "Tehran, Iran",
+    "period": "Mar 2025 - Mar 2026",
+    "startDate": "2025-03-01",
+    "description": "Helped organize academic events, bioinformatics workshops, and activities that encouraged knowledge sharing and collaboration among students and researchers."
   },
   {
-    "id": "computer-science-teacher",
-    "title": "Computer Science Teacher",
-    "type": "Teaching",
-    "organization": "National Organization for Development of Exceptional Talents (NODET)",
-    "period": "Oct 2020–Jun 2025",
+    "id": "icb13-executive-committee",
+    "title": "Executive Committee Member",
+    "type": "Conference Organization",
+    "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
+    "location": "Tehran, Iran",
+    "period": "Dec 2024 - Feb 2025",
+    "startDate": "2024-12-01",
+    "description": "Helped plan and organize an international bioinformatics conference, working alongside researchers, students, and other committee members."
+  },
+  {
+    "id": "student-association-president",
+    "title": "Student Association President",
+    "type": "Student Leadership",
+    "organization": "Iran University of Science and Technology",
+    "location": "Tehran, Iran",
+    "period": "Oct 2020 - Nov 2021",
     "startDate": "2020-10-01",
-    "description": "Taught computer science, programming, and computational problem-solving to gifted students across five NODET schools. Developed educational materials and practical exercises to help students build their programming and analytical skills."
+    "description": "Led the student association, organized academic events, and encouraged collaboration among students."
+  }
+],
+"teachingExperience": [
+  {
+    "id": "deep-learning-medical-imaging-workshop",
+    "title": "Workshop Instructor — Deep Learning for Medical Image Analysis",
+    "type": "Workshop",
+    "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB13)",
+    "period": "Jun 2025",
+    "startDate": "2025-06-01",
+    "description": "Designed and delivered a three-hour workshop on the application of deep learning to medical image analysis.",
+    "links": [
+      {
+        "label": "Workshop Materials",
+        "href": "https://github.com/matin-ghasemi/dl4medimg-workshop"
+      }
+    ]
+  },
+  {
+    "id": "bioinformatics-teaching-assistant",
+    "title": "Teaching Assistant — Fundamentals of Bioinformatics",
+    "type": "Teaching",
+    "organization": "Amirkabir University of Technology",
+    "period": "Sep 2024 - Feb 2025",
+    "startDate": "2024-09-01",
+    "description": "Redesigned course materials and assignments and evaluated computational projects for more than 20 graduate students."
+  },
+  {
+    "id": "machine-learning-bioinformatics-workshop",
+    "title": "Workshop Instructor — Machine Learning for Bioinformatics",
+    "type": "Workshop",
+    "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB12)",
+    "period": "Feb 2024",
+    "startDate": "2024-02-01",
+    "description": "Designed and delivered a three-hour workshop introducing machine learning methods and their applications in bioinformatics.",
+    "links": [
+      {
+        "label": "Workshop Materials",
+        "href": "https://github.com/matin-ghasemi/ml4bioinformatics-workshop"
+      }
+    ]
   },
   {
     "id": "python-instructor",
     "title": "Python Programming Instructor",
     "type": "Teaching",
-    "period": "Summer 2022",
-    "startDate": "2022-07-01",
-    "description": "Designed and delivered a 10-week Python programming course for more than 25 students, covering programming fundamentals, algorithmic thinking, and practical problem-solving."
+    "organization": "Student Scientific Association, Iran University of Science and Technology",
+    "period": "Jun 2022 - Aug 2022",
+    "startDate": "2022-06-01",
+    "description": "Designed and delivered a 10-week Python programming course for more than 25 undergraduate students, covering programming fundamentals and practical problem-solving.",
+    "links": [
+      {
+        "label": "Course Materials",
+        "href": "https://github.com/matin-ghasemi/intro-to-python"
+      }
+    ]
+  },
+  {
+    "id": "computer-science-teacher",
+    "title": "Computer Science Teacher",
+    "type": "Teaching",
+    "organization": "Allameh Helli High Schools (NODET)",
+    "period": "Oct 2020 - Jun 2025",
+    "startDate": "2020-10-01",
+    "description": "Taught programming and algorithmic problem-solving to gifted students across five campuses of the National Organization for Development of Exceptional Talents (NODET)."
   }
 ],
   "presentations": [
@@ -275,24 +298,6 @@
           "href": "/documents/samples/poster-outline.pdf"
         }
       ]
-    }
-  ],
-  "otherAcademicActivities": [
-    {
-      "id": "example-reading-group",
-      "title": "Example computational biology reading group",
-      "organization": "Example research community",
-      "type": "Academic community",
-      "year": 2025,
-      "description": "Illustrative participation in paper discussions and peer learning."
-    },
-    {
-      "id": "example-outreach",
-      "title": "Example science outreach activity",
-      "organization": "Example student society",
-      "type": "Volunteering",
-      "year": 2024,
-      "description": "Sample activity explaining computational research concepts to students."
     }
   ]
 }
