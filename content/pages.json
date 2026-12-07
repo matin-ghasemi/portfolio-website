@@ -1,14 +1,14 @@
 {
   "academic": {
     "title": "Academic",
-    "description": "I’m interested in a question at the heart of computational biology: what can a machine learning model tell us about the biological system that produced its data? This is the direction I want to explore in my doctoral work."
+    "description": "An overview of my academic background, research interests, publications, teaching experience, and academic activities."
   },
   "projects": {
     "title": "Projects",
-    "description": "Research and engineering projects across artificial intelligence, machine learning, bioinformatics and software, with a focus on the problem, approach and individual contribution."
+    "description": "A collection of research and software projects, including their objectives, methods, and results."
   },
   "experience": {
     "title": "Experience",
-    "description": "My professional experience, technical skills and ongoing development."
+    "description": "An overview of my professional background, industry experience, and technical skills."
   }
 }
