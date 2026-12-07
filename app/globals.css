@@ -706,6 +706,7 @@ body {
 .academic-publication__citation { display: block; inline-size: 100%; max-inline-size: none; font-size: var(--type-small); line-height: 1.45; }
 .academic-publication__header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); min-inline-size: 0; }
 .academic-publication__header .entry-title { inline-size: 100%; min-inline-size: 0; }
+.academic-publication .entry-title { text-wrap: wrap; }
 .academic-publication__tags { align-items: center; }
 .academic-publication__venue { max-inline-size: none; margin: 0; color: var(--muted); font-size: var(--type-small); line-height: 1.45; }
 .academic-publication .compact-resource-links { margin-block-start: 0; }
