@@ -2,12 +2,12 @@ import type { ExpertiseEntry } from "@/lib/types";
 import { content, projectReferenceHref } from "@/lib/content";
 import { Stack } from "@/components/ui/EntryMeta";
 import { ResourceLinks } from "@/components/ui/ResourceLinks";
-import { BrainCircuit, Code2, Dna, ScanLine } from "lucide-react";
+import { BrainCircuit, ChartNoAxesCombined, Code2, Dna } from "lucide-react";
 
 const skillIcons = {
-  "Artificial Intelligence": BrainCircuit,
-  "Computational Biology": Dna,
-  "Biomedical Imaging": ScanLine,
+  "Machine Learning & AI": BrainCircuit,
+  "Bioinformatics & Biomedical Data": Dna,
+  "Data Science & Statistics": ChartNoAxesCombined,
   "Programming & Development": Code2,
 };
 
