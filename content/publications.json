@@ -25,6 +25,12 @@
       "Mahdi Bazargani"
     ],
     "year": 2026,
-    "href": "https://pubmed.ncbi.nlm.nih.gov/41608016/"
+    "href": "https://pubmed.ncbi.nlm.nih.gov/41608016/",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/41608016/"
+      }
+    ]
   }
 ]
