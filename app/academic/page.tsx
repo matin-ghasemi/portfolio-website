@@ -45,7 +45,7 @@ export default function AcademicPage() {
       {selected.length > 0 && <Section labelledBy="research-work-title">
         <div className="home-section-heading">
           <SectionHeading id="research-work-title" title="Selected academic projects" />
-          <a href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></a>
+          <a href="/projects" className="home-section-link text-link">All projects</a>
         </div>
         <ProjectCollection entries={selected} />
       </Section>}

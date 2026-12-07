@@ -440,7 +440,7 @@ body {
 .home-section-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   column-gap: var(--space-6);
 }

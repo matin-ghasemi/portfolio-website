@@ -11,7 +11,7 @@ export default function HomeSelectedProjects() {
     <Section labelledBy="selected-work">
       <div className="home-section-heading">
         <SectionHeading id="selected-work" title="Selected projects" />
-        <a href="/projects" className="home-section-link text-link">All projects <span aria-hidden="true">→</span></a>
+        <a href="/projects" className="home-section-link text-link">All projects</a>
       </div>
       <ProjectCollection entries={selected} />
     </Section>

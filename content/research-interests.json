@@ -1,34 +1,31 @@
 [
   {
     "id": "ai-for-biology",
-    "title": "Artificial Intelligence & Machine Learning",
-    "description": "Developing deep learning methods that can learn from complex data, combine different sources of information, and produce meaningful and interpretable results.",
+    "title": "AI & Machine Learning",
+    "description": "Developing interpretable models for complex and multimodal data.",
     "tags": [
       "Deep Learning",
       "Multimodal Learning",
-      "Explainable AI",
-      "Foundation Models"
+      "Explainable AI"
     ]
   },
   {
     "id": "computational-biology",
-    "title": "Computational Biology & Bioinformatics",
-    "description": "Using computational methods to understand biological systems, study gene expression, and explore relationships across different types of biological data.",
+    "title": "Computational Biology",
+    "description": "Understanding biological systems through computational methods.",
     "tags": [
-      "Spatial Biology",
-      "Genomics",
-      "Transcriptomics",
+      "Bioinformatics",
+      "Spatial Transcriptomics",
       "Omics Integration"
     ]
   },
   {
     "id": "bioinformatics",
-    "title": "AI for Healthcare & Precision Medicine",
-    "description": "Applying AI to medical images and biomedical data to better understand diseases, support diagnosis, and improve treatment decisions.",
+    "title": "AI for Healthcare",
+    "description": "Applying AI to better understand diseases and support clinical decisions.",
     "tags": [
       "Medical Imaging",
       "Computational Pathology",
-      "Cancer Research",
       "Precision Medicine"
     ]
   }

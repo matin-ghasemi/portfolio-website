@@ -13,7 +13,6 @@ export default function HomeResearchInterests() {
         <a href="/academic#research-topics-title" className="home-section-link text-link" aria-label="More about my academic background">
           <span className="hidden min-[48rem]:inline">More about my academic background</span>
           <span className="min-[48rem]:hidden">More</span>
-          <span aria-hidden="true">→</span>
         </a>
       </div>
       <ResearchInterestList />
