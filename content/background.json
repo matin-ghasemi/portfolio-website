@@ -57,26 +57,6 @@
 ],
   "experience": [
   {
-    "id": "cbrc-event-organizer",
-    "title": "Event Organizer",
-    "type": "Volunteer",
-    "organization": "Computational Biology Research Center (CBRC)",
-    "location": "Tehran, Iran",
-    "period": "Mar 2025 - Mar 2026",
-    "startDate": "2025-03-01",
-    "description": "Contributed to organizing academic events and bioinformatics workshops, supporting knowledge sharing and collaboration within the research community."
-  },
-  {
-    "id": "icb13-executive-committee",
-    "title": "Executive Committee Member",
-    "type": "Volunteer",
-    "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
-    "location": "Tehran, Iran",
-    "period": "Dec 2024 - Feb 2025",
-    "startDate": "2024-12-01",
-    "description": "Contributed to the planning and organization of an international bioinformatics conference, collaborating with researchers, students, and other committee members."
-  },
-  {
     "id": "roshan-product-owner",
     "title": "Product Owner",
     "type": "Professional",
@@ -95,16 +75,6 @@
     "period": "Sep 2022 - Mar 2024",
     "startDate": "2022-09-01",
     "description": "Analyzed data and machine learning model performance to identify failure patterns and improvement opportunities. Developed analytical dashboards and collaborated with technical teams to improve AI-based products."
-  },
-  {
-    "id": "student-association-president",
-    "title": "Student Association President",
-    "type": "Volunteer",
-    "organization": "Iran University of Science and Technology",
-    "location": "Tehran, Iran",
-    "period": "Oct 2020 - Nov 2021",
-    "startDate": "2020-10-01",
-    "description": "Led student association activities, coordinated academic events, and supported collaboration and engagement among students."
   }
 ],
 "skills": [
@@ -212,6 +182,33 @@
       "type": "Workshop participation",
       "year": 2024,
       "description": "Illustrative session on communicating biological data analysis."
+    },
+    {
+      "id": "cbrc-event-organizer",
+      "title": "Event Organizer",
+      "organization": "Computational Biology Research Center (CBRC)",
+      "location": "Tehran, Iran",
+      "period": "Mar 2025 - Mar 2026",
+      "startDate": "2025-03-01",
+      "description": "Contributed to organizing academic events and bioinformatics workshops, supporting knowledge sharing and collaboration within the research community."
+    },
+    {
+      "id": "icb13-executive-committee",
+      "title": "Executive Committee Member",
+      "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
+      "location": "Tehran, Iran",
+      "period": "Dec 2024 - Feb 2025",
+      "startDate": "2024-12-01",
+      "description": "Contributed to the planning and organization of an international bioinformatics conference, collaborating with researchers, students, and other committee members."
+    },
+    {
+      "id": "student-association-president",
+      "title": "Student Association President",
+      "organization": "Iran University of Science and Technology",
+      "location": "Tehran, Iran",
+      "period": "Oct 2020 - Nov 2021",
+      "startDate": "2020-10-01",
+      "description": "Led student association activities, coordinated academic events, and supported collaboration and engagement among students."
     }
   ],
 "teachingExperience": [

@@ -22,8 +22,7 @@ function EntrySection({ title, entries, timeline = false }: { title: string; ent
 
 export default function ExperiencePage() {
   const { experience, skills, awards, certifications } = content.background;
-  const professional = experience.filter(entry => entry.type?.toLowerCase() === "professional");
-  const other = experience.filter(entry => entry.type?.toLowerCase() !== "professional");
+  const professional = experience;
   const certificates = certifications.filter(entry => entry.scope !== "academic");
   const professionalAwards = awards.filter(entry => entry.scope !== "academic");
   const profile = content.profile;
@@ -43,7 +42,6 @@ export default function ExperiencePage() {
       <SkillGroups entries={skills} />
     </Section>}
     <EntrySection title="Certifications & professional development" entries={certificates} />
-    <EntrySection title="Other experience" entries={other} timeline />
     <EntrySection title="Awards" entries={professionalAwards} />
   </PageLayout>;
 }

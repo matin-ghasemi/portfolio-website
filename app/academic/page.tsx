@@ -1,5 +1,4 @@
 import HistoryList from "@/components/ui/HistoryList";
-import ProjectCollection from "@/components/ui/ProjectCollection";
 import { content } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import ResearchInterestList from "@/components/ui/ResearchInterestList";
@@ -15,8 +14,7 @@ export const metadata = pageMetadata("/academic/", content.pages.academic.title,
 export default function AcademicPage() {
   const roles = content.background.researchExperience;
   const social = content.profile.social;
-  const { education, academicActivities, awards, certifications, teachingExperience, presentations, otherAcademicActivities } = content.background;
-  const selected = content.projects.filter(entry => entry.academicSelected);
+  const { education, academicActivities, awards, certifications, teachingExperience, presentations } = content.background;
   const academicAwards = awards.filter(entry => entry.scope === "academic");
   const academicCertificates = certifications.filter(entry => entry.scope === "academic");
   const profiles = [{ label: "Google Scholar", href: social.googleScholar }, { label: "ORCID", href: social.orcid }].flatMap(({ label, href }) => href ? [{ label, href }] : []);
@@ -42,36 +40,25 @@ export default function AcademicPage() {
         <SectionHeading id="research-experience-title" title="Research experience" />
         <HistoryList entries={roles} timeline />
       </Section>}
-      {selected.length > 0 && <Section labelledBy="research-work-title">
-        <div className="home-section-heading">
-          <SectionHeading id="research-work-title" title="Selected academic projects" />
-          <a href="/projects" className="home-section-link text-link">All projects</a>
-        </div>
-        <ProjectCollection entries={selected} />
-      </Section>}
       {teachingExperience.length > 0 && <Section labelledBy="teaching-title">
         <SectionHeading id="teaching-title" title="Teaching experience" />
         <HistoryList entries={teachingExperience} timeline />
       </Section>}
-      {presentations.length > 0 && <Section labelledBy="presentations-title">
-        <SectionHeading id="presentations-title" title="Presentations" />
-        <HistoryList entries={presentations} />
-      </Section>}
       {academicActivities.length > 0 && <Section labelledBy="academic-activities-title">
-        <SectionHeading id="academic-activities-title" title="Conferences & workshops" />
-        <HistoryList entries={academicActivities} />
+        <SectionHeading id="academic-activities-title" title="Academic Activities" />
+        <HistoryList entries={academicActivities} timeline />
       </Section>}
       {academicAwards.length > 0 && <Section labelledBy="academic-awards-title">
         <SectionHeading id="academic-awards-title" title="Academic awards" />
         <HistoryList entries={academicAwards} />
       </Section>}
+      {presentations.length > 0 && <Section labelledBy="presentations-title">
+        <SectionHeading id="presentations-title" title="Presentations" />
+        <HistoryList entries={presentations} />
+      </Section>}
       {academicCertificates.length > 0 && <Section labelledBy="academic-certifications-title">
         <SectionHeading id="academic-certifications-title" title="Academic certifications" />
         <HistoryList entries={academicCertificates} />
-      </Section>}
-      {otherAcademicActivities.length > 0 && <Section labelledBy="other-academic-activities-title">
-        <SectionHeading id="other-academic-activities-title" title="Other activities" />
-        <HistoryList entries={otherAcademicActivities} />
       </Section>}
     </PageLayout>
   );
