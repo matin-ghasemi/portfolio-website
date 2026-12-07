@@ -679,6 +679,7 @@ body {
   overflow-wrap: anywhere;
 }
 .academic-record__organization { grid-column: 1 / -1; max-inline-size: none; color: var(--muted); }
+.academic-record__header--education .academic-record__organization { grid-column: auto; }
 
 .academic-publication__title { color: var(--heading-link); text-decoration: none; }
 .academic-publication__title:hover, .academic-publication__title:focus-visible {
