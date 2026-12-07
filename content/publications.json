@@ -1,6 +1,8 @@
 [
   {
     "id": "ms-lesion-segmentation",
+    "type": "Journal",
+    "status": "Published",
     "title": "Diagnosing Multiple Sclerosis from Magnetic Resonance Imaging Images: Highlights from the Second Isfahan Artificial Intelligence Event 2024",
     "venue": "Journal of Medical Signals and Sensors",
     "authors": [
