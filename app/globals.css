@@ -12,7 +12,7 @@
 
   /* Text colors */
   --foreground: light-dark(#20252B, #E9E7E1);
-  --muted: light-dark(#5F6F83, #B0BBC6);
+  --muted: light-dark(#465361, #B0BBC6);
 
   /* Brand colors */
   --accent: light-dark(#254B56, #A3D2D1);
