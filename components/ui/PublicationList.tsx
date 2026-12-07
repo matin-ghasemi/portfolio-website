@@ -29,8 +29,8 @@ export default function PublicationList({ publications, ownName }: { publication
           return <li key={id}>
             <article id={`publication-${id}`} className="academic-publication compact-entry scroll-mt-6">
               <header className="academic-publication__header">
-                <h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title}</a></h3>
                 <Stack tags={[type, status].filter((tag): tag is string => Boolean(tag))} className="academic-publication__tags" />
+                <h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title}</a></h3>
               </header>
               <p className="academic-publication__citation">{displayed.authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)}{displayed.truncated && <span> et al.</span>}</p>
               <p className="academic-publication__venue"><em>{venue}, {year}</em></p>
