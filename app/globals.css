@@ -704,9 +704,7 @@ body {
 .academic-record > p, .academic-publication > p { max-inline-size: none; }
 .academic-publication__citation { max-inline-size: none; font-size: var(--type-small); line-height: 1.45; }
 .academic-publication__header { display: grid; gap: var(--space-1); min-inline-size: 0; }
-.academic-publication__title { margin: 0; font-family: var(--type-serif); font-size: 1rem; line-height: 1.35; }
-.academic-publication__title a { color: var(--heading-link); }
-.academic-publication__meta { overflow-wrap: anywhere; }
+.academic-publication__tags { align-items: center; }
 .publication-year-groups { display: grid; gap: var(--space-4); }
 .publication-year-group { min-inline-size: 0; }
 .publication-year-heading { margin: 0 0 var(--space-1); color: var(--foreground); font-weight: 600; }

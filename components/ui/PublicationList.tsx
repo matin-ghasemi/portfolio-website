@@ -1,5 +1,6 @@
 import type { Publication } from "@/lib/types";
 import EntryList from "./EntryList";
+import { Stack } from "./EntryMeta";
 
 const normalizeName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
 
@@ -27,8 +28,8 @@ export default function PublicationList({ publications, ownName }: { publication
           return <li key={id}>
             <article id={`publication-${id}`} className="academic-publication compact-entry scroll-mt-6">
               <header className="academic-publication__header">
-                <h4 className="academic-publication__title"><a href={href} className="no-underline hover:underline focus-visible:underline">{title}</a></h4>
-                {(type || status) && <div className="academic-publication__meta meta-text">{type}{type && status && " · "}{status}</div>}
+                <h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title}</a></h3>
+                <Stack tags={[type, status].filter((tag): tag is string => Boolean(tag))} className="academic-publication__tags" />
               </header>
               <p className="academic-publication__citation">{displayed.authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)}{displayed.truncated && <span> et al.</span>} <span className="academic-citation__venue"> · <em>{venue}</em></span></p>
             </article>
