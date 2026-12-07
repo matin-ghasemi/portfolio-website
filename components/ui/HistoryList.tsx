@@ -25,12 +25,12 @@ export default function HistoryList({ entries, education = false, timeline = fal
           <div className="academic-record__identity">
             {entry.type && <p className="meta-text">{entry.type}</p>}
             <h3 className="entry-title">{entry.title}</h3>
-            {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline || professional) && entry.organization && (professional ? <CompanyIcon /> : <UniversityIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
           {(period !== undefined || entry.gpa) && <div className="academic-record__facts dated-entry-header__date">
             {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
             {entry.gpa && <p className="academic-record__gpa meta-text"><strong>GPA</strong> {entry.gpa}</p>}
           </div>}
+          {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(education || timeline || professional) && entry.organization && (professional ? <CompanyIcon /> : <UniversityIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
         </header>
         {education && (entry.thesisTitle || !!entry.coursework?.length) && <dl className="education-details">
           {entry.thesisTitle && <div><dt>Thesis</dt><dd>{thesis ? <a href={projectReferenceHref(thesis)} className="text-link">{entry.thesisTitle}</a> : entry.thesisTitle}</dd></div>}
