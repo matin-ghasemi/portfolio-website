@@ -1,303 +1,249 @@
 {
   "education": [
-  {
-    "id": "msc",
-    "title": "MSc in Bioinformatics",
-    "organization": "Amirkabir University of Technology (Tehran Polytechnic)",
-    "location": "Tehran, Iran",
-    "period": "2023 - 2026",
-    "startDate": "2023-09-01",
-    "gpa": "19.00 / 20",
-    "thesisTitle": "Predicting Spatial RNA-Seq from Histopathology Slides",
-    "coursework": [
-      "Machine Learning",
-      "Deep Learning",
-      "Gene Expression Analysis",
-      "Protein and Nucleic Acid Sequence Analysis",
-      "Mathematical Modeling of Biological Systems",
-      "Systems Biology"
-    ],
-    "description": "Ranked first by GPA in my MSc Bioinformatics cohort and in the top 2% nationwide in the MSc Computer Science Entrance Exam. At the Computational Biology Research Center (CBRC), I conducted research on spatial transcriptomics, multimodal learning, and medical image analysis."
-  },
-  {
-    "id": "bsc",
-    "title": "BSc in Railway Transportation Engineering",
-    "organization": "Iran University of Science and Technology",
-    "location": "Tehran, Iran",
-    "period": "2018 - 2023",
-    "startDate": "2018-09-01",
-    "gpa": "15.97 / 20",
-    "thesisTitle": "Black-Spot Identification in Iran Railway Network",
-    "coursework": [
-      "Fundamentals of Computer Programming",
-      "Probability Theory and Applications",
-      "Engineering Statistics"
-    ]
-  }
-],
-  "researchExperience": [
-  {
-    "id": "cbrc-researcher",
-    "title": "Graduate Researcher",
-    "organization": "Computational Biology Research Center (CBRC), Amirkabir University of Technology",
-    "period": "2024 - Present",
-    "description": "Conducted research on spatial transcriptomics and multimodal deep learning under the supervision of Dr. Fatemeh Zare-Mirakabad. Collaborated on medical image analysis research with Dr. Zahra Ghorbanali and contributed to the lab's academic activities through bioinformatics workshops and journal clubs.",
-    "links": [],
-    "relatedProjectIds": []
-  },
-  {
-    "id": "lcbb-researcher",
-    "title": "Guest Researcher",
-    "organization": "Laboratory of Computational Biology and Biostatistics (LCBB), Institute of Biochemistry and Biophysics, University of Tehran",
-    "period": "Summer 2025",
-    "description": "Explored computational pathology and gene expression analysis under the supervision of Dr. Montazeri, laying the groundwork for my master's thesis. Also contributed to the organization of the 4th International and 13th Iranian Conference on Bioinformatics (ICB13).",
-    "links": [],
-    "relatedProjectIds": []
-  }
-],
-  "experience": [
-  {
-    "id": "roshan-product-owner",
-    "title": "Product Owner",
-    "type": "Professional",
-    "organization": "Roshan AI",
-    "location": "Tehran, Iran",
-    "period": "Feb 2023 - Dec 2023",
-    "startDate": "2023-02-01",
-    "description": "Led a four-person team in developing an AI agent prototype, translating product requirements into technical tasks and coordinating the development process."
-  },
-  {
-    "id": "roshan-data-analyst",
-    "title": "Data Analyst",
-    "type": "Professional",
-    "organization": "Roshan AI",
-    "location": "Tehran, Iran",
-    "period": "Sep 2022 - Mar 2024",
-    "startDate": "2022-09-01",
-    "description": "Analyzed data and machine learning model performance to identify failure patterns and improvement opportunities. Developed analytical dashboards and collaborated with technical teams to improve AI-based products."
-  }
-],
-"skills": [
-  {
-    "title": "Machine Learning & AI",
-    "items": [
-      "Deep Learning",
-      "Multimodal Learning",
-      "Transformer Architectures",
-      "Graph Neural Networks",
-      "Explainable AI",
-      "Computer Vision"
-    ]
-  },
-  {
-    "title": "Bioinformatics & Biomedical Data",
-    "items": [
-      "Spatial Transcriptomics",
-      "Genomics & Transcriptomics",
-      "Multi-omics Integration",
-      "Computational Pathology",
-      "Medical Image Analysis"
-    ]
-  },
-  {
-    "title": "Data Science & Statistics",
-    "items": [
-      "Statistical Modeling",
-      "Exploratory Data Analysis",
-      "Feature Engineering",
-      "Model Evaluation",
-      "Data Visualization"
-    ]
-  },
-  {
-    "title": "Programming & Development",
-    "items": [
-      "Python",
-      "R",
-      "SQL",
-      "Git",
-      "Linux",
-      "Docker"
-    ]
-  }
-],
-  "awards": [
-  {
-    "id": "msc-first-rank",
-    "title": "Ranked 1st in MSc Bioinformatics Cohort",
-    "year": 2026,
-    "organization": "Amirkabir University of Technology",
-    "description": "Achieved the highest GPA in my MSc cohort, with an overall GPA of 19.00/20.",
-    "scope": "academic"
-  },
-  {
-    "id": "isfahan-ai-competition",
-    "title": "1st Place — Isfahan AI Competition",
-    "year": 2024,
-    "organization": "Isfahan AI Competition (IAI)",
-    "description": "Won first place among more than 70 competing teams for developing a deep learning solution for multiple sclerosis lesion segmentation in MRI scans.",
-    "scope": "academic"
-  },
-  {
-    "id": "national-msc-entrance-exam",
-    "title": "Top 2% — National MSc Entrance Examination",
-    "year": 2023,
-    "organization": "National Educational Assessment Organization (Sanjesh)",
-    "description": "Ranked in the top 2% nationwide in the MSc Computer Science Entrance Examination.",
-    "scope": "academic"
-  }
-],
-  "certifications": [
     {
-      "id": "example-certificate",
-      "title": "Example professional machine learning course",
-      "year": 2024,
-      "organization": "Example training provider",
-      "description": "Illustrative professional development in model evaluation and practical machine learning.",
-      "scope": "professional"
+      "id": "msc",
+      "title": "MSc in Bioinformatics",
+      "organization": "Amirkabir University of Technology (Tehran Polytechnic)",
+      "location": "Tehran, Iran",
+      "period": "2023 - 2026",
+      "startDate": "2023-09-01",
+      "gpa": "19.00 / 20",
+      "thesisTitle": "Predicting Spatial RNA-Seq from Histopathology Slides",
+      "coursework": [
+        "Machine Learning",
+        "Deep Learning",
+        "Gene Expression Analysis",
+        "Protein and Nucleic Acid Sequence Analysis",
+        "Mathematical Modeling of Biological Systems",
+        "Systems Biology"
+      ],
+      "description": "Ranked first by GPA in the MSc Bioinformatics cohort and in the top 2% nationwide in Iran's MSc Computer Science Entrance Exam. Research at CBRC focused on spatial transcriptomics, multimodal learning, and medical image analysis."
     },
     {
-      "id": "example-academic-certificate",
-      "title": "Example computational biology course",
-      "organization": "Example academic training program",
-      "year": 2024,
-      "scope": "academic",
-      "description": "Illustrative academic training entry."
+      "id": "bsc",
+      "title": "BSc in Railway Transportation Engineering",
+      "organization": "Iran University of Science and Technology",
+      "location": "Tehran, Iran",
+      "period": "2018 - 2023",
+      "startDate": "2018-09-01",
+      "gpa": "15.97 / 20",
+      "thesisTitle": "Black-Spot Identification in Iran Railway Network",
+      "coursework": [
+        "Fundamentals of Computer Programming",
+        "Probability Theory and Applications",
+        "Engineering Statistics"
+      ]
     }
   ],
-  "academicActivities": [
-  {
-    "id": "cbrc-event-organizer",
-    "title": "Event Organizer",
-    "type": "Academic Service",
-    "organization": "Computational Biology Research Center (CBRC)",
-    "location": "Tehran, Iran",
-    "period": "Mar 2025 - Mar 2026",
-    "startDate": "2025-03-01",
-    "description": "Helped organize academic events, bioinformatics workshops, and activities that encouraged knowledge sharing and collaboration among students and researchers."
-  },
-  {
-    "id": "icb13-executive-committee",
-    "title": "Executive Committee Member",
-    "type": "Conference Organization",
-    "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
-    "location": "Tehran, Iran",
-    "period": "Dec 2024 - Feb 2025",
-    "startDate": "2024-12-01",
-    "description": "Helped plan and organize an international bioinformatics conference, working alongside researchers, students, and other committee members."
-  },
-  {
-    "id": "student-association-president",
-    "title": "Student Association President",
-    "type": "Student Leadership",
-    "organization": "Iran University of Science and Technology",
-    "location": "Tehran, Iran",
-    "period": "Oct 2020 - Nov 2021",
-    "startDate": "2020-10-01",
-    "description": "Led the student association, organized academic events, and encouraged collaboration among students."
-  }
-],
-"teachingExperience": [
-  {
-    "id": "deep-learning-medical-imaging-workshop",
-    "title": "Workshop Instructor — Deep Learning for Medical Image Analysis",
-    "type": "Workshop",
-    "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB13)",
-    "period": "Jun 2025",
-    "startDate": "2025-06-01",
-    "description": "Designed and delivered a three-hour workshop on the application of deep learning to medical image analysis.",
-    "links": [
-      {
-        "label": "Workshop Materials",
-        "href": "https://github.com/matin-ghasemi/dl4medimg-workshop"
-      }
-    ]
-  },
-  {
-    "id": "bioinformatics-teaching-assistant",
-    "title": "Teaching Assistant — Fundamentals of Bioinformatics",
-    "type": "Teaching",
-    "organization": "Amirkabir University of Technology",
-    "period": "Sep 2024 - Feb 2025",
-    "startDate": "2024-09-01",
-    "description": "Redesigned course materials and assignments and evaluated computational projects for more than 20 graduate students."
-  },
-  {
-    "id": "machine-learning-bioinformatics-workshop",
-    "title": "Workshop Instructor — Machine Learning for Bioinformatics",
-    "type": "Workshop",
-    "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB12)",
-    "period": "Feb 2024",
-    "startDate": "2024-02-01",
-    "description": "Designed and delivered a three-hour workshop introducing machine learning methods and their applications in bioinformatics.",
-    "links": [
-      {
-        "label": "Workshop Materials",
-        "href": "https://github.com/matin-ghasemi/ml4bioinformatics-workshop"
-      }
-    ]
-  },
-  {
-    "id": "python-instructor",
-    "title": "Python Programming Instructor",
-    "type": "Teaching",
-    "organization": "Student Scientific Association, Iran University of Science and Technology",
-    "period": "Jun 2022 - Aug 2022",
-    "startDate": "2022-06-01",
-    "description": "Designed and delivered a 10-week Python programming course for more than 25 undergraduate students, covering programming fundamentals and practical problem-solving.",
-    "links": [
-      {
-        "label": "Course Materials",
-        "href": "https://github.com/matin-ghasemi/intro-to-python"
-      }
-    ]
-  },
-  {
-    "id": "computer-science-teacher",
-    "title": "Computer Science Teacher",
-    "type": "Teaching",
-    "organization": "Allameh Helli High Schools (NODET)",
-    "period": "Oct 2020 - Jun 2025",
-    "startDate": "2020-10-01",
-    "description": "Taught programming and algorithmic problem-solving to gifted students across five campuses of the National Organization for Development of Exceptional Talents (NODET)."
-  }
-],
-  "presentations": [
+  "researchExperience": [
     {
-      "id": "example-seminar",
-      "title": "Example seminar: Machine learning for biological data",
-      "organization": "Example computational biology seminar",
-      "type": "Research talk",
-      "period": "2025",
-      "year": 2025,
-      "description": "Illustrative presentation on research questions, data preparation and evaluation.",
-      "links": [
-        {
-          "label": "Slides (sample PPTX)",
-          "href": "/documents/samples/presentation.pptx"
-        },
-        {
-          "label": "Talk abstract (sample PDF)",
-          "href": "/documents/samples/talk-abstract.pdf"
-        }
-      ],
-      "relatedProjectIds": [
-        "example-thesis"
+      "id": "cbrc-researcher",
+      "title": "Graduate Researcher",
+      "organization": "Computational Biology Research Center (CBRC), Amirkabir University of Technology",
+      "period": "2024 - Present",
+      "description": "Conducted research on spatial transcriptomics and multimodal deep learning under the supervision of Dr. Fatemeh Zare-Mirakabad. Collaborated with Dr. Zahra Ghorbanali on medical image analysis and took part in the lab's bioinformatics workshops and journal clubs.",
+      "links": [],
+      "relatedProjectIds": []
+    },
+    {
+      "id": "lcbb-researcher",
+      "title": "Guest Researcher",
+      "organization": "Laboratory of Computational Biology and Biostatistics (LCBB), Institute of Biochemistry and Biophysics, University of Tehran",
+      "period": "Summer 2025",
+      "description": "Conducted research on computational pathology and gene expression analysis under the supervision of Dr. Montazeri. This work helped shape the MSc thesis. Also helped organize the 4th International and 13th Iranian Conference on Bioinformatics (ICB13).",
+      "links": [],
+      "relatedProjectIds": []
+    }
+  ],
+  "experience": [
+    {
+      "id": "roshan-product-owner",
+      "title": "Product Owner",
+      "type": "Professional",
+      "organization": "Roshan AI",
+      "location": "Tehran, Iran",
+      "period": "Feb 2023 - Dec 2023",
+      "startDate": "2023-02-01",
+      "description": "Led a four-person team developing an AI agent prototype. Defined technical tasks based on product requirements and coordinated the team's work."
+    },
+    {
+      "id": "roshan-data-analyst",
+      "title": "Data Analyst",
+      "type": "Professional",
+      "organization": "Roshan AI",
+      "location": "Tehran, Iran",
+      "period": "Sep 2022 - Mar 2024",
+      "startDate": "2022-09-01",
+      "description": "Analyzed data and model performance to identify machine learning errors. Built dashboards to track these errors and worked with technical teams to improve the products."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Machine Learning & AI",
+      "items": [
+        "Deep Learning",
+        "Multimodal Learning",
+        "Transformer Architectures",
+        "Graph Neural Networks",
+        "Explainable AI",
+        "Computer Vision"
       ]
     },
     {
-      "id": "example-poster",
-      "title": "Example poster: Reproducible biological data analysis",
-      "organization": "Example student research symposium",
-      "type": "Poster presentation",
-      "year": 2024,
-      "description": "Illustrative poster discussion of data quality and reproducibility.",
-      "links": [
-        {
-          "label": "Poster outline (sample PDF)",
-          "href": "/documents/samples/poster-outline.pdf"
-        }
+      "title": "Bioinformatics & Biomedical Data",
+      "items": [
+        "Spatial Transcriptomics",
+        "Genomics & Transcriptomics",
+        "Multi-omics Integration",
+        "Computational Pathology",
+        "Medical Image Analysis"
+      ]
+    },
+    {
+      "title": "Data Science & Statistics",
+      "items": [
+        "Statistical Modeling",
+        "Exploratory Data Analysis",
+        "Feature Engineering",
+        "Model Evaluation",
+        "Data Visualization"
+      ]
+    },
+    {
+      "title": "Programming & Development",
+      "items": [
+        "Python",
+        "R",
+        "SQL",
+        "Git",
+        "Linux",
+        "Docker"
       ]
     }
-  ]
+  ],
+  "awards": [
+    {
+      "id": "msc-first-rank",
+      "title": "First in MSc Bioinformatics by GPA",
+      "year": 2026,
+      "organization": "Amirkabir University of Technology",
+      "description": "Ranked first in the MSc cohort with a GPA of 19.00/20.",
+      "scope": "academic"
+    },
+    {
+      "id": "isfahan-ai-competition",
+      "title": "First Place at the Isfahan AI Competition",
+      "year": 2024,
+      "organization": "Isfahan AI Competition (IAI), Iran's National Elites Foundation",
+      "description": "Won first place among more than 70 teams with a deep learning approach to multiple sclerosis lesion segmentation in MRI scans.",
+      "scope": "academic"
+    },
+    {
+      "id": "national-msc-entrance-exam",
+      "title": "Top 2% in the National MSc Computer Science Entrance Exam",
+      "year": 2023,
+      "organization": "National Educational Assessment Organization (Sanjesh)",
+      "description": "Ranked in the top 2% of candidates nationwide in the computer science entrance exam for master's programs.",
+      "scope": "academic"
+    }
+  ],
+  "certifications": [],
+  "academicActivities": [
+    {
+      "id": "cbrc-event-organizer",
+      "title": "Event Organizer",
+      "type": "Academic Service",
+      "organization": "Computational Biology Research Center (CBRC)",
+      "location": "Tehran, Iran",
+      "period": "Mar 2025 - Mar 2026",
+      "startDate": "2025-03-01",
+      "description": "Helped organize academic events and bioinformatics workshops for students and researchers at CBRC."
+    },
+    {
+      "id": "icb13-executive-committee",
+      "title": "Executive Committee Member",
+      "type": "Conference Organization",
+      "organization": "13th Iranian Conference on Bioinformatics (ICB13)",
+      "location": "Tehran, Iran",
+      "period": "Dec 2024 - Feb 2025",
+      "startDate": "2024-12-01",
+      "description": "Worked with researchers, students, and other committee members to plan and organize the conference."
+    },
+    {
+      "id": "student-association-president",
+      "title": "Student Association President",
+      "type": "Student Leadership",
+      "organization": "Iran University of Science and Technology",
+      "location": "Tehran, Iran",
+      "period": "Oct 2020 - Nov 2021",
+      "startDate": "2020-10-01",
+      "description": "Led the student association, organized academic events, and supported collaboration among students."
+    }
+  ],
+  "teachingExperience": [
+    {
+      "id": "deep-learning-medical-imaging-workshop",
+      "title": "Workshop Instructor: Deep Learning for Medical Image Analysis",
+      "type": "Workshop",
+      "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB13)",
+      "period": "Jun 2025",
+      "startDate": "2025-06-01",
+      "description": "Developed and taught a three-hour workshop on deep learning for medical image analysis.",
+      "links": [
+        {
+          "label": "Workshop Materials",
+          "href": "https://github.com/matin-ghasemi/dl4medimg-workshop"
+        }
+      ]
+    },
+    {
+      "id": "bioinformatics-teaching-assistant",
+      "title": "Teaching Assistant for Fundamentals of Bioinformatics",
+      "type": "Teaching",
+      "organization": "Amirkabir University of Technology",
+      "period": "Sep 2024 - Feb 2025",
+      "startDate": "2024-09-01",
+      "description": "Revised course materials and assignments and evaluated computational projects for more than 20 graduate students."
+    },
+    {
+      "id": "machine-learning-bioinformatics-workshop",
+      "title": "Workshop Instructor: Machine Learning for Bioinformatics",
+      "type": "Workshop",
+      "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB12)",
+      "period": "Feb 2024",
+      "startDate": "2024-02-01",
+      "description": "Taught a three-hour workshop on machine learning methods and their applications in bioinformatics.",
+      "links": [
+        {
+          "label": "Workshop Materials",
+          "href": "https://github.com/matin-ghasemi/ml4bioinformatics-workshop"
+        }
+      ]
+    },
+    {
+      "id": "python-instructor",
+      "title": "Python Programming Instructor",
+      "type": "Teaching",
+      "organization": "Student Scientific Association, Iran University of Science and Technology",
+      "period": "Jun 2022 - Aug 2022",
+      "startDate": "2022-06-01",
+      "description": "Developed and taught a 10-week introductory Python course for more than 25 undergraduate students, covering programming fundamentals and problem-solving.",
+      "links": [
+        {
+          "label": "Course Materials",
+          "href": "https://github.com/matin-ghasemi/intro-to-python"
+        }
+      ]
+    },
+    {
+      "id": "computer-science-teacher",
+      "title": "Computer Science Teacher",
+      "type": "Teaching",
+      "organization": "Allameh Helli High Schools (NODET)",
+      "period": "Oct 2020 - Jun 2025",
+      "startDate": "2020-10-01",
+      "description": "Taught programming and algorithmic problem-solving to gifted students across five NODET school campuses."
+    }
+  ],
+  "presentations": []
 }
