@@ -818,9 +818,10 @@ body {
 .skill-group__heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-1) var(--space-2);
 }
+.skill-group__heading svg { flex: none; color: var(--accent); }
 .skill-group__title {
   font-family: var(--type-sans);
   font-size: 1.0625rem;

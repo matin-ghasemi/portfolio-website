@@ -39,7 +39,7 @@ export default function ExperiencePage() {
     </div>
     <EntrySection title="Professional experience" entries={professional} timeline />
     {skills.length > 0 && <Section labelledBy="skills-title">
-      <SectionHeading id="skills-title" title="Technical skills" />
+      <SectionHeading id="skills-title" title="Technical Expertise" />
       <SkillGroups entries={skills} />
     </Section>}
     <EntrySection title="Certifications & professional development" entries={certificates} />
