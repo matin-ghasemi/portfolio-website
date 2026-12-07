@@ -57,14 +57,14 @@
   ],
   "experience": [
     {
-      "id": "roshan-product-owner",
-      "title": "Product Owner",
+      "id": "roshan-ai-engineer",
+      "title": "AI Engineer",
       "type": "Professional",
       "organization": "Roshan AI",
       "location": "Tehran, Iran",
       "period": "Feb 2023 - Dec 2023",
       "startDate": "2023-02-01",
-      "description": "Led a four-person team developing an AI agent prototype. Defined technical tasks based on product requirements and coordinated the team's work."
+      "description": "Worked on the development of an AI agent prototype as part of a four-person team. Translated product requirements into technical tasks and coordinated the development process."
     },
     {
       "id": "roshan-data-analyst",
