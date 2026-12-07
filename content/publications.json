@@ -1,25 +1,28 @@
 [
   {
-    "id": "example-journal",
-    "title": "Example: Representation learning for biological data",
-    "venue": "Example Journal of Computational Biology",
+    "id": "ms-lesion-segmentation",
+    "title": "Diagnosing Multiple Sclerosis from Magnetic Resonance Imaging Images: Highlights from the Second Isfahan Artificial Intelligence Event 2024",
+    "venue": "Journal of Medical Signals and Sensors",
     "authors": [
-      "Alex Example",
+      "Fariba Davanian",
+      "Iman Adibi",
+      "Mahnoosh Tajmirriahi",
+      "Mehdi Rejali",
+      "Mehdi Paykan Heyrati",
       "Matin Ghasemi",
-      "Jordan Example"
+      "Seyed Hassan Alavi",
+      "Kiarash Mokhtari Dizaji",
+      "Mohammad Heydari Rad",
+      "Zahra Ghorbanali",
+      "Morteza Hajiabadi",
+      "Ali Sedaghi",
+      "Elnaz Rezaee Khaniki",
+      "Hoorieh Sabzevari",
+      "Seyedeh-Parisa Zarei",
+      "Ali Bavafa",
+      "Mahdi Bazargani"
     ],
-    "year": 2025,
-    "href": "/documents/samples/paper.pdf"
-  },
-  {
-    "id": "example-conference",
-    "title": "Example: Evaluating biological feature representations",
-    "venue": "Example Conference on Computational Biology",
-    "authors": [
-      "Matin Ghasemi",
-      "Taylor Example"
-    ],
-    "year": 2024,
-    "href": "/documents/samples/conference-paper.pdf"
+    "year": 2026,
+    "href": "https://pubmed.ncbi.nlm.nih.gov/41608016/"
   }
 ]
