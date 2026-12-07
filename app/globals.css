@@ -588,7 +588,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: calc(var(--space-1) * 1.5);
-  min-block-size: 2.75rem;
+  min-block-size: 2rem;
   max-inline-size: 100%;
   color: var(--link);
   font-size: 0.8125rem;
