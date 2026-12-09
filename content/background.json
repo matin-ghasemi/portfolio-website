@@ -16,8 +16,7 @@
         "Protein and Nucleic Acid Sequence Analysis",
         "Mathematical Modeling of Biological Systems",
         "Systems Biology"
-      ],
-      "description": "Ranked first by GPA in the MSc Bioinformatics cohort and in the top 2% nationwide in Iran's MSc Computer Science Entrance Exam. Research at CBRC focused on spatial transcriptomics, multimodal learning, and medical image analysis."
+      ]
     },
     {
       "id": "bsc",
@@ -41,7 +40,6 @@
       "title": "Graduate Researcher",
       "organization": "Computational Biology Research Center (CBRC), Amirkabir University of Technology",
       "period": "2024 - Present",
-      "description": "Conducted research on spatial transcriptomics and multimodal deep learning under the supervision of Dr. Fatemeh Zare-Mirakabad. Collaborated with Dr. Zahra Ghorbanali on medical image analysis and took part in the lab's bioinformatics workshops and journal clubs.",
       "links": [],
       "relatedProjectIds": []
     },
