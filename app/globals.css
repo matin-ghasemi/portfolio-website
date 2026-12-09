@@ -275,8 +275,8 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "identity" "intro" "contact";
-  align-items: center;
-  gap: 0.75rem 1rem;
+  align-items: start;
+  gap: 0.5rem 1rem;
 }
 
 .home-hero--portrait {
@@ -399,7 +399,7 @@ body {
 }
 
 @media (min-width: 48rem) {
-  .home-hero { gap: 0.9rem 2rem; }
+  .home-hero { gap: 0.5rem 2rem; }
   .home-hero--portrait {
     grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
     grid-template-areas: "identity portrait" "intro portrait" "contact portrait";
