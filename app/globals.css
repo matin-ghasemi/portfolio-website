@@ -622,7 +622,7 @@ body {
   .project-list--grid.project-list--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
-  .project-list--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-list--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card--home .project-card__footer { flex-wrap: nowrap; }
 }
 
