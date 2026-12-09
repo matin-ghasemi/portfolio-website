@@ -298,7 +298,8 @@ body {
   line-height: 1.45;
 }
 .home-hero__intro { grid-area: intro; min-inline-size: 0; }
-.home-hero__contact { grid-area: contact; min-inline-size: 0; }
+.home-hero__contact { grid-area: contact; min-inline-size: 0; margin-block-start: calc(-1 * var(--space-2)); }
+.home-hero__contact .hero-profile-links { margin-block-start: 0; }
 .home-hero__portrait {
   grid-area: portrait;
   inline-size: 100%;
