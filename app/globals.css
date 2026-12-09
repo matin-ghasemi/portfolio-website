@@ -318,11 +318,11 @@ body {
   aspect-ratio: 1;
   box-sizing: border-box;
   border-radius: 50%;
-  border: clamp(2px, 0.25vw, 3px) solid color-mix(in srgb, var(--accent) 72%, var(--background));
+  border: clamp(4px, 0.5vw, 6px) solid color-mix(in srgb, var(--accent) 72%, var(--background));
 }
 .home-hero__portrait-fill {
   z-index: 0;
-  background: color-mix(in srgb, var(--accent-subtle) 55%, var(--background));
+  background: transparent;
 }
 .home-hero__portrait-ring {
   z-index: 2;
