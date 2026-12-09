@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteOrigin) return [];
-  const paths = ["/", "/academic/", "/projects/", "/experience/"];
+  const paths = ["/", "/projects/"];
   for (const project of content.projects) {
     if (project.article) paths.push(`/projects/${project.id}/`);
   }

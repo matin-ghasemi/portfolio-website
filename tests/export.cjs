@@ -8,7 +8,7 @@ const { loadContent } = require('../lib/read-content.cjs');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'out');
 const { projects } = loadContent(root);
-const pages = ['/', '/academic/', '/experience/', '/projects/'];
+const pages = ['/', '/projects/'];
 for (const project of projects) {
   if (project.article) pages.push('/projects/' + project.id + '/');
 }

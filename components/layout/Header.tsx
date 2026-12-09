@@ -6,9 +6,7 @@ import Navigation from "./Navigation";
 export default function Header() {
   const navigation: NavigationItem[] = [
     { label: "Home", href: "/", kind: "page" },
-    { label: "Academic", href: "/academic", kind: "page" },
     { label: "Projects", href: "/projects", kind: "page" },
-    { label: "Experience", href: "/experience", kind: "page" },
   ];
   if (content.profile.cvUrl) navigation.push({ label: "CV", href: content.profile.cvUrl, kind: "document" });
   return (
