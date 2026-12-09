@@ -276,6 +276,7 @@ body {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "identity" "intro" "contact";
   align-items: start;
+  align-content: start;
   gap: 0.5rem 1rem;
 }
 
