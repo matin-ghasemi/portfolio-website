@@ -4,14 +4,16 @@ const innerRadius = 474;
 const segmentGap = 2.4;
 
 const segmentLengths = [
-  11, 17, 8, 21, 14, 10, 24, 9, 15, 19, 7, 23,
-  12, 16, 8, 20, 13, 9, 22, 14, 18, 10, 16,
+  16, 25, 12, 30, 20, 14, 34, 13, 22, 27, 11, 32, 18, 24,
 ];
 
 const connections = [
   [18, 126, 67], [48, 214, 118], [76, 294, 154], [103, 351, 222],
   [137, 246, 281], [164, 32, 218], [191, 118, 302], [223, 188, 54],
   [249, 328, 121], [276, 74, 196], [302, 252, 358], [331, 154, 264],
+  [104, 198, 151], [122, 244, 211], [146, 268, 236], [168, 232, 198],
+  [184, 258, 221], [202, 276, 246], [218, 252, 232], [236, 266, 251],
+  [248, 196, 275], [264, 228, 258],
 ] as const;
 
 const segmentScale = (360 - segmentGap * segmentLengths.length) /
@@ -51,12 +53,15 @@ export default function CircosRing({ layer = "back" }: { layer?: "back" | "front
 
   return (
     <svg className={`home-hero__circos home-hero__circos--${layer}`} viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g className="home-hero__circos-segments" fill="none" stroke="var(--accent)" strokeWidth="22" strokeLinecap="butt" opacity="0.92">
+      <g className="home-hero__circos-segments" fill="none" strokeWidth="22" strokeLinecap="butt">
+        <circle cx={center} cy={center} r={outerRadius} stroke="var(--background)" opacity="1" />
+        <g stroke="var(--accent)" opacity="0.92">
         {segments}
+        </g>
       </g>
       <g className="home-hero__circos-connections" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" opacity="0.32">
         {connections
-          .filter((_, index) => layer === "back" || [1, 3, 5, 8, 10].includes(index))
+          .filter((_, index) => layer === "back" || [1, 3, 5, 8, 10, 14, 16, 18, 20, 21].includes(index))
           .map(([start, end, bend], index) => <path key={index} d={connectionPath(start, end, bend)} />)}
       </g>
     </svg>
