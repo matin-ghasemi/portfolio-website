@@ -23,7 +23,7 @@ export default function HistoryList({ entries, education = false, timeline = fal
       <article className="academic-record compact-entry">
         <header className={`academic-record__header dated-entry-header${education ? " academic-record__header--education" : ""}`}>
           <div className="academic-record__identity">
-            {entry.type && <p className="meta-text">{entry.type}</p>}
+            {entry.type && (!timeline || education) && <p className="meta-text">{entry.type}</p>}
             <h3 className="entry-title">{entry.title}</h3>
             {education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
