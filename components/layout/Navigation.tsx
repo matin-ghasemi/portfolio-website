@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
 
 import type { NavigationItem } from "@/lib/types";
 
@@ -69,7 +68,6 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
         })}
       </ul>
       </nav>
-      <ThemeToggle />
       <button ref={toggle} type="button" className="header-control inline-flex h-11 w-11 cursor-pointer items-center justify-center min-[56rem]:hidden"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen} aria-controls="primary-links"

@@ -1,6 +1,7 @@
 import { content } from "@/lib/content";
 import Container from "./Container";
 import ProfileLinks from "@/components/ui/ProfileLinks";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Footer() {
   return (
@@ -11,6 +12,7 @@ export default function Footer() {
           <a href="/" className="inline-flex min-h-11 items-center hover:underline">{content.profile.name}</a>
         </p>
         <ProfileLinks variant="footer" />
+        <ThemeToggle />
       </Container>
     </footer>
   );

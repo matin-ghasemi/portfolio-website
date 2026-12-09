@@ -68,20 +68,6 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-/* The native popover aligns with the theme button, including mobile. */
-.theme-options {
-  position: absolute;
-  inset: 3.75rem max(var(--layout-gutter), calc((100% - var(--layout-site-width)) / 2 + var(--layout-gutter))) auto auto;
-  margin: 0;
-  inline-size: min(10rem, calc(100% - 2 * var(--layout-gutter)));
-}
-
-@media (max-width: 55.999rem) {
-  .theme-options {
-    inset-inline-end: min(calc(var(--layout-gutter) + 3rem), max(var(--layout-gutter), calc(100% - var(--layout-gutter) - 10rem)));
-  }
-}
-
 /* Tailwind CSS theme */
 @theme inline {
   /* Colors */
@@ -911,7 +897,10 @@ body {
 .header-control:hover, .header-control[aria-expanded="true"] { background: var(--surface-muted); color: var(--foreground); }
 .site-nav-link[aria-current="page"] { color: var(--foreground); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .site-nav-links { list-style: none; }
-.theme-options { border-color: var(--control-border); }
+.theme-toggle { display: inline-flex; align-items: center; gap: 0.125rem; padding: 0.125rem; border: 1px solid var(--control-border); border-radius: 0.375rem; }
+.theme-toggle__button { display: inline-flex; align-items: center; gap: 0.375rem; min-block-size: 2.25rem; padding: 0.375rem 0.625rem; border-radius: 0.25rem; color: var(--muted); font-size: var(--type-small); cursor: pointer; }
+.theme-toggle__button:hover, .theme-toggle__button:focus-visible { color: var(--foreground); background: var(--surface-muted); }
+.theme-toggle__button[aria-pressed="true"] { color: var(--accent); background: var(--accent-subtle); }
 .footer-profile-links {
   display: flex;
   flex-wrap: wrap;
@@ -946,6 +935,6 @@ body {
 .skip-link:focus { z-index: 100; border: 1px solid var(--control-border); border-radius: 0.25rem; }
 @media (forced-colors: active) {
   :where(a, button, [tabindex]):focus-visible { outline-color: Highlight; }
-  .projects-filter__options button[aria-pressed="true"], .theme-options button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .projects-filter__options button[aria-pressed="true"], .theme-toggle__button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   .timeline-list > li::after { background: CanvasText; border-color: Canvas; }
 }
