@@ -3,6 +3,7 @@ import Image from "next/image";
 import ProfileLinks from "@/components/ui/ProfileLinks";
 import SideNote from "@/components/ui/SideNote";
 import Section from "@/components/layout/Section";
+import CircosRing from "./CircosRing";
 
 export default function Hero() {
   const { profile } = content;
@@ -20,7 +21,7 @@ export default function Hero() {
         {profile.avatar && (
           <div className="home-hero__portrait">
             <div className="home-hero__portrait-art">
-              <div className="home-hero__portrait-fill" aria-hidden="true" />
+              <CircosRing />
               <Image
                 src={profile.avatar}
                 alt={`Portrait of ${profile.name}`}
@@ -30,7 +31,6 @@ export default function Hero() {
                 sizes="(min-width: 64rem) 350px, (min-width: 48rem) 32vw, (min-width: 27rem) 224px, (min-width: 21.25rem) 52vw, 176px"
                 className="home-hero__portrait-image"
               />
-              <div className="home-hero__portrait-ring" aria-hidden="true" />
             </div>
           </div>
         )}
