@@ -488,6 +488,10 @@ body {
 .project-list > li { min-inline-size: 0; padding-block: var(--space-6); }
 .project-list > li + li { border-block-start: 1px solid var(--border); }
 .project-list > li:last-child { padding-block-end: 0; }
+.project-list--home > li { padding-block: var(--space-8); }
+.project-list--home > li:first-child { padding-block-start: var(--space-6); }
+.project-list--home > li + li { border-block-start: 1px solid var(--border); }
+.home-projects__all { margin-block-start: var(--space-6); text-align: end; }
 .project-card {
   display: grid;
   align-content: start;
@@ -581,6 +585,11 @@ body {
 }
 .project-card__contribution { font-size: var(--type-small); color: var(--muted); }
 .project-card__contribution strong { color: var(--foreground); font-weight: 600; }
+.project-card--home { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.project-card--home .project-cover { margin: 0; }
+.project-card--home .project-card__information { gap: var(--space-3); }
+.project-card--home .project-card__footer { align-self: start; justify-content: flex-start; }
+.project-card--home .project-card__footer > .compact-resource-links { margin-inline-start: 0; }
 /* Keep complete figures visible. No artificial image slot for text-only work. */
 .project-cover { min-inline-size: 0; margin: 0; display: grid; gap: var(--space-2); }
 .project-cover__media {
@@ -613,6 +622,8 @@ body {
   .project-list--grid.project-list--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
+  .project-card--home { grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 1.4fr) minmax(10rem, 0.8fr); column-gap: var(--space-6); }
+  .project-card--home .project-card__footer { display: grid; align-content: start; gap: var(--space-3); }
 }
 
 /* A visual card has a deliberate image-to-metadata gap, not an extra divider. */
