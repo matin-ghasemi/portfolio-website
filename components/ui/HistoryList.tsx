@@ -27,15 +27,15 @@ export default function HistoryList({ entries, education = false, timeline = fal
             <h3 className="entry-title">{entry.title}</h3>
             {education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{entry.organization && <UniversityIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
           </div>
-          {(period !== undefined || entry.gpa) && <div className="academic-record__facts dated-entry-header__date">
+          {period !== undefined && <div className="academic-record__facts dated-entry-header__date">
             {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
-            {entry.gpa && <p className="academic-record__gpa meta-text"><strong>GPA</strong> {entry.gpa}</p>}
           </div>}
           {!education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(timeline || professional) && entry.organization && <CompanyIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
         </header>
-        {education && (entry.thesisTitle || !!entry.coursework?.length) && <dl className="education-details">
+        {education && (entry.thesisTitle || !!entry.coursework?.length || entry.gpa) && <dl className="education-details">
           {entry.thesisTitle && <div><dt>Thesis</dt><dd>{thesis ? <a href={projectReferenceHref(thesis)} className="text-link">{entry.thesisTitle}</a> : entry.thesisTitle}</dd></div>}
           {!!entry.coursework?.length && <div><dt>Relevant coursework</dt><dd>{entry.coursework.join(" · ")}</dd></div>}
+          {entry.gpa && <div><dt>GPA</dt><dd>{entry.gpa}</dd></div>}
         </dl>}
         {entry.description && <p className="academic-record__description">{entry.description}</p>}
         {entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
