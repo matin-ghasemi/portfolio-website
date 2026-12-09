@@ -1,7 +1,6 @@
 import { content } from "@/lib/content";
 import Image from "next/image";
 import ProfileLinks from "@/components/ui/ProfileLinks";
-import SideNote from "@/components/ui/SideNote";
 import Section from "@/components/layout/Section";
 import CircosRing from "./CircosRing";
 
@@ -41,9 +40,6 @@ export default function Hero() {
         </div>
 
         <div id="contact" className="home-hero__contact">
-          <div id="contact-title">
-            <SideNote><p>{profile.contactText}</p></SideNote>
-          </div>
           <ProfileLinks variant="icons" />
         </div>
       </div>
