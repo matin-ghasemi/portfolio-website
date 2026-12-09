@@ -1,6 +1,6 @@
 const center = 500;
-const outerRadius = 410;
-const innerRadius = 344;
+const outerRadius = 486;
+const innerRadius = 474;
 const segmentGap = 2.4;
 
 const segmentLengths = [
@@ -39,7 +39,7 @@ function connectionPath(start: number, end: number, bend: number) {
   return `M ${from.x.toFixed(2)} ${from.y.toFixed(2)} Q ${control.x.toFixed(2)} ${control.y.toFixed(2)} ${to.x.toFixed(2)} ${to.y.toFixed(2)}`;
 }
 
-export default function CircosRing() {
+export default function CircosRing({ layer = "back" }: { layer?: "back" | "front" }) {
   const segments = segmentLengths.map((length, index) => {
     const start = segmentLengths
       .slice(0, index)
@@ -50,12 +50,14 @@ export default function CircosRing() {
   });
 
   return (
-    <svg className="home-hero__circos" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <svg className={`home-hero__circos home-hero__circos--${layer}`} viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g className="home-hero__circos-segments" fill="none" stroke="var(--accent)" strokeWidth="22" strokeLinecap="butt" opacity="0.92">
         {segments}
       </g>
       <g className="home-hero__circos-connections" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" opacity="0.32">
-        {connections.map(([start, end, bend], index) => <path key={index} d={connectionPath(start, end, bend)} />)}
+        {connections
+          .filter((_, index) => layer === "back" || [1, 3, 5, 8, 10].includes(index))
+          .map(([start, end, bend], index) => <path key={index} d={connectionPath(start, end, bend)} />)}
       </g>
     </svg>
   );
