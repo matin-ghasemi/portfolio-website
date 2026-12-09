@@ -6,30 +6,30 @@
   color-scheme: light;
 
   /* Backgrounds and surfaces */
-  --background: light-dark(#F8F7F4, #1C2023);
-  --surface: light-dark(#FFFFFF, #24292D);
-  --surface-muted: light-dark(#F0EFEB, #2C3338);
+  --background: light-dark(#F9F7F7, #101C2C);
+  --surface: light-dark(#DBE2EF, #112D4E);
+  --surface-muted: light-dark(#DBE2EF, #112D4E);
 
   /* Text colors */
-  --foreground: light-dark(#20252B, #E9E7E1);
-  --muted: light-dark(#465361, #B0BBC6);
+  --foreground: light-dark(#112D4E, #F9F7F7);
+  --muted: light-dark(#52647A, #B4C3D7);
 
   /* Brand colors */
-  --accent: light-dark(#254B56, #A3D2D1);
-  --accent-hover: light-dark(#173740, #C3E8E5);
-  --accent-subtle: light-dark(#E1EBE9, #2B4245);
+  --accent: light-dark(#3F72AF, #8BB5E5);
+  --accent-hover: light-dark(#112D4E, #B4C3D7);
+  --accent-subtle: light-dark(#DBE2EF, #112D4E);
 
   /* Content roles: neutral dark-mode headings and links, softly tinted category tags. */
-  --link: light-dark(#254B56, #C4CFD4);
-  --heading-link: light-dark(#254B56, #E9E7E1);
-  --work-kind: light-dark(#254B56, #B0BBC6);
-  --tag-background: light-dark(#E1EBE9, #2B4245);
-  --tag-foreground: light-dark(#254B56, #C1D4D3);
+  --link: light-dark(#3F72AF, #8BB5E5);
+  --heading-link: light-dark(#112D4E, #F9F7F7);
+  --work-kind: light-dark(#3F72AF, #B4C3D7);
+  --tag-background: light-dark(#DBE2EF, #112D4E);
+  --tag-foreground: light-dark(#112D4E, #F9F7F7);
 
   /* Borders */
-  --border: light-dark(#E1E3E0, #404A50);
+  --border: light-dark(#D0D9E5, #2A3D55);
   /* Interactive outlines need more contrast than quiet content dividers. */
-  --control-border: light-dark(#75838A, #77868D);
+  --control-border: light-dark(#3F72AF, #8BB5E5);
 
   /* Typography: rem-based limits preserve zoom and user font preferences. */
   --type-sans: DengXian, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
