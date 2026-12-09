@@ -488,8 +488,8 @@ body {
 .project-list > li { min-inline-size: 0; padding-block: var(--space-6); }
 .project-list > li + li { border-block-start: 1px solid var(--border); }
 .project-list > li:last-child { padding-block-end: 0; }
-.project-list--home { border-block-start: 0; gap: var(--space-8) var(--space-6); }
-.project-list--home > li { padding-block: 0; }
+.project-list--home { display: block; border-block-start: 0; }
+.project-list--home > li { display: inline-block; inline-size: 100%; padding-block: 0; margin-block-end: var(--space-6); vertical-align: top; break-inside: avoid; }
 .project-list--home > li + li { border-block-start: 0; }
 .home-projects__all { margin-block-start: var(--space-6); text-align: end; }
 .project-card {
@@ -585,11 +585,12 @@ body {
 }
 .project-card__contribution { font-size: var(--type-small); color: var(--muted); }
 .project-card__contribution strong { color: var(--foreground); font-weight: 600; }
-.project-card--home { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.project-card--home { align-items: start; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface); }
 .project-card--home .project-cover { margin: 0; }
 .project-card--home .project-card__information { gap: var(--space-3); }
 .project-card--home .project-card__footer { align-self: start; justify-content: flex-start; }
 .project-card--home .project-card__footer > .compact-resource-links { margin-inline-start: 0; }
+.project-card--home .project-cover__media { aspect-ratio: 16 / 9; }
 /* Keep complete figures visible. No artificial image slot for text-only work. */
 .project-cover { min-inline-size: 0; margin: 0; display: grid; gap: var(--space-2); }
 .project-cover__media {
@@ -622,7 +623,7 @@ body {
   .project-list--grid.project-list--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
-  .project-list--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-list--home { column-count: 2; column-gap: var(--space-6); }
   .project-card--home .project-card__footer { flex-wrap: nowrap; }
 }
 
