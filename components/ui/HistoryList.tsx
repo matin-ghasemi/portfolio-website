@@ -33,9 +33,9 @@ export default function HistoryList({ entries, education = false, timeline = fal
           {!education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(timeline || professional) && entry.organization && <CompanyIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
         </header>
         {education && (entry.thesisTitle || !!entry.coursework?.length || entry.gpa) && <dl className="education-details">
+          {entry.gpa && <div><dt>GPA</dt><dd>{entry.gpa}</dd></div>}
           {entry.thesisTitle && <div><dt>Thesis</dt><dd>{thesis ? <a href={projectReferenceHref(thesis)} className="text-link">{entry.thesisTitle}</a> : entry.thesisTitle}</dd></div>}
           {!!entry.coursework?.length && <div><dt>Relevant coursework</dt><dd>{entry.coursework.join(" · ")}</dd></div>}
-          {entry.gpa && <div><dt>GPA</dt><dd>{entry.gpa}</dd></div>}
         </dl>}
         {entry.description && <p className="academic-record__description">{entry.description}</p>}
         {entry.note && <p className="academic-record__note"><strong>Note:</strong> {entry.note}</p>}
