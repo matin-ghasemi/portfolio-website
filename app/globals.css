@@ -585,7 +585,7 @@ body {
 }
 .project-card__contribution { font-size: var(--type-small); color: var(--muted); }
 .project-card__contribution strong { color: var(--foreground); font-weight: 600; }
-.project-card--home { align-items: start; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface); }
+.project-card--home { align-items: start; gap: var(--space-3); margin: var(--space-2); padding: var(--space-2); border: 0; background: transparent; }
 .project-card--home .project-cover { margin: 0; }
 .project-card--home .project-card__information { gap: var(--space-3); }
 .project-card--home .project-card__footer { align-self: start; justify-content: flex-start; }
