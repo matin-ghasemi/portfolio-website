@@ -1,6 +1,5 @@
 import { content } from "@/lib/content";
 import Section from "@/components/layout/Section";
-import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectCollection from "@/components/ui/ProjectCollection";
 
 export default function HomeSelectedProjects() {
@@ -10,12 +9,15 @@ export default function HomeSelectedProjects() {
   return (
     <Section labelledBy="selected-work">
       <div className="home-section-heading">
-        <SectionHeading id="selected-work" title="Selected projects" description={content.pages.projects.description} />
+        <div className="section-heading">
+          <h2 id="selected-work" className="section-title">Selected projects</h2>
+          <p className="text-muted">
+            {content.pages.projects.description}{" "}
+            <a href="/projects" className="text-link">See all projects</a>
+          </p>
+        </div>
       </div>
       <ProjectCollection entries={selected} layout="home" />
-      <div className="home-projects__all">
-        <a href="/projects" className="text-link">All projects</a>
-      </div>
     </Section>
   );
 }

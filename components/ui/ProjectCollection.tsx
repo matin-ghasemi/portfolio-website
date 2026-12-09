@@ -11,5 +11,5 @@ export default function ProjectCollection({ entries, layout = "grid", filter = f
     tags: entry.tags ?? [],
     card: <WorkCard entry={entry} horizontal={layout === "horizontal"} home={layout === "home"} />,
   }));
-  return filter ? <ProjectFilter cards={cards} layout={layout === "home" ? "grid" : layout} /> : <ProjectList cards={cards} layout={layout} />;
+  return filter ? <ProjectFilter cards={cards} layout={layout} /> : <ProjectList cards={cards} layout={layout} />;
 }

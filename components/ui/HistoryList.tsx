@@ -30,7 +30,7 @@ export default function HistoryList({ entries, education = false, timeline = fal
           {period !== undefined && <div className="academic-record__facts dated-entry-header__date">
             {period !== undefined && <p className="academic-record__date meta-text tabular-nums">{period}</p>}
           </div>}
-          {!education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{(timeline || professional) && entry.organization && <CompanyIcon />}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
+          {!education && (entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{entry.organization && (entry.isEducation ? <UniversityIcon /> : (timeline || professional) && <CompanyIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
         </header>
         {education && (entry.thesisTitle || !!entry.coursework?.length || entry.gpa) && <dl className="education-details">
           {entry.gpa && <div><dt>GPA</dt><dd>{entry.gpa}</dd></div>}

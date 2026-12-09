@@ -1,7 +1,5 @@
 import type { Publication } from "@/lib/types";
 import EntryList from "./EntryList";
-import { Stack } from "./EntryMeta";
-import { ResourceLinks } from "./ResourceLinks";
 
 const normalizeName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
 
@@ -13,32 +11,20 @@ function displayAuthors(authors: string[], ownName: string) {
 }
 
 export default function PublicationList({ publications, ownName }: { publications: Publication[]; ownName: string }) {
-  const groups = publications.reduce<Map<number, Publication[]>>((result, publication) => {
-    const group = result.get(publication.year) ?? [];
-    group.push(publication);
-    result.set(publication.year, group);
-    return result;
-  }, new Map());
-
   return <div className="publication-year-groups">
-    {[...groups.entries()].map(([year, entries]) => <section key={year} className="publication-year-group" aria-labelledby={`publications-${year}`}>
-      <h3 id={`publications-${year}`} className="publication-year-heading meta-text tabular-nums">{year}</h3>
-      <EntryList>
-        {entries.map(({ id, type, status, title, venue, authors, year, href, links }) => {
+    <EntryList>
+      {publications.map(({ id, title, venue, authors, year, href }) => {
           const displayed = displayAuthors(authors, ownName);
           return <li key={id}>
             <article id={`publication-${id}`} className="academic-publication compact-entry scroll-mt-6">
               <header className="academic-publication__header">
-                <Stack tags={[type, status].filter((tag): tag is string => Boolean(tag))} className="academic-publication__tags" />
-                <h3 className="entry-title"><a href={href} className="academic-publication__title no-underline hover:underline focus-visible:underline">{title}</a></h3>
+                <span className="academic-publication__date meta-text tabular-nums">{year}</span>
+                <h3 className="academic-publication__title"><a href={href}>{title}</a><span className="academic-publication__venue"><em>, {venue}</em></span></h3>
+                <p className="academic-publication__citation">{displayed.authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)}{displayed.truncated && <span> et al.</span>}</p>
               </header>
-              <p className="academic-publication__citation">{displayed.authors.map((author, index) => <span key={index}>{index > 0 && ", "}{normalizeName(author) === normalizeName(ownName) ? <strong className="font-semibold">{author}</strong> : author}</span>)}{displayed.truncated && <span> et al.</span>}</p>
-              <p className="academic-publication__venue"><em>{venue}, {year}</em></p>
-              <ResourceLinks links={links} label="Publication links" />
             </article>
           </li>;
-        })}
-      </EntryList>
-    </section>)}
+      })}
+    </EntryList>
   </div>;
 }

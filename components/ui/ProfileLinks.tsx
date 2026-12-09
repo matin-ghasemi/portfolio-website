@@ -39,9 +39,9 @@ export default function ProfileLinks({ variant }: { variant: "icons" | "footer" 
     <ul aria-label="Contact and profiles" className={variant === "footer" ? "footer-profile-links" : "hero-profile-links"}>
       {links.map(({ label, href, download }) => (
         <li key={label}>
-          <a href={href} download={download || undefined}>
+          <a href={href} aria-label={label} download={download || undefined}>
             <ProfileIcon label={label} />
-            <span>{label}</span>
+            <span>{label === "Google Scholar" ? "Scholar" : label}</span>
             {download && <span className="sr-only"> — download</span>}
           </a>
         </li>
