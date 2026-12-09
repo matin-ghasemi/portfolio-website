@@ -37,7 +37,7 @@ export interface Profile {
   contactText: string;
   name: string; title: string;
   description: string; introduction: string; avatar?: string; cvUrl?: string; email: string;
-  social: { github?: string; linkedin?: string; googleScholar?: string; orcid?: string };
+  social: { github?: string; linkedin?: string; googleScholar?: string };
 }
 export interface Content {
   profile: Profile;

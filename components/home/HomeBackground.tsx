@@ -22,7 +22,6 @@ export default function HomeBackground() {
   const professionalCertificates = background.certifications.filter(entry => entry.scope !== "academic");
   const academicProfiles = [
     ...(profile.social.googleScholar ? [{ label: "Google Scholar", href: profile.social.googleScholar }] : []),
-    ...(profile.social.orcid ? [{ label: "ORCID", href: profile.social.orcid }] : []),
   ];
 
   return <>

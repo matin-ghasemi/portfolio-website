@@ -9,7 +9,6 @@ function ResourceIcon({ label, href }: ResourceLink) {
   if (name === "linkedin") return <LinkedInIcon />;
   const code = /^(repository|code|github|source code)\b/.test(name) || /^https?:\/\/(www\.)?github\.com\//i.test(href);
   if (name === "google scholar") return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className="shrink-0 text-muted"><path d="M12 1 1 9l11 8 11-8L12 1Z"/><circle cx="12" cy="16.5" r="6.4" fill="var(--background)"/><circle cx="12" cy="16.5" r="5.1"/></svg>;
-  if (name === "orcid") return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="shrink-0 text-muted"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="var(--background)"><circle cx="7.3" cy="6.2" r="1.25"/><path d="M6.3 8.6h2v9.1h-2zM10.3 8.6h3.8c3.3 0 5.2 1.8 5.2 4.55s-1.9 4.55-5.2 4.55h-3.8zm2 1.8v5.5h1.7c2.1 0 3.2-1 3.2-2.75S16.1 10.4 14 10.4z"/></g></svg>;
   const slides = /\b(?:slides|presentation|powerpoint)\b|\.pptx?(?:$|[?#])/i.test(label + " " + href);
   const paper = /^(paper|publication|doi|article|pdf|preprint|thesis|download cv|certificate)\b/.test(name) || /\.pdf(?:$|[?#])/i.test(href);
   return (

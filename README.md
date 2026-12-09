@@ -78,7 +78,7 @@ Set the build environment variable `SITE_URL` to your real HTTP(S) origin when r
 
 ## Before publishing
 
-- [ ] Verify the profile, biography, portrait, contact email, GitHub, LinkedIn, Scholar and ORCID URLs. Confirm the favicon is the intended public identity.
+- [ ] Verify the profile, biography, portrait, contact email, GitHub, LinkedIn and Scholar URLs. Confirm the favicon is the intended public identity.
 - [ ] Review every background and skills record. The MSc and AI Engineer entries contain sample institutions, employment details, dates and descriptions alongside the role titles. Replace or remove sample GPA, coursework, thesis, notes, activities, teaching, awards and certifications.
 - [ ] Replace or remove the four `example-*.json` projects, both example Markdown articles, and the two example publication citations. Check authors, venues, contributions and resource links, including `example.org`.
 - [ ] Replace the four `public/images/sample-*.svg` figures, `public/cv.pdf` and the eight PDF/PPTX files in `public/documents/samples/`, or remove both their links and their files. Review document contents, metadata and permissions before release.

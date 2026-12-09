@@ -12,6 +12,9 @@ function ProfileIcon({ label }: { label: string }) {
   if (label === "LinkedIn") {
     return <LinkedInIcon />;
   }
+  if (label === "Google Scholar") {
+    return <svg {...common} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 9l10 7 10-7-10-7Z" /><path d="M6 12.5V16c0 2.8 2.7 5 6 5s6-2.2 6-5v-3.5l-6 4.2-6-4.2Z" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
+  }
   return (
     <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       {label === "Email" ? <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></> :
@@ -27,6 +30,7 @@ export default function ProfileLinks({ variant }: { variant: "icons" | "footer" 
     { label: "Email", href: `mailto:${profile.email}` },
     { label: "GitHub", href: profile.social.github },
     { label: "LinkedIn", href: profile.social.linkedin },
+    { label: "Google Scholar", href: profile.social.googleScholar },
     { label: "CV", href: profile.cvUrl, download: profile.cvUrl?.startsWith("/") },
   ];
   const links = candidates.flatMap(link => link.href ? [{ ...link, href: link.href }] : []);
