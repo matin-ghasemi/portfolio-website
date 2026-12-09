@@ -489,7 +489,7 @@ body {
 .project-list > li + li { border-block-start: 1px solid var(--border); }
 .project-list > li:last-child { padding-block-end: 0; }
 .project-list--home { display: block; border-block-start: 0; }
-.project-list--home > li { display: inline-block; inline-size: 100%; padding-block: 0; margin-block-end: var(--space-6); vertical-align: top; break-inside: avoid; }
+.project-list--home > li { display: inline-block; inline-size: 100%; padding-block: 0; margin-block-end: var(--space-4); vertical-align: top; break-inside: avoid; }
 .project-list--home > li + li { border-block-start: 0; }
 .home-projects__all { margin-block-start: var(--space-6); text-align: end; }
 .project-card {
@@ -585,7 +585,7 @@ body {
 }
 .project-card__contribution { font-size: var(--type-small); color: var(--muted); }
 .project-card__contribution strong { color: var(--foreground); font-weight: 600; }
-.project-card--home { align-items: start; gap: var(--space-3); margin: var(--space-2); padding: var(--space-2); border: 0; background: transparent; }
+.project-card--home { align-items: start; gap: var(--space-3); margin: var(--space-1); padding: var(--space-2); border: 0; background: transparent; }
 .project-card--home .project-cover { margin: 0; }
 .project-card--home .project-card__information { gap: var(--space-3); }
 .project-card--home .project-card__footer { align-self: start; justify-content: flex-start; }
