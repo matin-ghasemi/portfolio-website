@@ -3,12 +3,16 @@ import LinkedInIcon from "./LinkedInIcon";
 import type { ResourceLink } from "@/lib/types";
 
 /** Resource icons are decorative; the original descriptive link label remains visible. */
+export function GoogleScholarIcon() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className="shrink-0 text-muted"><path d="M12 1 1 9l11 8 11-8L12 1Z"/><circle cx="12" cy="16.5" r="6.4" fill="var(--background)"/><circle cx="12" cy="16.5" r="5.1"/></svg>;
+}
+
 function ResourceIcon({ label, href }: ResourceLink) {
   const name = label.toLowerCase();
   if (name === "github") return <GitHubIcon />;
   if (name === "linkedin") return <LinkedInIcon />;
   const code = /^(repository|code|github|source code)\b/.test(name) || /^https?:\/\/(www\.)?github\.com\//i.test(href);
-  if (name === "google scholar") return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className="shrink-0 text-muted"><path d="M12 1 1 9l11 8 11-8L12 1Z"/><circle cx="12" cy="16.5" r="6.4" fill="var(--background)"/><circle cx="12" cy="16.5" r="5.1"/></svg>;
+  if (name === "google scholar") return <GoogleScholarIcon />;
   const slides = /\b(?:slides|presentation|powerpoint)\b|\.pptx?(?:$|[?#])/i.test(label + " " + href);
   const paper = /^(paper|publication|doi|article|pdf|preprint|thesis|download cv|certificate)\b/.test(name) || /\.pdf(?:$|[?#])/i.test(href);
   return (

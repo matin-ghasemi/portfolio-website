@@ -1,6 +1,7 @@
 import { content } from "@/lib/content";
 import GitHubIcon from "./GitHubIcon";
 import LinkedInIcon from "./LinkedInIcon";
+import { GoogleScholarIcon } from "./ResourceLinks";
 
 // Brand marks are inline SVGs rather than imports from an icon library.
 // This also keeps the hero free of extra client-side dependencies.
@@ -13,7 +14,7 @@ function ProfileIcon({ label }: { label: string }) {
     return <LinkedInIcon />;
   }
   if (label === "Google Scholar") {
-    return <svg {...common} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 9l10 7 10-7-10-7Z" /><path d="M6 12.5V16c0 2.8 2.7 5 6 5s6-2.2 6-5v-3.5l-6 4.2-6-4.2Z" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
+    return <GoogleScholarIcon />;
   }
   return (
     <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
