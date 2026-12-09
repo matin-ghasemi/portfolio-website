@@ -34,12 +34,12 @@
   /* Typography: rem-based limits preserve zoom and user font preferences. */
   --type-sans: DengXian, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --type-serif: DengXian, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --type-page-title: clamp(2.25rem, 1.75rem + 2vw, 3rem);
-  --type-section-title: clamp(1.625rem, 1.375rem + 1vw, 2rem);
-  --type-entry-title: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
-  --type-body: 1rem;
-  --type-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
-  --type-small: 0.875rem;
+  --type-page-title: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --type-section-title: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --type-entry-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --type-body: 0.9375rem;
+  --type-lead: clamp(1rem, 0.9375rem + 0.25vw, 1.0625rem);
+  --type-small: 0.8125rem;
   --leading-body: 1.65;
   --leading-heading: 1.2;
 
@@ -285,7 +285,7 @@ body {
 
 .home-hero__identity { grid-area: identity; min-inline-size: 0; }
 .home-hero__name {
-  font-size: clamp(2rem, 1.45rem + 2.5vw, 3.75rem);
+  font-size: clamp(1.875rem, 1.35rem + 2.25vw, 3.5rem);
   line-height: 1.05;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -403,7 +403,7 @@ body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
     grid-template-areas: "identity portrait" "intro portrait" "contact portrait";
   }
-  .home-hero__name { font-size: clamp(2.75rem, 1.8rem + 2.5vw, 3.75rem); }
+  .home-hero__name { font-size: clamp(2.5rem, 1.7rem + 2.25vw, 3.5rem); }
 }
 @media (min-width: 64rem) {
   .home-hero--portrait {
