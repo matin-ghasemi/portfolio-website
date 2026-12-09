@@ -10,7 +10,7 @@ export default function HomeSelectedProjects() {
   return (
     <Section labelledBy="selected-work">
       <div className="home-section-heading">
-        <SectionHeading id="selected-work" title="Selected projects" />
+        <SectionHeading id="selected-work" title="Selected projects" description={content.pages.projects.description} />
       </div>
       <ProjectCollection entries={selected} layout="home" />
       <div className="home-projects__all">
