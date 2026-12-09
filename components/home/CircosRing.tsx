@@ -55,7 +55,7 @@ export default function CircosRing({ layer = "back" }: { layer?: "back" | "front
     <svg className={`home-hero__circos home-hero__circos--${layer}`} viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g className="home-hero__circos-segments" fill="none" strokeWidth="22" strokeLinecap="butt">
         <circle cx={center} cy={center} r={outerRadius} stroke="var(--background)" opacity="1" />
-        <g stroke="var(--accent)" opacity="0.92">
+        <g stroke="var(--foreground)" opacity="0.92">
         {segments}
         </g>
       </g>
