@@ -173,7 +173,7 @@ body {
   gap: var(--layout-content-space);
 }
 .layout-section{
-  scroll-margin-block-start: var(--space-8);
+  scroll-margin-block-start: calc(4rem + var(--space-4));
 }
 
 /* Parent owns spacing; no accumulated child top margins. */
