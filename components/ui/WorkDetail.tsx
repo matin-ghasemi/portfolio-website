@@ -1,9 +1,9 @@
 import PageLayout from "@/components/layout/PageLayout";
-import { EntryMeta, Stack, workKind } from "./EntryMeta";
+import { Stack } from "./EntryMeta";
 import { ResourceLinks } from "./ResourceLinks";
 import ArticleBody from "./ArticleBody";
 import type { WorkRecord } from "@/lib/types";
-import { displayPeriod, projectResources } from "@/lib/content";
+import { projectResources } from "@/lib/content";
 
 export default function WorkDetail({ entry }: { entry: WorkRecord }) {
   const blocks = entry.article ?? [];
@@ -21,7 +21,6 @@ export default function WorkDetail({ entry }: { entry: WorkRecord }) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
             All projects
           </a>
-          <EntryMeta tags={entry.tags} kind={workKind(entry)} period={displayPeriod(entry)} />
           <h1 className="page-title work-detail__title">{entry.title}</h1>
           <p className="lead-text">{entry.summary}</p>
           {entry.contribution && <p className="work-detail__contribution"><strong>My contribution:</strong> {entry.contribution}</p>}
