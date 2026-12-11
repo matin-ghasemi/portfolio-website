@@ -26,7 +26,16 @@ export default function ThemeToggle() {
   const Icon = effectiveTheme === "dark" ? MoonStar : SunMedium;
 
   return <button type="button" aria-label={`Switch to ${nextTheme} theme`} title={`Switch to ${nextTheme} theme`}
-    onClick={() => setTheme(nextTheme)} className="header-control inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted hover:bg-surface-muted hover:text-accent">
+    onClick={(event) => {
+      const root = document.documentElement;
+      root.style.setProperty("--theme-origin-x", `${event.clientX}px`);
+      root.style.setProperty("--theme-origin-y", `${event.clientY}px`);
+      const startViewTransition = (document as Document & {
+        startViewTransition?: (update: () => void) => unknown;
+      }).startViewTransition;
+      if (startViewTransition) startViewTransition.call(document, () => setTheme(nextTheme));
+      else setTheme(nextTheme);
+    }} className="header-control inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted hover:bg-surface-muted hover:text-accent">
     <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
   </button>;
 }
