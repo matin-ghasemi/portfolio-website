@@ -969,9 +969,12 @@ body {
 .timeline-list .dated-entry-header__date {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: var(--timeline-marker-top);
+  inset-block-start: calc(var(--timeline-marker-top) - 0.375rem);
   inline-size: var(--timeline-date-width);
   text-align: end;
+}
+.timeline-list > li:has(.academic-record__identity > .meta-text) .dated-entry-header__date {
+  inset-block-start: var(--timeline-marker-top);
 }
 .timeline-list .academic-record__description { margin-inline-start: var(--space-6); }
 .academic-timeline .academic-record { padding-block: 0; }
