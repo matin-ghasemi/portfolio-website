@@ -474,7 +474,7 @@ body {
   font-weight: 500;
 }
 .home-content-flow {
-  --research-art: url("/images/protein-p53.png");
+  --research-art: url("/images/protein-p53.webp");
   --protein-x: 0vw;
   --protein-rotation: 0deg;
   --protein-opacity: 0;
