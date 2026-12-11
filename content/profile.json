@@ -1,9 +1,7 @@
 {
   "name": "Matin Ghasemi",
-  "contactText": "I'm currently looking for PhD opportunities starting in 2027. If our research interests overlap or you'd like to discuss a potential collaboration, I'd love to hear from you.",
-  "title": "AI & Bioinformatics Researcher",
   "description": "Exploring the intersection of artificial intelligence and computational biology.",
-  "introduction": "I'm a researcher working at the intersection of machine learning and biology, with a master's degree in I'm a researcher working at the intersection of machine learning and biology, at the intersection of machine learning and biology, with a master's degree in I'm a researcher working at the intersecti",
+  "introduction": "I'm a researcher working at the intersection of machine learning and biology. My research focuses on developing computational approaches to understand complex biological systems, with particular interests in deep learning, spatial transcriptomics, multimodal learning, and computational pathology. I'm passionate about leveraging AI to address meaningful challenges in biology and healthcare.",
   "avatar": "/images/profile-portrait.webp",
   "email": "itsmatinghasemi@gmail.com",
   "social": {
@@ -11,5 +9,5 @@
     "linkedin": "https://www.linkedin.com/in/itsmatinghasemi",
     "googleScholar": "https://scholar.google.com/citations?user=0u88CnIAAAAJ&hl=en"
   },
-  "cvUrl": "/cv.pdf"
+  "cvUrl": "/cv_matinghasemi.pdf"
 }

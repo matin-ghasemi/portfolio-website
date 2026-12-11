@@ -1,14 +1,6 @@
 {
-  "academic": {
-    "title": "Academic",
-    "description": "An overview of my academic background, research interests, publications, teaching experience, and academic activities."
-  },
   "projects": {
     "title": "Projects",
     "description": "A collection of research and software projects, including their objectives, methods, and results."
-  },
-  "experience": {
-    "title": "Experience",
-    "description": "An overview of my professional background, industry experience, and technical skills."
   }
 }

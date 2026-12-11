@@ -13,7 +13,7 @@ function EntrySection({ title, entries, timeline = false }: { title: string; ent
   </Section>;
 }
 
-function OtherActivitySection({ entries }: { entries: typeof content.background.otherAcademicActivities }) {
+function OtherActivitySection({ entries }: { entries: typeof content.background.otherActivities }) {
   if (!entries.length) return null;
   return <Section labelledBy="other-activity-title">
     <SectionHeading
@@ -54,17 +54,10 @@ export function HomePublications() {
 
 export function HomeRemainingBackground() {
   const { background } = content;
-  const professionalAwards = background.awards.filter(entry => entry.scope !== "academic");
-  const academicCertificates = background.certifications.filter(entry => entry.scope === "academic");
-  const professionalCertificates = background.certifications.filter(entry => entry.scope !== "academic");
 
   return <>
     <EntrySection title="Teaching experience" entries={background.teachingExperience} timeline />
-    <EntrySection title="Presentations" entries={background.presentations} />
-    <EntrySection title="Academic certifications" entries={academicCertificates} />
-    <EntrySection title="Certifications & professional development" entries={professionalCertificates} />
-    <EntrySection title="Professional awards" entries={professionalAwards} />
-    <OtherActivitySection entries={background.otherAcademicActivities} />
+    <OtherActivitySection entries={background.otherActivities} />
   </>;
 }
 

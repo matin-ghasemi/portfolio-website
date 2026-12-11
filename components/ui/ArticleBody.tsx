@@ -1,7 +1,7 @@
 import type { ArticleBlock, InlineToken } from "@/lib/types";
 import { Fragment } from "react";
 
-function Inline({ tokens }: { tokens: InlineToken[] }) {
+export function Inline({ tokens }: { tokens: InlineToken[] }) {
   return <>{tokens.map((token, i) => {
     switch (token.kind) {
       case "bold": return <strong key={i}>{token.text}</strong>;

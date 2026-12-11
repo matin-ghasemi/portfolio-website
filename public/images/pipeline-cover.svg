@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#f0efeb"/>
+  <g font-family="system-ui,sans-serif" fill="#20252b">
+    <text x="40" y="52" font-size="19" fill="#254b56">Illustrative workflow · Draft example</text>
+    <text x="40" y="92" font-size="29" font-weight="600">Biological data processing</text>
+  </g>
+  <g fill="#fff" stroke="#254b56" stroke-width="2">
+    <rect x="40" y="146" width="332" height="120" rx="8"/>
+    <rect x="428" y="146" width="332" height="120" rx="8"/>
+    <rect x="428" y="322" width="332" height="120" rx="8"/>
+    <rect x="40" y="322" width="332" height="120" rx="8"/>
+  </g>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#20252b">
+    <g font-size="24" font-weight="600"><text x="206" y="196">01 · Ingestion</text><text x="594" y="196">02 · Validation</text><text x="594" y="372">03 · Preprocessing</text><text x="206" y="372">04 · Export</text></g>
+    <g font-size="18" fill="#5f6f83"><text x="206" y="230">Structured datasets</text><text x="594" y="230">Identifiers &amp; missing values</text><text x="594" y="406">Standardized features</text><text x="206" y="406">Analysis-ready files</text></g>
+  </g>
+  <g fill="none" stroke="#254b56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M382 206 H418 M409 198 L418 206 L409 214 M594 276 V312 M586 303 L594 312 L602 303 M418 382 H382 M391 374 L382 382 L391 390"/></g>
+</svg>

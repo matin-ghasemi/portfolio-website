@@ -473,55 +473,8 @@ body {
   font-size: var(--type-small);
   font-weight: 500;
 }
-/* Keep the short mobile action beside the interests heading. */
-.home-section-heading--interests { column-gap: var(--space-2); }
-.home-section-heading--interests .section-heading { min-inline-size: 0; }
-.home-section-heading--interests .home-section-link { flex: none; margin-inline-start: auto; }
-.interest-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  margin: 0;
-}
-.interest-item {
-  min-inline-size: 0;
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-}
-.interest-item::before {
-  content: "";
-  inline-size: 2rem;
-  block-size: 2px;
-  background: color-mix(in srgb, var(--accent) 75%, var(--background));
-  margin-block-end: 0;
-}
-.interest-item dt {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.interest-item__title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.interest-item__title svg {
-  flex: none;
-  color: var(--accent);
-}
-.interest-item dd {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  display: grid;
-  gap: var(--space-2);
-  overflow-wrap: anywhere;
-}
-.research-interests-section { position: relative; z-index: 1; }
 .home-content-flow {
-  --research-art: url("/images/dark-theme.png");
+  --research-art: url("/images/protein-p53.png");
   --protein-x: 0vw;
   --protein-rotation: 0deg;
   --protein-opacity: 0;
@@ -698,7 +651,6 @@ body {
   object-fit: contain;
 }
 @media (min-width: 48rem) {
-  .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
   .project-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); border-block-start: 0; }
   .project-list--grid > li { padding-block: 0; }
   .project-list--grid > li + li { border-block-start: 0; }
@@ -752,7 +704,6 @@ body {
   overflow-wrap: anywhere;
 }
 .academic-record__organization { grid-column: 1 / -1; max-inline-size: none; color: var(--muted); }
-.academic-record__header--education .academic-record__organization { grid-column: auto; }
 
 .academic-publication__title { grid-column: 2; color: var(--heading-link); font-size: var(--type-body); font-weight: 600; line-height: var(--leading-body); text-wrap: wrap; }
 .academic-publication__title a { color: inherit; text-decoration: none; }
@@ -795,12 +746,6 @@ body {
 .academic-organization-line svg { flex: none; align-self: flex-start; margin-block-start: 0.2em; }
 .academic-organization-line span { min-inline-size: 0; overflow-wrap: anywhere; }
 .academic-record__facts { display: grid; gap: var(--space-1); justify-items: end; text-align: end; min-inline-size: 0; }
-.academic-record__gpa strong, .academic-record__note strong { color: var(--foreground); font-weight: 600; }
-.education-details { display: grid; gap: var(--space-1); font-size: 0.9375rem; line-height: 1.5; }
-.education-details > div { display: grid; gap: var(--space-1) var(--space-3); }
-.education-details dt { font-weight: 600; font-size: var(--type-small); color: var(--muted); }
-.education-details dd { min-inline-size: 0; overflow-wrap: anywhere; }
-.academic-record__note { font-size: var(--type-small); color: var(--muted); overflow-wrap: anywhere; }
 .academic-publication { gap: var(--space-1); padding-block: var(--space-2); }
 .academic-record > p, .academic-publication > p { max-inline-size: none; }
 .publication-year-groups,
@@ -818,7 +763,6 @@ body {
 .academic-citation__venue { color: var(--muted); }
 .academic-citation__type { font-size: var(--type-small); }
 @media (min-width: 40rem) {
-  .education-details > div { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; }
 }
 
 
@@ -896,7 +840,6 @@ body {
 }
 .timeline-list .academic-record__description { margin-inline-start: var(--space-6); }
 .academic-timeline .academic-record { padding-block: 0; }
-.academic-record__gpa { overflow-wrap: anywhere; }
 @media (min-width: 40rem) {
   .timeline-list {
     --timeline-date-width: 9rem;
@@ -958,55 +901,6 @@ body {
 }
 .projects-filter__options button[aria-pressed="true"]:hover {
   color: var(--background);
-}
-
-/* Professional capabilities reuse the interest-item rhythm and project Stack.
-   Layout utilities on SkillGroups also preserve the grid if custom rules are stale. */
-.skill-groups {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  min-inline-size: 0;
-}
-.skill-group { overflow-wrap: anywhere; }
-.skill-group__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-.skill-group__heading svg { flex: none; color: var(--accent); }
-.skill-group__title {
-  font-family: var(--type-sans);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  text-wrap: initial;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-.skill-group__description {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-.skill-group__items {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-2);
-  min-inline-size: 0;
-}
-.skill-group__items > span {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow-wrap: anywhere;
-}
-@media (min-width: 48rem) {
-  .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Project detail: editorial reading column and optional contents rail.

@@ -14,11 +14,9 @@ export default function HomeContentFlow({ children }: { children: ReactNode }) {
 
     const update = () => {
       frame = 0;
-      const researchSection = flow.querySelector<HTMLElement>(".research-interests-section");
+      const firstSection = flow.firstElementChild as HTMLElement | null;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const sectionTop = researchSection
-        ? researchSection.getBoundingClientRect().top + window.scrollY
-        : 0;
+      const sectionTop = firstSection ? firstSection.getBoundingClientRect().top + window.scrollY : 0;
       const startScroll = sectionTop - window.innerHeight * 0.65;
       const fadeInStart = sectionTop - window.innerHeight * 1.05;
       const range = Math.max(1, maxScroll - startScroll);

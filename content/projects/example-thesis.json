@@ -20,7 +20,6 @@
     "Bioinformatics",
     "AI/ML"
   ],
-  "academicSelected": true,
   "cover": {
     "src": "/images/sample-workflow.svg",
     "alt": "Illustrative workflow from expression data through preprocessing and modeling to evaluation",

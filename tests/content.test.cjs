@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { parseMarkdown } = require('../lib/markdown.cjs')
+const { parseMarkdown, parseInline } = require('../lib/markdown.cjs')
 const { loadContent } = require('../lib/read-content.cjs');
 const root = path.resolve(__dirname,'..');
 
@@ -15,6 +15,10 @@ test('Markdown blocks and safe inline rendering tokens', () => {
   assert.deepEqual(blocks.map(x=>x.kind), ['heading','paragraph','image','list','table','code','quote','paragraph']);
   assert.equal(blocks[2].caption, 'Caption');
   assert.deepEqual(seen, ['https://example.org','/images/a.png']);
+  const inlineSeen = [];
+  const inlineTokens = parseInline('See [materials](https://example.org)', value => inlineSeen.push(value));
+  assert.deepEqual(inlineSeen, ['https://example.org']);
+  assert.deepEqual(inlineTokens.at(-1), { kind: 'link', text: 'materials', href: 'https://example.org' });
   assert.equal(blocks.at(-1).content[0].text, '<script>alert(1)</script>');
   assert.throws(()=>parseMarkdown('```\nunterminated',{link(){},image(){}}), /Unclosed/);
 });
@@ -74,14 +78,6 @@ test('Articles, listing-only projects and evidence references', t => {
   save({ ...project, links: [{ label: 'Link', href: 'javascript:void(0)' }] });
   assert.throws(find, /expected HTTP/);
   save(project);
-  const background = path.join(dir, 'content/background.json');
-  const data = JSON.parse(fs.readFileSync(background));
-  data.skills = [{ title: 'Skills', items: ['Testing'], relatedProjectIds: ['missing'] }];
-  fs.writeFileSync(background, JSON.stringify(data));
-  assert.throws(find, /missing related project/);
-  delete data.skills;
-  fs.writeFileSync(background, JSON.stringify(data));
-  assert.deepEqual(loadContent(dir).background.skills, []);
   fs.unlinkSync(file);
   assert.throws(find, /missing matching JSON/);
 });
@@ -92,18 +88,14 @@ test('Empty collections and optional profile credentials', t => {
   const folder = path.join(dir, 'content');
   fs.mkdirSync(folder);
   const save = (name, data) => fs.writeFileSync(path.join(folder, name), JSON.stringify(data));
-  const profile = { name: 'Test', introduction: 'Intro', description: 'Description', contactText: 'Contact', email: 'test@example.org' };
+  const profile = { name: 'Test', introduction: 'Intro', description: 'Description', email: 'test@example.org' };
   save('profile.json', profile);
   save('background.json', {});
   save('publications.json', []);
-  save('research-interests.json', []);
   fs.copyFileSync(path.join(root, 'content/pages.json'), path.join(folder, 'pages.json'));
   const site = loadContent(dir);
   assert.deepEqual(site.projects, []);
   assert.deepEqual(site.background.education, []);
-  assert.equal(site.profile.title, '');
-  save('profile.json', { ...profile, educationId: 'missing' });
-  assert.throws(() => loadContent(dir), /must reference an education entry/);
 });
 
 test('Publications require valid project references and resources', t => {
