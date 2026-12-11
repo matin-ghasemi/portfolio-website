@@ -177,7 +177,7 @@ body {
   gap: var(--layout-content-space);
 }
 .layout-section{
-  scroll-margin-block-start: calc(4rem + var(--space-4));
+  scroll-margin-block-start: calc(4rem + var(--space-8));
 }
 
 /* Parent owns spacing; no accumulated child top margins. */
@@ -1086,9 +1086,9 @@ body {
 .article-prose > h2 { font-size: var(--type-section-title); line-height: 1.25; }
 .article-prose > :is(h3, h4, h5, h6) { font-size: var(--type-entry-title); }
 .article-prose > p, .article-prose > blockquote, .article-prose > ul, .article-prose > ol { overflow-wrap: anywhere; }
-.article-heading { scroll-margin-block-start: var(--space-6); }
+.article-heading { scroll-margin-block-start: var(--space-8); }
 .article-quote { border-inline-start: 2px solid var(--accent); color: var(--muted); padding-inline-start: var(--space-4); }
-.article-list { padding-inline-start: var(--space-6); }
+.article-list { padding-inline-start: var(--space-8); }
 .article-figure { margin: 0; min-inline-size: 0; }
 .article-figure img { display: block; inline-size: auto; max-inline-size: 100%; block-size: auto; max-block-size: 32rem; object-fit: contain; border: 1px solid var(--border); border-radius: 0.375rem; }
 .article-figure figcaption { margin-block-start: var(--space-2); overflow-wrap: anywhere; }
