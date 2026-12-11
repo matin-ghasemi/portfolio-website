@@ -17,7 +17,7 @@ export default function HomeSelectedProjects() {
           </p>
         </div>
       </div>
-      <ProjectCollection entries={selected} layout="home" />
+      <ProjectCollection entries={selected} />
     </Section>
   );
 }

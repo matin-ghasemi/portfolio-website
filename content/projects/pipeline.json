@@ -2,7 +2,6 @@
   "title": "Example project: Biological data processing pipeline",
   "summary": "Illustrative engineering project showing how heterogeneous biological data could be prepared for reproducible analysis.",
   "year": 2025,
-  "period": "2024–2025",
   "startDate": "2024-09-01",
   "stack": [
     "Python",
@@ -23,7 +22,6 @@
     "Bioinformatics",
     "Software"
   ],
-  "kind": "engineering",
   "cover": {
     "src": "/images/pipeline-cover.svg",
     "alt": "Illustrative draft pipeline: ingestion, validation, preprocessing and export",

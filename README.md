@@ -31,7 +31,7 @@ The export tests inspect the last build in `out/`. Rebuild after editing. For a 
 | `content/profile.json` | Name, biography, research interests, email, optional portrait, social profiles and CV |
 | `content/pages.json` | Projects page title and introduction |
 | `content/background.json` | Education, teaching, professional experience and other activities |
-| `content/publications.json` | Citations, paper links and optional project relationships |
+| `content/publications.json` | Citations and paper links |
 | `content/projects/` | One JSON file per project and an optional Markdown file with the same stem |
 | `public/images/` | Public figures and project images. Reference them with root-relative URLs |
 | `app/`, `components/`, `lib/`, `tests/` | Routes and CSS, UI, content and theme logic, regression checks |
@@ -50,7 +50,7 @@ Create `content/projects/my-project.json`. Use lowercase letters, digits and hyp
 }
 ```
 
-Only title and summary are required. `selected` includes the card on the homepage. Projects lists every record. Topic tags drive filters. Optional fields include `kind` (thesis, research, engineering or personal), `year`, `startDate`, `period`, `contribution`, `links` (label and href), and `cover` (src, alt and optional caption).
+Only title and summary are required. `selected` includes the card on the homepage. Projects lists every record. Topic tags drive filters. Optional fields include `year`, `startDate`, `contribution`, `links` (label and href), and `cover` (src, alt and optional caption).
 
 Add `content/projects/my-project.md` for a detail page at `/projects/my-project/`. Without Markdown the project has a listing anchor at `/projects/#projects-my-project`. Adding, removing or renaming an article takes effect on the next build. Update references when changing IDs. The Projects index also exports with an empty collection.
 
@@ -58,15 +58,15 @@ Start article sections with `##`. Supported Markdown includes paragraphs, subhea
 
 ### Publications, background and relationships
 
-Add a publication with a unique `id`, `type`, `title`, `venue`, `authors` array, numeric `year`, and `href` for the article or PDF. Optional fields include `summary`, `contribution`, and `relatedProjectId`.
+Add a publication with a unique `id`, `title`, `venue`, `authors` array, numeric `year`, and `href` for the article or PDF.
 
-Background entries use an ID and title. Use `startDate` (YYYY-MM-DD) for sorting, `year` as fallback and `period` for a display label. Education and experience entries support organization, location, period and description. Professional roles in `experience` use `"type": "Professional"`. Use Markdown links inside descriptions when needed.
+Background entries use an ID and title. Use `startDate` (YYYY-MM-DD) for sorting, `year` as fallback and `period` for a display label. Education and experience entries support organization, location, period and description. Use Markdown links inside descriptions when needed.
 
-Background entries can list project IDs in `relatedProjectIds`. Use Markdown links such as `[Workshop materials](https://example.com)` inside descriptions. The optional `cvUrl` profile field controls the CV link. Remove project references when removing a project.
+Use Markdown links such as `[Workshop materials](https://example.com)` inside background descriptions and other activity titles. The optional `cvUrl` profile field controls the CV link.
 
 ### Design conventions
 
-`app/globals.css` defines the palettes, type scale, focus styles, spacing and responsive layouts. System follows the OS appearance. Light and Dark persist locally. Fonts use local/system fallbacks. The portrait ring, two-column desktop project grids, horizontal Projects cards, stacked mobile cards and top-right dates are shared design conventions. Figures retain their proportions. Use descriptive alt text and appropriately compressed assets because static hosting serves the original files.
+`app/globals.css` defines the palettes, type scale, focus styles, spacing and responsive layouts. System follows the OS appearance. Light and Dark persist locally. Fonts use local/system fallbacks. The portrait ring, three-column desktop project grid, stacked mobile cards and timeline dates are shared design conventions. Figures retain their proportions. Use descriptive alt text and appropriately compressed assets because static hosting serves the original files.
 
 ## Static deployment
 
@@ -80,5 +80,5 @@ Set the build environment variable `SITE_URL` to your real HTTP(S) origin when r
 - [ ] Review every background record, including education, experience, teaching and other activities.
 - [ ] Review the sample project descriptions, links and figures before release; replace fictional examples with verified project material when ready.
 - [ ] Confirm that only approved public images and downloadable files are hosted.
-- [ ] Verify relationships and selection flags after replacing IDs. Confirm the department, employer or publisher permits each asset to be hosted.
+- [ ] Verify selection flags after replacing project IDs. Confirm the department, employer or publisher permits each asset to be hosted.
 - [ ] Set the real `SITE_URL`, complete the validation commands above and check the deployed host’s project deep links, CV download, 404 behavior and canonical URLs.

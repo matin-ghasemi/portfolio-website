@@ -11,8 +11,9 @@ export type ArticleBlock =
   | { kind: "table"; header: InlineToken[][]; rows: InlineToken[][][] };
 export interface DatedRecord { period?: string; startDate?: string; year?: number }
 export interface ProjectCover { src: string; alt: string; caption?: string }
-export interface WorkRecord extends DatedRecord {
-  kind?: "thesis" | "research" | "engineering" | "personal";
+export interface WorkRecord {
+  startDate?: string;
+  year?: number;
   cover?: ProjectCover;
   contribution?: string;
   tags?: string[];
@@ -24,10 +25,9 @@ export interface WorkRecord extends DatedRecord {
   links?: ResourceLink[];
   article?: ArticleBlock[];
 }
-export interface Publication { id: string; type?: string; status?: string; title: string; venue: string; authors: string[]; year: number; href: string }
+export interface Publication { id: string; title: string; venue: string; authors: string[]; year: number; href: string }
 export interface ResearchInterest { id: string; title: string; description: string }
 export interface BackgroundEntry extends DatedRecord {
-  type?: string; relatedProjectIds?: string[];
   isEducation?: boolean;
   id: string; title: string; organization?: string; description?: string;
   location?: string;

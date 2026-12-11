@@ -5,7 +5,7 @@ import { filterProjects, projectTagOptions } from "@/lib/project-filters";
 
 import ProjectList, { type ProjectItem } from "./ProjectList";
 
-export default function ProjectFilter({ cards, layout = "horizontal" }: { cards: ProjectItem[]; layout?: "grid" | "horizontal" | "home" }) {
+export default function ProjectFilter({ cards }: { cards: ProjectItem[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const tags = projectTagOptions(cards);
   const active = tags.some(tag => tag.key === selected) ? selected : null;
@@ -21,6 +21,6 @@ export default function ProjectFilter({ cards, layout = "horizontal" }: { cards:
       </fieldset>
       <p role="status" className="meta-text">{visible.length} of {cards.length} projects</p>
     </div>}
-    <ProjectList cards={visible} layout={layout} />
+    <ProjectList cards={visible} />
   </div>;
 }

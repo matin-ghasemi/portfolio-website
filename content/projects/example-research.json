@@ -1,6 +1,5 @@
 {
   "title": "Example research: Comparing biological data representations",
-  "kind": "research",
   "summary": "A placeholder for an investigation of how alternative feature representations affect downstream biological analysis.",
   "year": 2024,
   "stack": [

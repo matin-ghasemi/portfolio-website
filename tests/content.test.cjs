@@ -98,14 +98,12 @@ test('Empty collections and optional profile credentials', t => {
   assert.deepEqual(site.background.education, []);
 });
 
-test('Publications require valid project references and resources', t => {
+test('Publications require valid resources and unique IDs', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-publication-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const folder of ['public', 'content']) fs.cpSync(path.join(root, folder), path.join(dir, folder), { recursive: true });
   const file = path.join(dir, 'content/publications.json');
-  const record = { id: 'paper', type: 'Article', title: 'Paper', authors: ['Author'], venue: 'Journal', year: 2025, href: 'https://example.org' };
-  fs.writeFileSync(file, JSON.stringify([{ ...record, relatedProjectId: 'missing' }]));
-  assert.throws(() => loadContent(dir), /missing related project/);
+  const record = { id: 'paper', title: 'Paper', authors: ['Author'], venue: 'Journal', year: 2025, href: 'https://example.org' };
   fs.writeFileSync(file, JSON.stringify([{ ...record, href: '/missing.pdf' }]));
   assert.throws(() => loadContent(dir), /missing asset/);
   fs.writeFileSync(file, JSON.stringify([record, record]));

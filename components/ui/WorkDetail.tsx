@@ -1,5 +1,5 @@
 import PageLayout from "@/components/layout/PageLayout";
-import { Stack } from "./EntryMeta";
+import { Stack } from "./Stack";
 import { ResourceLinks } from "./ResourceLinks";
 import ArticleBody from "./ArticleBody";
 import type { WorkRecord } from "@/lib/types";

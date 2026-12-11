@@ -1,6 +1,5 @@
 import type { BackgroundEntry } from "@/lib/types";
-import { content, displayPeriod, projectReferenceHref } from "@/lib/content";
-import { ResourceLinks } from "@/components/ui/ResourceLinks";
+import { displayPeriod } from "@/lib/content";
 import EntryList from "@/components/ui/EntryList";
 import { parseInline } from "@/lib/markdown.cjs";
 import { Inline } from "@/components/ui/ArticleBody";
@@ -16,13 +15,10 @@ function CompanyIcon() {
 export default function HistoryList({ entries, timeline = false, professional = false }: { entries: BackgroundEntry[]; timeline?: boolean; professional?: boolean }) {
   const records = entries.map(entry => {
     const period = displayPeriod(entry);
-    const projects = (entry.relatedProjectIds ?? []).flatMap(id => content.projects.filter(item => item.id === id));
-    const related = projects.map(project => ({ label: project.kind === "thesis" ? `Thesis: ${project.title}` : project.title, href: projectReferenceHref(project) }));
     return <li key={entry.id}>
       <article className="academic-record compact-entry">
         <header className="academic-record__header dated-entry-header">
           <div className="academic-record__identity">
-            {entry.type && !timeline && <p className="meta-text">{entry.type}</p>}
             <h3 className="entry-title">{entry.title}</h3>
           </div>
           {period !== undefined && <div className="academic-record__facts dated-entry-header__date">
@@ -31,7 +27,6 @@ export default function HistoryList({ entries, timeline = false, professional = 
           {(entry.organization || entry.location) && <p className="academic-record__organization academic-organization-line">{entry.organization && (entry.isEducation ? <UniversityIcon /> : (timeline || professional) && <CompanyIcon />)}<span>{[entry.organization, entry.location].filter(Boolean).join(" · ")}</span></p>}
         </header>
         {entry.description && <p className="academic-record__description"><Inline tokens={parseInline(entry.description)} /></p>}
-        <ResourceLinks links={related} />
       </article>
     </li>;
   });

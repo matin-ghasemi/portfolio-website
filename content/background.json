@@ -23,7 +23,6 @@
     {
       "id": "roshan-ai-engineer",
       "title": "AI Engineer",
-      "type": "Professional",
       "organization": "Roshan AI",
       "location": "Tehran, Iran",
       "period": "Feb 2023-Dec 2023",
@@ -33,7 +32,6 @@
     {
       "id": "roshan-data-analyst",
       "title": "Data Analyst",
-      "type": "Professional",
       "organization": "Roshan AI",
       "location": "Tehran, Iran",
       "period": "Sep 2022 - Mar 2024",
@@ -45,7 +43,6 @@
     {
       "id": "deep-learning-medical-imaging-workshop",
       "title": "Workshop Instructor: Deep Learning for Medical Image Analysis",
-      "type": "Workshop",
       "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB13)",
       "period": "Jun 2025",
       "startDate": "2025-06-01",
@@ -54,7 +51,6 @@
     {
       "id": "bioinformatics-teaching-assistant",
       "title": "Teaching Assistant for Fundamentals of Bioinformatics",
-      "type": "Teaching",
       "organization": "Amirkabir University of Technology",
       "period": "Sep 2024 - Feb 2025",
       "startDate": "2024-09-01",
@@ -63,7 +59,6 @@
     {
       "id": "machine-learning-bioinformatics-workshop",
       "title": "Workshop Instructor: Machine Learning for Bioinformatics",
-      "type": "Workshop",
       "organization": "Student Symposium, Iranian Conference on Bioinformatics (ICB12)",
       "period": "Feb 2024",
       "startDate": "2024-02-01",
@@ -72,7 +67,6 @@
     {
       "id": "python-instructor",
       "title": "Python Programming Instructor",
-      "type": "Teaching",
       "organization": "Student Scientific Association, Iran University of Science and Technology",
       "period": "Jun 2022 - Aug 2022",
       "startDate": "2022-06-01",
@@ -81,7 +75,6 @@
     {
       "id": "computer-science-teacher",
       "title": "Computer Science Teacher",
-      "type": "Teaching",
       "organization": "Allameh Helli High Schools (NODET)",
       "period": "Oct 2020 - Jun 2025",
       "startDate": "2020-10-01",
