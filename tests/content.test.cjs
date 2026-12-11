@@ -88,7 +88,7 @@ test('Empty collections and optional profile credentials', t => {
   const folder = path.join(dir, 'content');
   fs.mkdirSync(folder);
   const save = (name, data) => fs.writeFileSync(path.join(folder, name), JSON.stringify(data));
-  const profile = { name: 'Test', introduction: 'Intro', description: 'Description', email: 'test@example.org' };
+  const profile = { name: 'Test', introduction: 'Intro', description: 'Description', researchInterestsDescription: 'Research', researchInterests: [], email: 'test@example.org' };
   save('profile.json', profile);
   save('background.json', {});
   save('publications.json', []);

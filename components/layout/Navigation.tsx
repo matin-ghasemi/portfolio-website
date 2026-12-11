@@ -63,6 +63,8 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
           return (
             <li key={item.href}>
               <a href={item.href} aria-current={active ? "page" : undefined}
+                target={item.kind === "document" ? "_blank" : undefined}
+                rel={item.kind === "document" ? "noopener noreferrer" : undefined}
                 onClick={() => setOpenPath(null)} className={className}>{item.label}</a>
             </li>
           );

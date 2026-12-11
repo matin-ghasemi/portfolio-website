@@ -25,6 +25,7 @@ export interface WorkRecord extends DatedRecord {
   article?: ArticleBlock[];
 }
 export interface Publication { id: string; type?: string; status?: string; title: string; venue: string; authors: string[]; year: number; href: string }
+export interface ResearchInterest { id: string; title: string; description: string }
 export interface BackgroundEntry extends DatedRecord {
   type?: string; relatedProjectIds?: string[];
   isEducation?: boolean;
@@ -33,7 +34,7 @@ export interface BackgroundEntry extends DatedRecord {
 }
 export interface Profile {
   name: string;
-  description: string; introduction: string; avatar?: string; cvUrl?: string; email: string;
+  description: string; introduction: string; researchInterestsDescription: string; researchInterests: ResearchInterest[]; avatar?: string; cvUrl?: string; email: string;
   social: { github?: string; linkedin?: string; googleScholar?: string };
 }
 export interface Content {

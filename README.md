@@ -28,7 +28,7 @@ The export tests inspect the last build in `out/`. Rebuild after editing. For a 
 
 | Location | Contents |
 | --- | --- |
-| `content/profile.json` | Name, biography, email, optional portrait, social profiles and CV |
+| `content/profile.json` | Name, biography, research interests, email, optional portrait, social profiles and CV |
 | `content/pages.json` | Projects page title and introduction |
 | `content/background.json` | Education, teaching, professional experience and other activities |
 | `content/publications.json` | Citations, paper links and optional project relationships |

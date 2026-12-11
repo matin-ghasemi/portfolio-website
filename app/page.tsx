@@ -3,6 +3,7 @@ import { content } from "@/lib/content";
 import Hero from "@/components/home/Hero";
 import { HomeCareer, HomePublications, HomeRemainingBackground } from "@/components/home/HomeBackground";
 import HomeSelectedProjects from "@/components/home/HomeSelectedProjects";
+import HomeResearchInterests from "@/components/home/HomeResearchInterests";
 import HomeContentFlow from "@/components/home/HomeContentFlow";
 import PageLayout from "@/components/layout/PageLayout";
 
@@ -16,6 +17,7 @@ export default function Home() {
     <PageLayout spacing="sections">
       <Hero />
       <HomeContentFlow>
+        <HomeResearchInterests />
         <HomeCareer />
         <HomePublications />
         <HomeSelectedProjects />

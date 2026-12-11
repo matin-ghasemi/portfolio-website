@@ -100,6 +100,15 @@ body {
   line-height: var(--leading-body);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  body * {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
 /* Shared responsive layout primitives */
 @media (min-width: 48rem) {
   :root {
@@ -242,6 +251,17 @@ body {
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.2em;
     transition: color 150ms ease;
+  }
+
+  main p a.description-link {
+    color: var(--foreground);
+    text-decoration-color: var(--link);
+    text-decoration-thickness: 0.5px;
+  }
+
+  main p a.description-link:hover,
+  main p a.description-link:focus-visible {
+    color: var(--link);
   }
 
   /* A linked title remains recognizably a heading rather than a bright accent. */
@@ -473,6 +493,56 @@ body {
   font-size: var(--type-small);
   font-weight: 500;
 }
+.interest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin: 0;
+}
+.interest-item {
+  min-inline-size: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+.interest-item dt {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.interest-item__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.interest-item__number {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  min-inline-size: 2ch;
+}
+.research-interests-section .section-heading {
+  max-inline-size: none;
+}
+.research-interests-section .section-heading > p {
+  color: var(--muted);
+  max-inline-size: 100%;
+}
+.interest-item dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  display: grid;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.research-interests-section { position: relative; z-index: 1; }
 .home-content-flow {
   --research-art: url("/images/protein-p53.webp");
   --protein-x: 0vw;
@@ -623,6 +693,17 @@ body {
 .project-card__contribution { font-size: var(--type-small); color: var(--muted); }
 .project-card__contribution strong { color: var(--foreground); font-weight: 600; }
 .project-card--home { align-items: start; gap: var(--space-3); margin: var(--space-1); padding: var(--space-2); border: 0; background: transparent; }
+.project-card--home .project-card__heading,
+.project-card--home .entry-title,
+.project-card--home .project-card__title-link {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+.project-card--home .entry-title { font-size: var(--type-body); line-height: 1.4; }
+.project-card--home .project-card__summary,
+.project-card--home .project-card__contribution { font-size: var(--type-small); line-height: 1.5; }
+.project-card--home .project-card__stack > span,
+.project-card--home .compact-resource-links li > a { font-size: 0.6875rem; }
 .project-card--home .project-cover { margin: 0; }
 .project-card--home .project-card__information { gap: var(--space-3); }
 .project-card--home .project-card__footer { align-self: start; justify-content: flex-start; }
@@ -651,6 +732,7 @@ body {
   object-fit: contain;
 }
 @media (min-width: 48rem) {
+  .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
   .project-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); border-block-start: 0; }
   .project-list--grid > li { padding-block: 0; }
   .project-list--grid > li + li { border-block-start: 0; }
@@ -659,7 +741,15 @@ body {
   .project-list--grid.project-list--single .project-card--visual {
     max-inline-size: calc((100% - var(--space-6)) / 2);
   }
-  .project-list--home { column-count: 2; column-gap: var(--space-6); }
+  .project-list--home {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .project-list--home > li {
+    display: block;
+    margin-block-end: 0;
+  }
   .project-card--home .project-card__footer { flex-wrap: nowrap; }
 }
 
