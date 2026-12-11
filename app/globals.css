@@ -345,7 +345,7 @@ body {
   z-index: 0;
   pointer-events: none;
 }
-.home-hero__circos--back { clip-path: inset(0 0 50% 0); }
+.home-hero__circos--back { z-index: 0; }
 .home-hero__circos--front { z-index: 2; clip-path: inset(50% 0 0 0); }
 .home-hero__circos-segments,
 .home-hero__circos-connections { vector-effect: non-scaling-stroke; }

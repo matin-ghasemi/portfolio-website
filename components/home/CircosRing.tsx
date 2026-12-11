@@ -54,14 +54,13 @@ export default function CircosRing({ layer = "back" }: { layer?: "back" | "front
   return (
     <svg className={`home-hero__circos home-hero__circos--${layer}`} viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g className="home-hero__circos-segments" fill="none" strokeWidth="22" strokeLinecap="butt">
-        <circle cx={center} cy={center} r={outerRadius} stroke="var(--background)" opacity="1" />
         <g stroke="var(--foreground)" opacity="0.92">
         {segments}
         </g>
       </g>
       <g className="home-hero__circos-connections" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" opacity="0.32">
         {connections
-          .filter((_, index) => layer === "back" || [1, 3, 5, 8, 10, 14, 16, 18, 20, 21].includes(index))
+          .filter(() => layer === "back")
           .map(([start, end, bend], index) => <path key={index} d={connectionPath(start, end, bend)} />)}
       </g>
     </svg>
