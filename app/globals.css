@@ -1026,7 +1026,7 @@ body {
 .work-detail__contents-list a { display: inline-flex; align-items: center; min-block-size: 2rem; overflow-wrap: anywhere; }
 @media (min-width: 64rem) {
   .work-detail__layout--contents { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); gap: var(--space-8); }
-  .work-detail__layout--contents .work-detail__contents { grid-column: 2; grid-row: 1; border-block: 0; border-inline-start: 1px solid var(--border); padding: 0 0 0 var(--space-4); }
+  .work-detail__layout--contents .work-detail__contents { position: sticky; top: var(--space-6); align-self: start; grid-column: 2; grid-row: 1; border-block: 0; border-inline-start: 1px solid var(--border); padding: 0 0 0 var(--space-4); }
   .work-detail__layout--contents .work-detail__reading { grid-column: 1; grid-row: 1; }
   .work-detail__contents-list { display: grid; gap: var(--space-1); }
 }
