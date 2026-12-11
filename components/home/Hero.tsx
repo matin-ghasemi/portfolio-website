@@ -8,7 +8,7 @@ export default function Hero() {
   const { profile } = content;
 
   return (
-    <Section labelledBy="intro-title">
+    <Section id="about" labelledBy="intro-title">
       <div className={`home-hero${profile.avatar ? " home-hero--portrait" : ""}`}>
         <div className="home-hero__identity">
           <h1 id="intro-title" className="home-hero__name">

@@ -7,7 +7,7 @@ export default function HomeSelectedProjects() {
   if (!selected.length) return null;
 
   return (
-    <Section labelledBy="selected-work" className="selected-projects-section">
+    <Section id="projects" labelledBy="selected-work" className="selected-projects-section">
       <div className="home-section-heading">
         <div className="section-heading">
           <h2 id="selected-work" className="section-title">Selected projects</h2>

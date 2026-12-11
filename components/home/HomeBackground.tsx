@@ -9,7 +9,7 @@ import { Inline } from "@/components/ui/ArticleBody";
 function EntrySection({ title, entries, timeline = false }: { title: string; entries: typeof content.background.experience; timeline?: boolean }) {
   if (!entries.length) return null;
   const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-title";
-  return <Section labelledBy={id}>
+  return <Section id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")} labelledBy={id}>
     <SectionHeading id={id} title={title} />
     <HistoryList entries={entries} timeline={timeline} professional={timeline} />
   </Section>;
@@ -51,7 +51,7 @@ export function HomePublications() {
   const { publications, profile } = content;
   if (!publications.length) return null;
 
-  return <Section labelledBy="publications-title">
+  return <Section id="publications" labelledBy="publications-title">
     <SectionHeading id="publications-title" title="Publications" />
     <PublicationList publications={publications} ownName={profile.name} />
   </Section>;

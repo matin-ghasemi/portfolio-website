@@ -5,10 +5,10 @@ import Navigation from "./Navigation";
 
 export default function Header() {
   const navigation: NavigationItem[] = [
-    { label: "ABOUT", href: "/#intro-title", kind: "page" },
-    { label: "CAREER", href: "/#career-title", kind: "page" },
-    { label: "PUBLICATIONS", href: "/#publications-title", kind: "page" },
-    { label: "PROJECTS", href: "/#selected-work", kind: "page" },
+    { label: "ABOUT", href: "/#about", kind: "page" },
+    { label: "CAREER", href: "/#career", kind: "page" },
+    { label: "PUBLICATIONS", href: "/#publications", kind: "page" },
+    { label: "PROJECTS", href: "/#projects", kind: "page" },
   ];
   if (content.profile.cvUrl) navigation.push({ label: "CV", href: content.profile.cvUrl, kind: "document" });
   return (
