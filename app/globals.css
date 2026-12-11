@@ -623,6 +623,9 @@ body {
   transform: translateY(0);
 }
 .home-projects__all { margin-block-start: var(--space-6); text-align: end; }
+.home-selected-projects__all-link { text-decoration: none; }
+.home-selected-projects__all-link:hover,
+.home-selected-projects__all-link:focus-visible { text-decoration: underline; }
 .project-card {
   display: grid;
   align-content: start;
