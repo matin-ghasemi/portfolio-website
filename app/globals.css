@@ -872,7 +872,7 @@ body {
 .publication-year-groups > ul > li,
 .academic-publication { inline-size: 100%; min-inline-size: 0; }
 .publication-year-groups > ul { border-block-start: 0; }
-.publication-year-groups { margin-inline: var(--space-4); }
+.publication-year-groups { inline-size: auto; margin-inline: var(--space-4); }
 .academic-publication__citation { display: block; inline-size: 100%; max-inline-size: none; font-size: var(--type-small); line-height: 1.45; }
 .academic-publication__header { display: grid; grid-template-columns: fit-content(4rem) minmax(0, 1fr); align-items: baseline; gap: var(--space-1) var(--space-8); min-inline-size: 0; }
 .academic-publication__date { grid-column: 1; grid-row: 1 / span 3; }
