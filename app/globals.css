@@ -975,6 +975,28 @@ body {
 }
 .timeline-list .academic-record__description { margin-inline-start: var(--space-6); }
 .academic-timeline .academic-record { padding-block: 0; }
+@media (max-width: 39.999rem) {
+  .timeline-list {
+    --timeline-marker-offset: var(--space-2);
+    --timeline-indent: calc(var(--timeline-marker-offset) + var(--space-4));
+    --timeline-marker-top: calc(0.375rem + var(--type-small) * 1.5 + var(--space-1));
+  }
+  .timeline-list .dated-entry-header:has(> .dated-entry-header__date) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline-list .dated-entry-header__date {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    inline-size: auto;
+    text-align: start;
+  }
+  .timeline-list .academic-record__identity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
 @media (min-width: 40rem) {
   .timeline-list {
     --timeline-date-width: 9rem;
