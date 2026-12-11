@@ -49,12 +49,20 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
 
     const sectionLinks = navigation.filter(item => item.kind === "page" && item.href.startsWith("/#"));
     const updateActiveSection = () => {
-      const marker = window.scrollY + window.innerHeight * 0.3;
-      let current: string | null = sectionLinks[0]?.href ?? null;
+      const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const anchorLine = window.scrollY + rootFontSize * 5;
+      let current: string | null = null;
+      let closestDistance = Number.POSITIVE_INFINITY;
       for (const item of sectionLinks) {
         const hash = item.href.slice(item.href.indexOf("#") + 1);
         const section = document.getElementById(hash);
-        if (section && section.offsetTop <= marker) current = item.href;
+        if (!section) continue;
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        const distance = Math.abs(sectionTop - anchorLine);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          current = item.href;
+        }
       }
       setActiveSection(current);
     };
