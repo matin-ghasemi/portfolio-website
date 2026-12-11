@@ -558,6 +558,12 @@ body {
   color: var(--muted);
   max-inline-size: 100%;
 }
+.selected-projects-section .section-heading {
+  max-inline-size: none;
+}
+.selected-projects-section .section-heading > p {
+  max-inline-size: 100%;
+}
 .interest-item dd {
   margin: 0;
   color: var(--muted);
