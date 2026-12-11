@@ -5,11 +5,11 @@ import ProjectFilter from "./ProjectFilter";
 
 /** Shared server-side card construction; the filter receives rendered cards,
  * not the content loader or server-only project records. */
-export default function ProjectCollection({ entries, layout = "grid", filter = false }: { entries: readonly WorkRecord[]; layout?: "grid" | "horizontal" | "home"; filter?: boolean }) {
+export default function ProjectCollection({ entries, filter = false }: { entries: readonly WorkRecord[]; filter?: boolean }) {
   const cards = entries.map(entry => ({
     id: entry.id,
     tags: entry.tags ?? [],
-    card: <WorkCard entry={entry} horizontal={layout === "horizontal"} home={layout === "home"} />,
+    card: <WorkCard entry={entry} />,
   }));
-  return filter ? <ProjectFilter cards={cards} layout={layout} /> : <ProjectList cards={cards} layout={layout} />;
+  return filter ? <ProjectFilter cards={cards} /> : <ProjectList cards={cards} />;
 }

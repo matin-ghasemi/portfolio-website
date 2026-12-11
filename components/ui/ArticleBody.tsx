@@ -1,13 +1,13 @@
 import type { ArticleBlock, InlineToken } from "@/lib/types";
 import { Fragment } from "react";
 
-function Inline({ tokens }: { tokens: InlineToken[] }) {
+export function Inline({ tokens }: { tokens: InlineToken[] }) {
   return <>{tokens.map((token, i) => {
     switch (token.kind) {
       case "bold": return <strong key={i}>{token.text}</strong>;
       case "italic": return <em key={i}>{token.text}</em>;
       case "code": return <code key={i} className="rounded-sm bg-surface-muted px-1 text-sm wrap-anywhere">{token.text}</code>;
-      case "link": return <a key={i} href={token.href} className="text-link">{token.text}</a>;
+      case "link": return <a key={i} href={token.href} className="description-link">{token.text}</a>;
       default: return <Fragment key={i}>{token.text}</Fragment>;
     }
   })}</>;

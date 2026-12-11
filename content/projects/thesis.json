@@ -1,0 +1,26 @@
+{
+  "title": "Example thesis: Learning representations of gene expression",
+  "summary": "An illustrative study of how learned representations could capture relationships among gene expression profiles.",
+  "year": 2025,
+  "startDate": "2024-09-01",
+  "stack": [
+    "Python",
+    "scikit-learn"
+  ],
+  "selected": true,
+  "links": [
+    {
+      "label": "Paper (example)",
+      "href": "https://example.org/"
+    }
+  ],
+  "tags": [
+    "Bioinformatics",
+    "AI/ML"
+  ],
+  "cover": {
+    "src": "/images/workflow.svg",
+    "alt": "Illustrative workflow from expression data through preprocessing and modeling to evaluation",
+    "caption": "Conceptual workflow only — not an experimental result."
+  }
+}

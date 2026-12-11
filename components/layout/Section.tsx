@@ -5,10 +5,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 interface SectionProps {
   children: ReactNode;
   labelledBy: string;
+  id?: string;
   className?: string;
 }
 
-export default function Section({ children, labelledBy, className = "" }: SectionProps) {
+export default function Section({ children, labelledBy, id, className = "" }: SectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -33,6 +34,7 @@ export default function Section({ children, labelledBy, className = "" }: Sectio
   return (
     <section
       ref={sectionRef}
+      id={id}
       aria-labelledby={labelledBy}
       className={`layout-section layout-section--reveal${isVisible ? " layout-section--visible" : ""} ${className}`.trim()}
     >

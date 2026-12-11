@@ -5,10 +5,9 @@ import type { ReactNode } from "react";
 
 export type ProjectItem = { id: string; tags: string[]; card: ReactNode };
 
-/** One list markup for all project collections; layout changes only on desktop. */
-export default function ProjectList({ cards, layout = "grid" }: { cards: readonly ProjectItem[]; layout?: "grid" | "horizontal" | "home" }) {
+/** Shared project list for the homepage and Projects index. */
+export default function ProjectList({ cards }: { cards: readonly ProjectItem[] }) {
   const listRef = useRef<HTMLUListElement>(null);
-  const layoutClass = layout === "horizontal" ? "project-list--horizontal" : layout === "home" ? "project-list--home" : "project-list--grid";
 
   useEffect(() => {
     const list = listRef.current;
@@ -31,7 +30,7 @@ export default function ProjectList({ cards, layout = "grid" }: { cards: readonl
     return () => observer.disconnect();
   }, [cards]);
 
-  return <ul ref={listRef} className={`project-list ${layoutClass}${cards.length === 1 ? " project-list--single" : ""}`} aria-label="Projects" role="list">
+  return <ul ref={listRef} className="project-list project-list--home" aria-label="Projects" role="list">
     {cards.map(item => <li key={item.id} className="project-card-reveal">{item.card}</li>)}
   </ul>;
 }

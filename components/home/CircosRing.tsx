@@ -61,7 +61,7 @@ export default function CircosRing({ layer = "back" }: { layer?: "back" | "front
       </g>
       <g className="home-hero__circos-connections" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" opacity="0.32">
         {connections
-          .filter((_, index) => layer === "back" || [1, 3, 5, 8, 10, 14, 16, 18, 20, 21].includes(index))
+          .filter(() => layer === "back")
           .map(([start, end, bend], index) => <path key={index} d={connectionPath(start, end, bend)} />)}
       </g>
     </svg>

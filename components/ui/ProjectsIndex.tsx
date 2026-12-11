@@ -11,7 +11,7 @@ export default function ProjectsPage() {
           <PageHeading {...content.pages.projects} />
         </div>
         {content.projects.length > 0 ? (
-          <ProjectCollection entries={content.projects} layout="home" filter />
+          <ProjectCollection entries={content.projects} filter />
         ) : <p className="meta-text">No projects published yet.</p>}
       </div>
     </PageLayout>
