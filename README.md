@@ -1,5 +1,7 @@
-# Matin Ghasemi — Portfolio
+## Matin Ghasemi - Personal Website
 
-My personal website presents my research interests, career, publications, and selected projects at the intersection of artificial intelligence and biology. It is a responsive, static website built with Next.js.
+My personal website, featuring my researchs, publications, projects, and academic and professional experience.
 
-[Visit the website](https://matin-ghasemi.github.io/portfolio-website/)
+Built with Next.js, the website is lightweight, responsive, and statically generated.
+
+Visit my website at [matinghasemi.me](https://matinghasemi.me/).
