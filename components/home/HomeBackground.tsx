@@ -3,6 +3,8 @@ import HistoryList from "@/components/ui/HistoryList";
 import PublicationList from "@/components/ui/PublicationList";
 import Section from "@/components/layout/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { parseInline } from "@/lib/markdown.cjs";
+import { Inline } from "@/components/ui/ArticleBody";
 
 function EntrySection({ title, entries, timeline = false }: { title: string; entries: typeof content.background.experience; timeline?: boolean }) {
   if (!entries.length) return null;
@@ -24,7 +26,10 @@ function OtherActivitySection({ entries }: { entries: typeof content.background.
     <ul className="other-activity-list" role="list">
       {entries.map(entry => <li key={entry.id}>
         {displayPeriod(entry) && <span className="meta-text tabular-nums">{displayPeriod(entry)}</span>}
-        <span>{entry.title}</span>
+        <div className="other-activity-list__content">
+          <span><Inline tokens={parseInline(entry.title)} /></span>
+          {entry.description && <span><Inline tokens={parseInline(entry.description)} /></span>}
+        </div>
       </li>)}
     </ul>
   </Section>;

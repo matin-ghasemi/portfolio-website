@@ -275,14 +275,16 @@ body {
     transition: color 150ms ease;
   }
 
-  main p a.description-link {
+  .description-link {
     color: var(--foreground);
     text-decoration-color: var(--link);
     text-decoration-thickness: 0.5px;
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
   }
 
-  main p a.description-link:hover,
-  main p a.description-link:focus-visible {
+  .description-link:hover,
+  .description-link:focus-visible {
     color: var(--link);
   }
 
@@ -843,6 +845,11 @@ body {
 .other-activity-list li > :last-child {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+.other-activity-list__content {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
 }
 @media (max-width: 47.999rem) {
   .other-activity-list li {
