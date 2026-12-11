@@ -1,6 +1,6 @@
-# Personal academic portfolio
+# Matin Ghasemi — Portfolio
 
-A static Next.js portfolio with a homepage and Projects pages. JSON supplies the listings and profile. Markdown adds optional project articles. The same content appears locally and in the exported site.
+A personal research portfolio covering my background, research interests, publications, and projects at the intersection of AI and biology. It has a homepage and a Projects index, with optional detail pages for individual projects. The site uses Next.js, stores content in JSON and Markdown, and exports as static files. The included sample projects are templates for future project pages.
 
 ## Develop and verify
 
@@ -56,7 +56,7 @@ Add `content/projects/my-project.md` for a detail page at `/projects/my-project/
 
 Start article sections with `##`. Supported Markdown includes paragraphs, subheadings, emphasis, links, lists, quotes, fenced code, pipe tables and standalone local images with alt text and optional quoted captions. Raw HTML displays as text. The detail page adds a contents list for four or more second-level headings.
 
-### Publications, background and relationships
+### Publications and background
 
 Add a publication with a unique `id`, `title`, `venue`, `authors` array, numeric `year`, and `href` for the article or PDF.
 
@@ -81,4 +81,4 @@ Set the build environment variable `SITE_URL` to your real HTTP(S) origin when r
 - [ ] Review the sample project descriptions, links and figures before release; replace fictional examples with verified project material when ready.
 - [ ] Confirm that only approved public images and downloadable files are hosted.
 - [ ] Verify selection flags after replacing project IDs. Confirm the department, employer or publisher permits each asset to be hosted.
-- [ ] Set the real `SITE_URL`, complete the validation commands above and check the deployed host’s project deep links, CV download, 404 behavior and canonical URLs.
+- [ ] Set the real `SITE_URL`, complete the validation commands above and check the deployed host’s project deep links, CV PDF viewing, 404 behavior and canonical URLs.
