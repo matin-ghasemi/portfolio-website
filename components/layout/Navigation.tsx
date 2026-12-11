@@ -10,6 +10,7 @@ import type { NavigationItem } from "@/lib/types";
 export default function Navigation({ navigation }: { navigation: NavigationItem[] }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const isOpen = openPath === pathname;
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -43,6 +44,30 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
     return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   }
 
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionLinks = navigation.filter(item => item.kind === "page" && item.href.startsWith("/#"));
+    const updateActiveSection = () => {
+      const marker = window.scrollY + window.innerHeight * 0.3;
+      let current: string | null = sectionLinks[0]?.href ?? null;
+      for (const item of sectionLinks) {
+        const hash = item.href.slice(item.href.indexOf("#") + 1);
+        const section = document.getElementById(hash);
+        if (section && section.offsetTop <= marker) current = item.href;
+      }
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [navigation, pathname]);
+
   return (
     <div className="header-actions flex shrink-0 items-center gap-1 min-[56rem]:gap-3"
       onBlur={(event) => {
@@ -58,7 +83,7 @@ export default function Navigation({ navigation }: { navigation: NavigationItem[
       <nav ref={nav} aria-label="Main navigation" className="absolute inset-x-0 top-full min-[56rem]:static min-[56rem]:shrink-0">
       <ul id="primary-links" className={`${isOpen ? "block" : "hidden"} site-nav-links max-h-[max(0px,calc(100dvh_-_5rem))] overflow-y-auto overscroll-contain border-b border-border bg-background px-gutter py-2 min-[56rem]:flex min-[56rem]:max-h-none min-[56rem]:items-center min-[56rem]:gap-[clamp(0.75rem,1.6vw,1.25rem)] min-[56rem]:overflow-visible min-[56rem]:border-0 min-[56rem]:p-0`}>
         {navigation.map((item) => {
-          const active = item.kind === "page" && isActive(item.href);
+          const active = item.kind === "page" && (item.href.startsWith("/#") ? pathname === "/" && activeSection === item.href : isActive(item.href));
           const className = "flex min-h-11 items-center site-nav-link text-sm text-muted underline-offset-4 hover:text-accent hover:underline aria-[current=page]:underline min-[56rem]:whitespace-nowrap";
           return (
             <li key={item.href}>

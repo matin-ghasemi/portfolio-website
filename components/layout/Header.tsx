@@ -12,7 +12,7 @@ export default function Header() {
   ];
   if (content.profile.cvUrl) navigation.push({ label: "CV", href: content.profile.cvUrl, kind: "document" });
   return (
-    <header className="relative z-50 border-b border-border bg-background">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <Container>
         <div className="flex min-h-16 items-center justify-between gap-4">
           <a href="/" className="site-brand inline-flex min-h-11 min-w-0 items-center wrap-anywhere">{content.profile.name}</a>
