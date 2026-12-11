@@ -172,8 +172,8 @@ body {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--layout-content-space);
 }
-.layout-section[id]:not(#about) {
-  scroll-margin-block-start: var(--space-6);
+.layout-section{
+  scroll-margin-block-start: var(--space-8);
 }
 
 /* Parent owns spacing; no accumulated child top margins. */
