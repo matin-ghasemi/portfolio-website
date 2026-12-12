@@ -20,7 +20,7 @@ function OtherActivitySection({ entries }: { entries: typeof content.background.
   return <Section labelledBy="other-activity-title">
     <SectionHeading
       id="other-activity-title"
-      title="Other activity"
+      title="Other Activity"
       description="Additional activities and contributions outside the main career timeline."
     />
     <ul className="other-activity-list" role="list">
@@ -61,7 +61,7 @@ export function HomeRemainingBackground() {
   const { background } = content;
 
   return <>
-    <EntrySection title="Teaching experience" entries={background.teachingExperience} timeline />
+    <EntrySection title="Teaching Experience" entries={background.teachingExperience} timeline />
     <OtherActivitySection entries={background.otherActivities} />
   </>;
 }

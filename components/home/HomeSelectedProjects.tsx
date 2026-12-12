@@ -10,7 +10,7 @@ export default function HomeSelectedProjects() {
     <Section id="projects" labelledBy="selected-work" className="selected-projects-section">
       <div className="home-section-heading">
         <div className="section-heading">
-          <h2 id="selected-work" className="section-title">Selected projects</h2>
+          <h2 id="selected-work" className="section-title">Selected Projects</h2>
           <p className="text-muted">
             {content.pages.projects.description}{" "}
             <a href="/projects" className="text-link home-selected-projects__all-link">See all projects</a>
