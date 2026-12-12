@@ -2,6 +2,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Stack } from "./Stack";
 import { ResourceLinks } from "./ResourceLinks";
 import ArticleBody from "./ArticleBody";
+import WorkContents from "./WorkContents";
 import type { WorkRecord } from "@/lib/types";
 import { projectResources } from "@/lib/content";
 
@@ -30,12 +31,7 @@ export default function WorkDetail({ entry }: { entry: WorkRecord }) {
           </div>}
         </header>
         <div className={`work-detail__layout grid min-w-0${hasContents ? " work-detail__layout--contents" : ""}`}>
-          {hasContents && <nav aria-label="On this page" className="work-detail__contents min-w-0">
-            <p className="meta-text font-medium">On this page</p>
-            <ul className="work-detail__contents-list m-0 list-none p-0">
-              {headings.map(heading => <li key={heading.id}><a className="text-link" href={`#${heading.id}`}>{heading.text}</a></li>)}
-            </ul>
-          </nav>}
+          {hasContents && <WorkContents headings={headings} />}
           <div className="work-detail__reading min-w-0">
             {showCover && <figure className="article-figure">
               {/* Static local image; preserve its natural proportions in the article. */}
