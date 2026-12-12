@@ -9,8 +9,9 @@ export default function WorkContents({ headings }: { headings: ContentsHeading[]
 
   useEffect(() => {
     const updateActiveHeading = () => {
-      const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      const anchorLine = rootFontSize * 6;
+      const firstHeading = document.getElementById(headings[0]?.id ?? "");
+      // Allow for subpixel rounding when a fragment lands at its scroll margin.
+      const anchorLine = (firstHeading ? Number.parseFloat(getComputedStyle(firstHeading).scrollMarginBlockStart) : 0) + 1;
       let current: string | null = headings[0]?.id ?? null;
 
       for (const heading of headings) {
